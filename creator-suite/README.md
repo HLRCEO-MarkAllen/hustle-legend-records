@@ -1,8 +1,17 @@
 # HLR Creator Suite — V1 Prototype
 
-Status: **prototype branch only — not deployed**
+Status: **team collaboration build — pending production merge/deployment verification**
 
 Purpose: give Hustle Legend Records members one private toolkit for recurring creative and operational work without stacking paid subscriptions.
+
+## Shared collaboration layer
+- Uses the existing HLR HQ Supabase authentication; no second account system
+- Active HLR staff can create/update shared Creator Suite projects
+- Shared comments/handoffs are stored in HLR HQ
+- Realtime project/comment updates and live team presence are enabled
+- Owner-only project deletion through RLS
+- Local media stays on-device unless a member explicitly saves derived project state/notes
+- Shared module state uses an atomic JSONB patch RPC to reduce lost updates between collaborators
 
 ## Working in this prototype
 1. **HLR Audio Inspector**

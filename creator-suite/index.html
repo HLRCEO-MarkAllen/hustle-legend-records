@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#09090c">
+<title>HLR Creator Suite — Prototype</title>
+<link rel="stylesheet" href="../site-shell.css">
+<style>
+:root{--suite:#d7af45;--suite2:#f0d278;--panel:#111118;--panel2:#171722;--line:#2c2c3c;--muted:#9b9bad;--ok:#54d39a;--warn:#f3b95f}
+body{background:linear-gradient(180deg,#09090c,#0d0d13);color:#f5f5f7}
+.top{background:#09090cf2;border-bottom:1px solid var(--line)}
+.brand{color:var(--suite2)}
+.hero{padding:64px 0 38px;background:radial-gradient(circle at 80% 10%,rgba(215,175,69,.18),transparent 28rem),linear-gradient(135deg,#09090c,#141119 65%,#09090c)}
+.hero h1{font-family:Inter,system-ui,sans-serif;font-size:clamp(3rem,8vw,6rem);letter-spacing:-.055em}
+.hero .lead{max-width:900px}
+.badge{display:inline-flex;align-items:center;border:1px solid #4a4230;border-radius:999px;padding:6px 10px;font-size:.74rem;color:#e3d29f;background:#17140d}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.panel{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--panel),#0d0d13);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool{position:relative;overflow:hidden}
+.tool h2{margin:5px 0 6px}
+.tool .state{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#e0c476}
+.tool.ready{border-color:#5e532f}
+.tool.planned{opacity:.78}
+.tool.planned:after{content:"PLANNED";position:absolute;right:12px;top:12px;font-size:.66rem;letter-spacing:.12em;color:#8f8f9f}
+.workspace{display:none;margin-top:14px}
+.workspace.active{display:block}
+fieldset{border:0;padding:0;margin:0}
+label{font-size:.76rem;color:#aaa;display:block;margin:10px 0 5px}
+input,textarea,select{width:100%;background:#0b0b10;color:#fff;border:1px solid #303043;border-radius:10px;padding:10px 11px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.result{margin-top:12px;padding:14px;border:1px solid #353548;border-radius:12px;background:#0c0c12;white-space:pre-wrap}
+.metric{padding:14px;border:1px solid #313144;border-radius:12px;background:#0c0c12}
+.metric strong{display:block;font-size:1.5rem;color:var(--suite2)}
+.metric span{font-size:.76rem;color:var(--muted)}
+.checks{display:grid;gap:8px;margin-top:10px}
+.checks label{display:flex;align-items:center;gap:9px;margin:0;padding:10px;border:1px solid #2b2b3c;border-radius:10px;background:#0d0d13;color:#ddd}
+.checks input{width:auto}
+.local-note{margin-top:12px;padding:12px;border-left:3px solid var(--suite);background:#18150e;color:#d9c998;font-size:.82rem}
+.small{font-size:.79rem;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:800px){.toolgrid,.two,.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap nav"><a class="brand" href="../hq-v2.html">HUSTLE LEGEND RECORDS</a><div class="links"><a href="#tools">Creator Suite</a><a href="../team/workspace/">Team Workspace</a><a href="../hq-v2.html">HQ</a></div></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">PRIVATE TEAM PROTOTYPE · LOCAL-FIRST</div>
+    <h1>HLR CREATOR<br>SUITE.</h1>
+    <p class="lead">One private toolkit for HLR artists, producers, A&amp;R, radio and management. The first version focuses on jobs we can do locally in the browser with no recurring AI or media-processing bill.</p>
+    <div class="toolbar"><span class="badge">V1 PROTOTYPE</span><span class="badge">NO UPLOAD REQUIRED</span><span class="badge">NO PRODUCTION DEPLOYMENT</span></div>
+  </div>
+</header>
+
+<main>
+<section class="section" id="tools"><div class="wrap">
+  <div class="eyebrow">WORKING V1</div>
+  <h2 class="big">Four tools that save time now.</h2>
+  <div class="toolgrid">
+    <article class="panel tool ready"><div class="state">Working prototype</div><h2>HLR Audio Inspector</h2><p>Analyze a local audio file for duration, sample rate, channels, peak level, approximate RMS and likely clipping without uploading unreleased music.</p><button class="btn primary" data-open="audio">OPEN INSPECTOR</button></article>
+    <article class="panel tool ready"><div class="state">Working prototype</div><h2>HLR Release Manager</h2><p>Build a release record, track metadata/rights readiness, save it locally and export a portable JSON handoff for the team.</p><button class="btn primary" data-open="release">OPEN RELEASE MANAGER</button></article>
+    <article class="panel tool ready"><div class="state">Working prototype</div><h2>HLR Songwriting Lab</h2><p>Fast writing diagnostics: word count, line count, approximate syllable count, repeated end-rhyme families and a scratchpad that stays on-device.</p><button class="btn primary" data-open="writing">OPEN WRITING LAB</button></article>
+    <article class="panel tool ready"><div class="state">Working prototype</div><h2>HLR Promotion Engine</h2><p>Generate usable promo-caption starting points from release details with zero API calls. It drafts; the artist still approves before publishing.</p><button class="btn primary" data-open="promo">OPEN PROMOTION ENGINE</button></article>
+  </div>
+
+  <section class="workspace panel" id="ws-audio">
+    <div class="eyebrow">AUDIO INSPECTOR</div><h2>Local technical preflight</h2>
+    <input id="audioFile" type="file" accept="audio/*">
+    <div class="local-note">Your selected audio is decoded and measured in this browser session. This prototype does not upload the file.</div>
+    <div id="audioStatus" class="small" style="margin-top:10px">Choose a WAV, MP3, M4A or browser-decodable audio file.</div>
+    <div id="audioMetrics" class="three" style="margin-top:14px"></div>
+  </section>
+
+  <section class="workspace panel" id="ws-release">
+    <div class="eyebrow">RELEASE MANAGER</div><h2>Release readiness record</h2>
+    <div class="two">
+      <div><label>Artist</label><input id="relArtist" placeholder="Artist name"></div>
+      <div><label>Release title</label><input id="relTitle" placeholder="Single / EP / album"></div>
+      <div><label>UPC</label><input id="relUpc" placeholder="UPC / EAN"></div>
+      <div><label>Release date</label><input id="relDate" type="date"></div>
+    </div>
+    <label>Tracks / ISRC notes</label><textarea id="relTracks" placeholder="1. Song Title — ISRC&#10;2. Song Title — ISRC"></textarea>
+    <label>Contributors / credits</label><textarea id="relCredits" placeholder="Writers, producers, features, engineers, artwork..."></textarea>
+    <div class="checks">
+      <label><input type="checkbox" data-relcheck="masters"> Master ownership / authorization verified</label>
+      <label><input type="checkbox" data-relcheck="splits"> Composition splits verified</label>
+      <label><input type="checkbox" data-relcheck="samples"> Samples / third-party material cleared</label>
+      <label><input type="checkbox" data-relcheck="metadata"> Metadata and identifiers reviewed</label>
+      <label><input type="checkbox" data-relcheck="assets"> Final WAV / clean / instrumental / artwork assets ready</label>
+    </div>
+    <div class="toolbar"><button class="btn primary" id="saveRelease">SAVE LOCALLY</button><button class="btn" id="exportRelease">EXPORT JSON</button><button class="btn" id="clearRelease">CLEAR</button></div>
+    <div id="releaseStatus" class="result">No local release record saved yet.</div>
+  </section>
+
+  <section class="workspace panel" id="ws-writing">
+    <div class="eyebrow">SONGWRITING LAB</div><h2>Writing diagnostics</h2>
+    <textarea id="lyricsInput" placeholder="Paste or write lyrics here..."></textarea>
+    <div class="three" style="margin-top:14px">
+      <div class="metric"><strong id="wordCount">0</strong><span>words</span></div>
+      <div class="metric"><strong id="lineCount">0</strong><span>non-empty lines</span></div>
+      <div class="metric"><strong id="syllableCount">0</strong><span>approx. syllables</span></div>
+    </div>
+    <div class="result" id="rhymeResult">End-rhyme families will appear here as you write.</div>
+    <div class="small">Syllable/rhyme analysis is heuristic, not a pronunciation dictionary. Use it as a writing aid—not a final lyrical authority.</div>
+  </section>
+
+  <section class="workspace panel" id="ws-promo">
+    <div class="eyebrow">PROMOTION ENGINE</div><h2>Local caption builder</h2>
+    <div class="two">
+      <div><label>Artist</label><input id="promoArtist" placeholder="Mark Allen"></div>
+      <div><label>Release / song</label><input id="promoTitle" placeholder="Song or project title"></div>
+      <div><label>Angle</label><select id="promoAngle"><option value="story">Story / meaning</option><option value="energy">Energy / performance</option><option value="proof">Press / momentum</option><option value="direct">Direct call-to-listen</option></select></div>
+      <div><label>Primary link</label><input id="promoLink" placeholder="https://..."></div>
+    </div>
+    <label>One-line context</label><textarea id="promoContext" placeholder="What should people know about this song or moment?"></textarea>
+    <button class="btn primary" id="buildPromo">BUILD 3 OPTIONS</button>
+    <div id="promoResult" class="result">Add the release details and generate.</div>
+  </section>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="eyebrow">ROADMAP</div>
+  <h2 class="big">One suite. Ten modules.</h2>
+  <div class="grid">
+    <article class="card"><h3>HLR Recording Studio</h3><p>Browser recording, takes, vocal stacks and demo sessions. Planned around Web Audio / Tone.js.</p></article>
+    <article class="card"><h3>HLR Mix &amp; Master</h3><p>Guided processing chains, metering and export. Built as assistive processing—not a fake “one-click Grammy mix.”</p></article>
+    <article class="card"><h3>HLR Beat Lab</h3><p>Chord, bass, drums and MIDI workflows with producer-friendly export.</p></article>
+    <article class="card"><h3>HLR Music Video Studio</h3><p>Local beat-synced cuts, aspect-ratio exports and clip preparation using browser media tooling.</p></article>
+    <article class="card"><h3>HLR Royalty Tracker</h3><p>Read from verified HQ rights/revenue data; never invent splits or cash.</p></article>
+    <article class="card"><h3>HLR Radio Automation</h3><p>Rotation planning, show prep, podcast/radio scheduling and station handoff workflows.</p></article>
+  </div>
+  <div class="notice" style="margin-top:20px">Prototype principle: unreleased music stays local by default; rights and money remain tied to verified HQ records; no publishing, payout, or release action happens without the required human approval.</div>
+</div></section>
+</main>
+
+<footer class="footer"><div class="wrap">HLR Creator Suite prototype · Hustle Legend Records LLC · Not a production release</div></footer>
+<script src="./app.js"></script>
+</body>
+</html>

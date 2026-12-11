@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#09090c">
+<title>HLR Creator Suite — Prototype</title>
+<link rel="stylesheet" href="../site-shell.css">
+<style>
+:root{--suite:#d7af45;--suite2:#f0d278;--panel:#111118;--panel2:#171722;--line:#2c2c3c;--muted:#9b9bad;--ok:#54d39a;--warn:#f3b95f}
+body{background:linear-gradient(180deg,#09090c,#0d0d13);color:#f5f5f7}
+.top{background:#09090cf2;border-bottom:1px solid var(--line)}
+.brand{color:var(--suite2)}
+.hero{padding:64px 0 38px;background:radial-gradient(circle at 80% 10%,rgba(215,175,69,.18),transparent 28rem),linear-gradient(135deg,#09090c,#141119 65%,#09090c)}
+.hero h1{font-family:Inter,system-ui,sans-serif;font-size:clamp(3rem,8vw,6rem);letter-spacing:-.055em}
+.hero .lead{max-width:900px}
+.badge{display:inline-flex;align-items:center;border:1px solid #4a4230;border-radius:999px;padding:6px 10px;font-size:.74rem;color:#e3d29f;background:#17140d}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.panel{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--panel),#0d0d13);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool{position:relative;overflow:hidden}
+.tool h2{margin:5px 0 6px}
+.tool .state{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#e0c476}
+.tool.ready{border-color:#5e532f}
+.tool.planned{opacity:.78}
+.tool.planned:after{content:"PLANNED";position:absolute;right:12px;top:12px;font-size:.66rem;letter-spacing:.12em;color:#8f8f9f}
+.workspace{display:none;margin-top:14px}
+.workspace.active{display:block}
+fieldset{border:0;padding:0;margin:0}
+label{font-size:.76rem;color:#aaa;display:block;margin:10px 0 5px}
+input,textarea,select{width:100%;background:#0b0b10;color:#fff;border:1px solid #303043;border-radius:10px;padding:10px 11px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.result{margin-top:12px;padding:14px;border:1px solid #353548;border-radius:12px;background:#0c0c12;white-space:pre-wrap}
+.metric{padding:14px;border:1px solid #313144;border-radius:12px;background:#0c0c12}
+.metric strong{display:block;font-size:1.5rem;color:var(--suite2)}
+.metric span{font-size:.76rem;color:var(--muted)}
+.checks{display:grid;gap:8px;margin-top:10px}
+.checks label{display:flex;align-items:center;gap:9px;margin:0;padding:10px;border:1px solid #2b2b3c;border-radius:10px;background:#0d0d13;color:#ddd}
+.checks input{width:auto}
+.local-note{margin-top:12px;padding:12px;border-left:3px solid var(--suite);background:#18150e;color:#d9c998;font-size:.82rem}
+.small{font-size:.79rem;color:var(--muted)}
+.hidden{display:none!important}
+.collab-wrap{display:grid;gap:14px}
+.collab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.project-list{display:grid;gap:12px;margin-top:14px}
+.project-card{padding:15px;border:1px solid #303043;border-radius:14px;background:#0d0d13}
+.project-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.project-head h3{margin:0 0 4px}
+.project-meta{font-size:.76rem;color:var(--muted)}
+.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.project-comments{display:grid;gap:7px;margin-top:12px}
+.comment{padding:9px 10px;border-left:2px solid #5d5133;background:#121219;border-radius:0 8px 8px 0}
+.comment strong{display:block;font-size:.74rem;color:#e1cb8c}
+.comment span{font-size:.84rem;color:#d3d3dc}
+.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 10px rgba(84,211,154,.6)}
+.active-project{padding:12px;border:1px solid #635429;background:#1b170e;border-radius:12px;color:#e5cf8c;margin:12px 0}
+@media(max-width:800px){.toolgrid,.two,.three,.collab-stats{grid-template-columns:1fr}.project-head{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap nav"><a class="brand" href="../hq-v2.html">HUSTLE LEGEND RECORDS</a><div class="links"><a href="#tools">Creator Suite</a><a href="../team/workspace/">Team Workspace</a><a href="../hq-v2.html">HQ</a></div></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">PRIVATE TEAM PROTOTYPE · LOCAL-FIRST</div>
+    <h1>HLR CREATOR<br>SUITE.</h1>
+    <p class="lead">One private toolkit for HLR artists, producers, A&amp;R, radio and management. The first version focuses on jobs we can do locally in the browser with no recurring AI or media-processing bill.</p>
+    <div class="toolbar"><span class="badge">V1 PROTOTYPE</span><span class="badge">NO UPLOAD REQUIRED</span><span class="badge">NO PRODUCTION DEPLOYMENT</span></div>
+  </div>
+</header>
+
+<main>
+<section class="section" id="collaboration"><div class="wrap">
+  <div class="eyebrow">SHARED HLR WORKSPACE</div>
+  <h2 class="big">See it together. Work it together.</h2>
+  <div id="collabLoggedOut" class="panel">
+    <h2>Use your HLR HQ account.</h2>
+    <p>Approved HLR staff use the same secure account here—no second login system.</p>
+    <a class="btn primary" href="../hq-v2.html">SIGN IN TO HLR HQ</a>
+  </div>
+  <div id="collabWorkspace" class="collab-wrap hidden">
+    <div class="collab-stats">
+      <div class="metric"><strong id="collabUser">—</strong><span>signed in</span></div>
+      <div class="metric"><strong id="onlineCount">0</strong><span>team members online</span></div>
+      <div class="metric"><strong id="sharedProjectCount">0</strong><span>shared projects</span></div>
+    </div>
+    <div id="onlineNames" class="small"></div>
+    <div id="collabStatus" class="local-note">Connecting to HLR Creator Suite…</div>
+    <div class="panel">
+      <h2>Create shared project</h2>
+      <form id="projectForm">
+        <div class="two">
+          <div><label>Project title</label><input id="projectTitle" maxlength="200" required placeholder="Example: Say No More release prep"></div>
+          <div><label>Module</label><select id="projectModule">
+            <option value="general">General</option><option value="audio">Audio Inspector</option><option value="release">Release Manager</option><option value="writing">Songwriting Lab</option><option value="promo">Promotion Engine</option><option value="recording">Recording Studio</option><option value="mix_master">Mix & Master</option><option value="beat_lab">Beat Lab</option><option value="video">Music Video Studio</option><option value="royalty">Royalty Tracker</option><option value="radio">Radio Automation</option>
+          </select></div>
+          <div><label>Owner</label><select id="projectOwner"></select></div>
+          <div><label>Status</label><select id="projectStatus"><option value="active">Active</option><option value="waiting">Waiting</option><option value="review">Review</option><option value="completed">Completed</option></select></div>
+        </div>
+        <label>Shared brief / next action</label><textarea id="projectSummary" maxlength="6000" placeholder="What is the team working on, and what should happen next?"></textarea>
+        <button class="btn primary">CREATE SHARED PROJECT</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="project-head"><div><h2>Team projects</h2><p class="small">Updates appear automatically while this page is open.</p></div><button class="btn" id="refreshProjects" type="button">REFRESH</button></div>
+      <div id="projectList" class="project-list"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="tools"><div class="wrap">
+  <div class="eyebrow">WORKING V1</div>
+  <h2 class="big">Four tools that save time now.</h2>
+  <div class="toolgrid">
+    <article class="panel tool ready"><div class="state">Working prototype</div><h2>HLR Audio Inspector</h2><p>Analyze a local audio file for duration, sample rate, channels, peak level, approximate RMS and likely clipping without uploading unreleased music.</p><button class="btn primary" data-open="audio">OPEN INSPECTOR</button></article>
+    <article class="panel tool ready"><div class="state">Working prototype</div><h2>HLR Release Manager</h2><p>Build a release record, track metadata/rights readiness, save it locally and export a portable JSON handoff for the team.</p><button class="btn primary" data-open="release">OPEN RELEASE MANAGER</button></article>
+    <article class="panel tool ready"><div class="state">Working prototype</div><h2>HLR Songwriting Lab</h2><p>Fast writing diagnostics: word count, line count, approximate syllable count, repeated end-rhyme families and a scratchpad that stays on-device.</p><button class="btn primary" data-open="writing">OPEN WRITING LAB</button></article>
+    <article class="panel tool ready"><div class="state">Working prototype</div><h2>HLR Promotion Engine</h2><p>Generate usable promo-caption starting points from release details with zero API calls. It drafts; the artist still approves before publishing.</p><button class="btn primary" data-open="promo">OPEN PROMOTION ENGINE</button></article>
+  </div>
+
+  <section class="workspace panel" id="ws-audio">
+    <div class="eyebrow">AUDIO INSPECTOR</div><h2>Local technical preflight</h2>
+    <div class="active-project" id="audioProjectBar">Local-only mode · open a shared Audio Inspector project above if you want the team to see saved metrics.</div>
+    <input id="audioFile" type="file" accept="audio/*">
+    <div class="local-note">Your selected audio is decoded and measured in this browser session. This prototype does not upload the file.</div>
+    <div id="audioStatus" class="small" style="margin-top:10px">Choose a WAV, MP3, M4A or browser-decodable audio file.</div>
+    <div id="audioMetrics" class="three" style="margin-top:14px"></div>
+    <button class="btn hidden" id="saveAudioShared" type="button">SAVE METRICS TO SHARED PROJECT</button>
+  </section>
+
+  <section class="workspace panel" id="ws-release">
+    <div class="eyebrow">RELEASE MANAGER</div><h2>Release readiness record</h2>
+    <div class="active-project" id="releaseProjectBar">Local-only mode · open a shared Release Manager project above to collaborate.</div>
+    <div class="two">
+      <div><label>Artist</label><input id="relArtist" placeholder="Artist name"></div>
+      <div><label>Release title</label><input id="relTitle" placeholder="Single / EP / album"></div>
+      <div><label>UPC</label><input id="relUpc" placeholder="UPC / EAN"></div>
+      <div><label>Release date</label><input id="relDate" type="date"></div>
+    </div>
+    <label>Tracks / ISRC notes</label><textarea id="relTracks" placeholder="1. Song Title — ISRC&#10;2. Song Title — ISRC"></textarea>
+    <label>Contributors / credits</label><textarea id="relCredits" placeholder="Writers, producers, features, engineers, artwork..."></textarea>
+    <div class="checks">
+      <label><input type="checkbox" data-relcheck="masters"> Master ownership / authorization verified</label>
+      <label><input type="checkbox" data-relcheck="splits"> Composition splits verified</label>
+      <label><input type="checkbox" data-relcheck="samples"> Samples / third-party material cleared</label>
+      <label><input type="checkbox" data-relcheck="metadata"> Metadata and identifiers reviewed</label>
+      <label><input type="checkbox" data-relcheck="assets"> Final WAV / clean / instrumental / artwork assets ready</label>
+    </div>
+    <div class="toolbar"><button class="btn primary" id="saveRelease">SAVE LOCALLY</button><button class="btn hidden" id="saveReleaseShared" type="button">SAVE TO SHARED PROJECT</button><button class="btn" id="exportRelease">EXPORT JSON</button><button class="btn" id="clearRelease">CLEAR</button></div>
+    <div id="releaseStatus" class="result">No local release record saved yet.</div>
+  </section>
+
+  <section class="workspace panel" id="ws-writing">
+    <div class="eyebrow">SONGWRITING LAB</div><h2>Writing diagnostics</h2>
+    <div class="active-project" id="writingProjectBar">Local-only mode · open a shared Songwriting project above to collaborate on a draft.</div>
+    <textarea id="lyricsInput" placeholder="Paste or write lyrics here..."></textarea>
+    <div class="three" style="margin-top:14px">
+      <div class="metric"><strong id="wordCount">0</strong><span>words</span></div>
+      <div class="metric"><strong id="lineCount">0</strong><span>non-empty lines</span></div>
+      <div class="metric"><strong id="syllableCount">0</strong><span>approx. syllables</span></div>
+    </div>
+    <div class="result" id="rhymeResult">End-rhyme families will appear here as you write.</div>
+    <div class="toolbar"><button class="btn hidden" id="saveWritingShared" type="button">SAVE DRAFT TO SHARED PROJECT</button></div>
+    <div class="small">Syllable/rhyme analysis is heuristic, not a pronunciation dictionary. Use it as a writing aid—not a final lyrical authority.</div>
+  </section>
+
+  <section class="workspace panel" id="ws-promo">
+    <div class="eyebrow">PROMOTION ENGINE</div><h2>Local caption builder</h2>
+    <div class="active-project" id="promoProjectBar">Local-only mode · open a shared Promotion project above to collaborate.</div>
+    <div class="two">
+      <div><label>Artist</label><input id="promoArtist" placeholder="Mark Allen"></div>
+      <div><label>Release / song</label><input id="promoTitle" placeholder="Song or project title"></div>
+      <div><label>Angle</label><select id="promoAngle"><option value="story">Story / meaning</option><option value="energy">Energy / performance</option><option value="proof">Press / momentum</option><option value="direct">Direct call-to-listen</option></select></div>
+      <div><label>Primary link</label><input id="promoLink" placeholder="https://..."></div>
+    </div>
+    <label>One-line context</label><textarea id="promoContext" placeholder="What should people know about this song or moment?"></textarea>
+    <div class="toolbar"><button class="btn primary" id="buildPromo">BUILD 3 OPTIONS</button><button class="btn hidden" id="savePromoShared" type="button">SAVE TO SHARED PROJECT</button></div>
+    <div id="promoResult" class="result">Add the release details and generate.</div>
+  </section>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="eyebrow">ROADMAP</div>
+  <h2 class="big">One suite. Ten modules.</h2>
+  <div class="grid">
+    <article class="card"><h3>HLR Recording Studio</h3><p>Browser recording, takes, vocal stacks and demo sessions. Planned around Web Audio / Tone.js.</p></article>
+    <article class="card"><h3>HLR Mix &amp; Master</h3><p>Guided processing chains, metering and export. Built as assistive processing—not a fake “one-click Grammy mix.”</p></article>
+    <article class="card"><h3>HLR Beat Lab</h3><p>Chord, bass, drums and MIDI workflows with producer-friendly export.</p></article>
+    <article class="card"><h3>HLR Music Video Studio</h3><p>Local beat-synced cuts, aspect-ratio exports and clip preparation using browser media tooling.</p></article>
+    <article class="card"><h3>HLR Royalty Tracker</h3><p>Read from verified HQ rights/revenue data; never invent splits or cash.</p></article>
+    <article class="card"><h3>HLR Radio Automation</h3><p>Rotation planning, show prep, podcast/radio scheduling and station handoff workflows.</p></article>
+  </div>
+  <div class="notice" style="margin-top:20px">Prototype principle: unreleased music stays local by default; rights and money remain tied to verified HQ records; no publishing, payout, or release action happens without the required human approval.</div>
+</div></section>
+</main>
+
+<footer class="footer"><div class="wrap">HLR Creator Suite prototype · Hustle Legend Records LLC · Not a production release</div></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

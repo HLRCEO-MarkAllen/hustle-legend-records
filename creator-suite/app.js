@@ -41,6 +41,8 @@ async function loadCollab(){
     staff=await staffSession();
     $('#collabLoggedOut').classList.toggle('hidden',!!staff);
     $('#collabWorkspace').classList.toggle('hidden',!staff);
+    $('#tools')?.classList.toggle('hidden',!staff);
+    $('#roadmap')?.classList.toggle('hidden',!staff);
     if(!staff){return}
     const [peopleRes,projectRes]=await Promise.all([
       db.from('staff_profiles').select('user_id,display_name,role').eq('active',true).order('display_name'),

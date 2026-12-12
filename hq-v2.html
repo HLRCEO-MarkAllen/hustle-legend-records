@@ -408,6 +408,7 @@ const HQ_URL='https://hustlelegendrecords.com/hq-v2.html';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=(v='')=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+const safeUrl=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:''}catch{return ''}};
 const fmt=d=>d?new Date(d).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'—';
 const badge=v=>'<span class="badge '+esc(v||'')+'">'+esc((v||'').replaceAll('_',' '))+'</span>';
 const empty=t=>'<div class="empty">'+esc(t)+'</div>';
@@ -839,7 +840,7 @@ function renderCommunications(){
     const controls='<select style="width:auto;min-width:112px" onchange="window.setCommStatus(\''+x.id+'\',this.value)">'+
       ['new','follow_up','waiting','closed','info'].map(s=>'<option value="'+s+'" '+(s===x.status?'selected':'')+'>'+s.replaceAll('_',' ')+'</option>').join('')+
       '</select>';
-    const link=x.display_url?'<a class="btn" href="'+esc(x.display_url)+'" target="_blank" rel="noopener">Open email</a>':'';
+    const url=safeUrl(x.display_url);const link=x.display_url?(url?'<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open email</a>':'<span>Link blocked (not https)</span>'):'';
     return '<div class="row"><div><strong>'+esc(x.subject)+'</strong><div class="meta">'+esc(x.direction)+' · '+esc(x.category)+' · '+esc(who)+' · '+esc(fmt(x.occurred_at))+'</div><div class="meta" style="margin-top:6px">'+esc(x.snippet||'')+'</div></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+badge(x.status)+controls+link+'</div></div>';
   }).join(''):empty('No communications tracked yet.');
 }

@@ -121,8 +121,9 @@ body.case-track>main,body.case-track>.wrap{width:min(960px,calc(100% - 40px));ma
 .case-archive .note{margin-top:34px!important;padding:18px 20px!important;border:0!important;border-left:4px solid var(--red)!important;border-radius:0!important;background:rgba(10,10,10,.55)!important;color:var(--wg)!important}
 
 /* ---------- buttons: the homepage's red buy style, ivory outline for the rest ---------- */
-body .btn,body .reveal,.switch button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px!important;border:2px solid var(--iv)!important;border-radius:0!important;background:transparent!important;color:var(--iv)!important;font:600 17px/1.1 var(--osw)!important;letter-spacing:.5px;text-transform:uppercase;box-shadow:none!important;transform:none!important;cursor:pointer}
-body .btn:hover,body .reveal:hover,.switch button:hover{border-color:var(--bred)!important;color:var(--iv)!important}
+/* site.js also adds .reveal to entire sections for scroll effects. */
+body .btn,body button.reveal,.switch button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px!important;border:2px solid var(--iv)!important;border-radius:0!important;background:transparent!important;color:var(--iv)!important;font:600 17px/1.1 var(--osw)!important;letter-spacing:.5px;text-transform:uppercase;box-shadow:none!important;transform:none!important;cursor:pointer}
+body .btn:hover,body button.reveal:hover,.switch button:hover{border-color:var(--bred)!important;color:var(--iv)!important}
 body .btn.primary,.switch button.active{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
 body .btn.primary:hover{background:var(--redh)!important;border-color:var(--redh)!important}
 

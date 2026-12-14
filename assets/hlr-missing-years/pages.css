@@ -192,3 +192,18 @@ body.pg.wide>main{width:min(1180px,calc(100% - 40px))}
   .case-existing .hlr-verified-press-list a{flex-wrap:wrap;white-space:normal}
   .case-existing .case-utility a{overflow-wrap:anywhere}
 }
+
+/* The case panel already has a second column for the station art. Keep
+   its title above the emblems and out of the legacy two-column layout. */
+.case-podcast .station-heading{flex-wrap:wrap}
+.case-podcast .station-heading > div{flex-basis:100%}
+.case-radio .case-live-copy .heroGrid{grid-template-columns:minmax(0,1fr)}
+/* Scale the long blackletter headings to the space inside the file. */
+@supports (font-size: 1cqi){
+  :is(.case-team,.case-licensing,.case-podcast) .case-live-copy{container-type:inline-size;width:100%}
+  .case-team .case-panel h1{font-size:min(96px,10.7cqi)!important}
+  .case-licensing .case-panel h1{font-size:min(96px,16cqi)!important}
+  .case-podcast .case-panel h1{font-size:min(96px,15cqi)!important}
+  .case-podcast .prop{container-type:inline-size}
+  .case-podcast .prop .inv b{font-size:min(96px,24cqi)}
+}

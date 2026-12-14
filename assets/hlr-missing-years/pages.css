@@ -165,10 +165,14 @@ body.pg.wide>main{width:min(1180px,calc(100% - 40px))}
 .case-existing .case-panel .case-station-clock{min-width:min(250px,100%)}
 .case-existing .case-panel .inv{padding-inline:0}
 .case-existing .case-panel .inv b{overflow-wrap:anywhere}
-.case-existing main .case-paper-card,.case-existing main .case-person{position:relative;background:#e4d6b3 url(paper.webp);background-blend-mode:multiply;color:#201913;border:1px solid #b5a789;border-radius:2px;overflow-wrap:anywhere}
-.case-existing main .case-paper-card :is(p,h2,h3,li,.tag,.tagline,.price),.case-existing main .case-person :is(p,h2,h3,.role){color:#251b15!important}
+.case-existing main .case-paper-card,.case-existing main .case-person{position:relative;background:#e4d6b3 url(paper.webp)!important;background-blend-mode:multiply;color:#201913;border:1px solid #b5a789;border-radius:2px;overflow-wrap:anywhere}
+.case-existing main :is(.case-paper-card,.case-person) :is(p,h2,h3,li,.tag,.tagline,.price,.role,strong,em,small,.fine,.muted){color:#251b15!important}
 .case-existing main .case-paper-card a:not(.btn),.case-existing main .case-person a:not(.btn){color:#6d0710;text-decoration:underline}
 .case-existing main :is(.case-paper-card,.case-person) a.btn{background:#9a0913!important;color:#fff!important;border:0}
+/* Legacy card decorations protrude into the adjacent column. */
+.case-existing .card::after{content:none}
+.case-existing main .case-paper-card .eyebrow{color:#740d16;background:none}
+.case-existing main .section .grid:not(.case-crew){grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .case-existing .case-person{overflow:visible}
 .case-existing .case-person::before{content:"";position:absolute;z-index:2;pointer-events:none;top:-6px;left:34%;width:32%;height:17px;background:#e9dcb8dd;transform:rotate(-5deg)}
 .case-existing .case-person img{filter:none}
@@ -191,4 +195,30 @@ body.pg.wide>main{width:min(1180px,calc(100% - 40px))}
   .case-existing .case-panel .clip{box-sizing:border-box}
   .case-existing .hlr-verified-press-list a{flex-wrap:wrap;white-space:normal}
   .case-existing .case-utility a{overflow-wrap:anywhere}
+}
+
+/* The case panel already has a second column for the station art. Keep
+   its title above the emblems and out of the legacy two-column layout. */
+.case-podcast .station-heading{flex-wrap:wrap}
+.case-podcast .station-heading > div{flex-basis:100%}
+.case-radio .case-live-copy .heroGrid{grid-template-columns:minmax(0,1fr)}
+/* Scale the long blackletter headings to the space inside the file. */
+@supports (font-size: 1cqi){
+  :is(.case-team,.case-licensing,.case-podcast) .case-live-copy{container-type:inline-size;width:100%}
+  .case-team .case-panel h1{font-size:min(96px,10.7cqi)!important}
+  .case-licensing .case-panel h1{font-size:min(96px,16cqi)!important}
+  .case-podcast .case-panel h1{font-size:min(96px,15cqi)!important}
+  .case-podcast .prop{container-type:inline-size}
+  .case-podcast .prop .inv b{font-size:min(96px,24cqi)}
+}
+
+/* Leave the reading area clear. The same Passport button and accessible
+   label stay available beside the logo in the sticky mobile header. */
+@media(max-width:640px){
+  .case-existing #hlr-passport{top:14px;bottom:auto!important;min-height:44px;padding:6px 10px!important}
+  .case-existing #hlr-passport span{display:none}
+  .case-existing main .section > .wrap{width:100%}
+  .case-existing main .section{padding-inline:16px!important}
+  .case-merch .drop{padding:12px}
+  .case-licensing .section a.btn[href^="mailto:"]{font-size:15px!important;text-transform:none;padding-inline:8px!important;overflow-wrap:anywhere}
 }

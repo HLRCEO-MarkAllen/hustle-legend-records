@@ -1,0 +1,579 @@
+/* Isolated page styles. Color, display and button tokens come from archive.css. */
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-regular.woff) format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url(../hlr-missing-years/producer-caveat-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(../hlr-missing-years/danie-barlow-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-block: 20px 78px;
+}
+body {
+  --poster: Anton, Impact, Oswald, Barlow, sans-serif;
+  --pen: "Nothing You Could Do", var(--hand);
+  --paper: url(../hlr-missing-years/paper.webp);
+  --grain: url(../hlr-missing-years/grain.webp);
+  --pad: clamp(18px, 5vw, 64px);
+  --width: min(1180px, 100% - var(--pad) * 2);
+  --accent: #ff4852;
+  --rule: 1px solid #f1e9da47;
+  --rip: polygon(
+    0 6%,
+    8% 2%,
+    9% 8%,
+    18% 0,
+    33% 7%,
+    41% 2%,
+    43% 9%,
+    59% 0,
+    71% 6%,
+    74% 1%,
+    97% 4%,
+    100% 1%,
+    98% 22%,
+    100% 40%,
+    97% 61%,
+    100% 94%,
+    93% 98%,
+    71% 93%,
+    68% 100%,
+    45% 95%,
+    22% 99%,
+    16% 91%,
+    1% 100%,
+    3% 76%,
+    0 58%,
+    2% 44%
+  );
+  margin: 0;
+  background: #141211 var(--grain);
+  background-blend-mode: overlay;
+  color: var(--iv);
+  font:
+    400 16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+}
+.jump {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  padding: 12px 18px;
+  background: var(--bk);
+  z-index: 99;
+}
+.jump:focus {
+  top: 1rem;
+}
+.hlr-shell-more > div {
+  max-height: 75svh;
+  overflow: auto;
+}
+main {
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+main :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+main :is(h2, h3) {
+  font: 600 clamp(24px, 3vw, 38px)/1.12 var(--osw);
+  text-wrap: balance;
+}
+main :is(p, li) {
+  text-wrap: pretty;
+}
+main p + p {
+  margin-top: 1em;
+}
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+main a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+main a:hover {
+  text-decoration-thickness: 2px;
+}
+main :is(a, button, summary, input, textarea, select):focus-visible,
+.jump:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #8d1420 !important;
+}
+main :is(summary, button) {
+  cursor: pointer;
+}
+main .btn {
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  touch-action: manipulation;
+}
+main [hidden] {
+  display: none !important;
+}
+/* Dock the existing Passport beside the logo so it cannot cover reading or playback. */
+#hlr-passport {
+  position: absolute !important;
+  inset: 11px auto auto max(82px, 50% - 534px) !important;
+  align-items: center;
+  min-height: 44px;
+  border-color: #a63b41 !important;
+  color: #f1e9da !important;
+  border-radius: 2px !important;
+  font: 600 16px var(--osw) !important;
+}
+@media (max-width: 700px) {
+  #hlr-passport span {
+    display: none;
+  }
+  #hlr-passport {
+    inset: 8px auto auto 66px !important;
+    padding: 6px !important;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 349px) {
+  .hlr-shell-nav {
+    font-size: 15px;
+    column-gap: 9px;
+  }
+}
+@media (max-width: 318px) {
+  #hlr-passport {
+    position: static !important;
+    margin: 14px auto;
+  }
+}
+.wrap,
+.spread {
+  width: var(--width);
+  margin-inline: auto;
+}
+.mast {
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 80% 66%, #781017aa, transparent 57%),
+    linear-gradient(105deg, #0b0908 30%, #1b1110 83%), var(--grain);
+  background-blend-mode: normal, overlay, normal;
+}
+.mast:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grain);
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+.mast:after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 -18px;
+  height: 36px;
+  background: url(../hlr-missing-years/torn.webp) center/1540px 36px repeat-x;
+  pointer-events: none;
+}
+.spread {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(38px, 6vw, 84px);
+  gap: 24px;
+}
+.slug,
+.eyebrow,
+.label,
+.tag,
+.role,
+.tagline,
+.folder-label span {
+  font: 700 14px/1.35 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+.slug {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-wrap: balance;
+  color: var(--iv);
+}
+.slug:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.intro {
+  min-width: 0;
+}
+.intro h1 {
+  font: 400 clamp(68px, 19vw, 122px)/1 var(--poster);
+  text-transform: uppercase;
+  letter-spacing: -0.018em;
+  margin: 24px 0 34px;
+  width: fit-content;
+  text-shadow: 1px 3px #0005;
+}
+.intro h1 em {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: var(--accent);
+  font: 700 1.07em/0.84 var(--hand);
+  letter-spacing: -0.065em;
+  text-transform: none;
+  transform: rotate(-5deg);
+  margin: -0.08em 0 0 0.21em;
+  text-shadow: 1px 2px 0 #3e090d;
+}
+.scrawl {
+  position: absolute;
+  bottom: -0.14em;
+  left: -3%;
+  width: 108%;
+  height: 0.16em;
+  fill: currentColor;
+}
+.curl {
+  width: 3em;
+  height: auto;
+}
+main .intro .lead {
+  max-width: 48ch;
+  font-size: clamp(16px, 1.3vw, 18px) !important;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.arrange {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 505px);
+  margin: auto;
+  aspect-ratio: 1.25;
+  container-type: inline-size;
+}
+.section {
+  padding-block: clamp(44px, 6.25vw, 86px);
+}
+.section + .section {
+  border-top: var(--rule);
+}
+.big,
+.folder-label h2 {
+  font: 400 clamp(36px, 4.7vw, 66px)/1.1 var(--poster);
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin: 12px 0 24px;
+}
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.grid > * {
+  min-width: 0;
+}
+@media (min-width: 740px) {
+  .spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+  }
+  .arrange {
+    width: 100%;
+    max-width: 590px;
+  }
+  .intro h1 {
+    font-size: clamp(82px, 10.2vw, 149px);
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrawl {
+    animation: ink-in 0.55s ease-out 0.12s backwards;
+  }
+  @keyframes ink-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .btn {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      translate 0.16s;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+/* Ensure display text and gestures remain usable when motion or custom fonts are unavailable. */
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *::before,
+  main *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The letter sits inside a folded airmail envelope. Only the addressed tag is clickable. */
+.arrange {
+  aspect-ratio: 1.18;
+  rotate: 4deg;
+}
+.envelope {
+  position: absolute;
+  inset: 30% 4% 11%;
+  background: #ad9070 var(--paper);
+  background-blend-mode: multiply;
+  box-shadow: 0 8px 32px #070503dd;
+}
+.envelope:before {
+  position: absolute;
+  content: "";
+  inset: -46% 0 50%;
+  background: linear-gradient(155deg, #d3bf9e, #a28c6e 60%);
+  clip-path: polygon(0 48%, 49% 0, 51% 0, 100% 48%, 100% 100%, 0 100%);
+}
+.letter {
+  position: absolute;
+  inset: -50% 6% 10%;
+  rotate: -8deg;
+  color: #241c16;
+  padding: 3cqw 4cqw;
+  background:
+    repeating-linear-gradient(transparent 0 calc(7cqw - 1px), #68645633 calc(7cqw - 1px) 7cqw),
+    #fcf3dd var(--paper);
+  background-blend-mode: multiply;
+  box-shadow: 1px 4px 14px #31190e88;
+}
+.letter strong {
+  display: block;
+  margin: 2cqw 0 0;
+  font: 700 6.8cqw/1 var(--hand);
+  letter-spacing: -0.045em;
+}
+.letter p {
+  font: 700 3.15cqw/1.6 var(--mono);
+  color: #5c191d;
+}
+.to {
+  font: 700 3cqw var(--mono);
+  text-transform: uppercase;
+  border-bottom: 2px solid #8a141c;
+}
+.postmark {
+  position: absolute;
+  top: 2.5cqw;
+  right: 2.5cqw;
+  width: 11cqw;
+  background: #9a222a;
+  border: 1cqw dotted #f3e6c9;
+  padding: 1cqw;
+  rotate: 4deg;
+}
+.postmark:after {
+  position: absolute;
+  content: "";
+  right: 70%;
+  top: 0;
+  width: 12cqw;
+  aspect-ratio: 1;
+  border: 3px double #3e322896;
+  border-radius: 50%;
+}
+.postmark:before {
+  position: absolute;
+  content: "";
+  width: 18cqw;
+  height: 4cqw;
+  right: 140%;
+  top: 35%;
+  background: repeating-linear-gradient(0deg, #4c42387a 0 1px, transparent 1px 1cqw);
+  rotate: -12deg;
+}
+.fold,
+.fold:before,
+.fold:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+.fold {
+  background:
+    linear-gradient(35deg, #e7d6b5 40%, #968365 49%, transparent 50%),
+    linear-gradient(-35deg, #e4cca2 40%, #9c8d73 49%, transparent 50%);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+.fold:before {
+  clip-path: polygon(0 100%, 49% 43%, 51% 43%, 100% 100%);
+  background: #f6e5c3 var(--paper);
+  background-blend-mode: multiply;
+}
+.fold:after {
+  background: repeating-linear-gradient(
+    125deg,
+    #9d1723 0 4cqw,
+    #ecdfc8 4cqw 6cqw,
+    #22344c 6cqw 10cqw,
+    #ecdfc8 10cqw 12cqw
+  );
+  clip-path: polygon(0 0, 1.8% 0, 1.8% 96.8%, 98.2% 96.8%, 98.2% 0, 100% 0, 100% 100%, 0 100%);
+}
+.mailtag {
+  position: absolute;
+  left: 5%;
+  bottom: 12%;
+  rotate: -16deg;
+  border: 3px double;
+  opacity: 0.9;
+  padding: 1cqw 2cqw 0.6cqw;
+  text-transform: uppercase;
+  font: 700 3.2cqw var(--mono);
+  letter-spacing: 0.1em;
+  color: #95111b;
+}
+.postscript {
+  position: absolute;
+  right: 13%;
+  bottom: 3%;
+  rotate: -8deg;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  color: #a60e19;
+}
+.postscript .curl {
+  width: 15cqw;
+  transform: translateY(-53%);
+}
+.postscript a {
+  box-shadow: 0 4px 12px #14080766 !important;
+}
+#directory .big {
+  font: 700 clamp(44px, 6vw, 84px)/1 var(--hand);
+  text-transform: none;
+  rotate: -2deg;
+  margin: 0 0 52px;
+}
+.grid {
+  gap: 44px 30px;
+  counter-reset: door;
+}
+.card {
+  --iv: #201d19;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  counter-increment: door;
+  position: relative;
+  padding: 34px 8% 28px;
+  color: var(--iv);
+  box-shadow: 0 12px 16px #0008;
+  background:
+    linear-gradient(90deg, transparent 5%, #b2172430 5% calc(5% + 1px), transparent calc(5% + 1px)),
+    repeating-linear-gradient(0deg, transparent 0 26px, #47597921 26px 27px),
+    #f9eed2 var(--paper);
+  background-blend-mode: multiply;
+}
+.card:nth-child(even) {
+  background-color: #e8ce9f;
+}
+.card:before {
+  content: "";
+  position: absolute;
+  left: 29%;
+  top: -13px;
+  width: 42%;
+  height: 28px;
+  rotate: -5deg;
+  clip-path: var(--rip);
+  background: #cdc2a8cc;
+}
+.card:nth-child(even):before {
+  rotate: 6deg;
+}
+.card:after {
+  content: counter(door, decimal-leading-zero);
+  position: absolute;
+  right: 5%;
+  top: 3%;
+  font: 700 18px var(--mono);
+  color: #941923;
+}
+.card h2 {
+  margin: 4px 0 16px;
+  font: 700 clamp(31px, 3.3vw, 41px)/1 var(--hand);
+  letter-spacing: -0.035em;
+  color: #80131c;
+}
+.card p {
+  line-height: 27px;
+  margin-bottom: 20px;
+}
+.card p + p {
+  margin-top: 0;
+}
+.card .btn {
+  margin-top: auto;
+}
+.notice {
+  margin-top: 44px;
+  max-width: 88ch;
+  color: var(--wg);
+  padding-left: 22px;
+  border-left: 3px solid var(--red);
+}
+@media (min-width: 1020px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .card:before {
+    animation: ink-in 0.46s ease-out;
+  }
+}

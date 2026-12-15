@@ -1,0 +1,788 @@
+/* Isolated page styles. Color, display and button tokens come from archive.css. */
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-regular.woff) format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url(../hlr-missing-years/producer-caveat-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(../hlr-missing-years/danie-barlow-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-block: 20px 78px;
+}
+body {
+  --poster: Anton, Impact, Oswald, Barlow, sans-serif;
+  --pen: "Nothing You Could Do", var(--hand);
+  --paper: url(../hlr-missing-years/paper.webp);
+  --grain: url(../hlr-missing-years/grain.webp);
+  --pad: clamp(18px, 5vw, 64px);
+  --width: min(1180px, 100% - var(--pad) * 2);
+  --accent: #ff4852;
+  --rule: 1px solid #f1e9da47;
+  --rip: polygon(
+    0 6%,
+    8% 2%,
+    9% 8%,
+    18% 0,
+    33% 7%,
+    41% 2%,
+    43% 9%,
+    59% 0,
+    71% 6%,
+    74% 1%,
+    97% 4%,
+    100% 1%,
+    98% 22%,
+    100% 40%,
+    97% 61%,
+    100% 94%,
+    93% 98%,
+    71% 93%,
+    68% 100%,
+    45% 95%,
+    22% 99%,
+    16% 91%,
+    1% 100%,
+    3% 76%,
+    0 58%,
+    2% 44%
+  );
+  margin: 0;
+  background: #141211 var(--grain);
+  background-blend-mode: overlay;
+  color: var(--iv);
+  font:
+    400 16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+}
+.jump {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  padding: 12px 18px;
+  background: var(--bk);
+  z-index: 99;
+}
+.jump:focus {
+  top: 1rem;
+}
+.hlr-shell-more > div {
+  max-height: 75svh;
+  overflow: auto;
+}
+main {
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+main :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+main :is(h2, h3) {
+  font: 600 clamp(24px, 3vw, 38px)/1.12 var(--osw);
+  text-wrap: balance;
+}
+main :is(p, li) {
+  text-wrap: pretty;
+}
+main p + p {
+  margin-top: 1em;
+}
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+main a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+main a:hover {
+  text-decoration-thickness: 2px;
+}
+main :is(a, button, summary, input, textarea, select):focus-visible,
+.jump:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #8d1420 !important;
+}
+main :is(summary, button) {
+  cursor: pointer;
+}
+main .btn {
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  touch-action: manipulation;
+}
+main [hidden] {
+  display: none !important;
+}
+/* Dock the existing Passport beside the logo so it cannot cover reading or playback. */
+#hlr-passport {
+  position: absolute !important;
+  inset: 11px auto auto max(82px, 50% - 534px) !important;
+  align-items: center;
+  min-height: 44px;
+  border-color: #a63b41 !important;
+  color: #f1e9da !important;
+  border-radius: 2px !important;
+  font: 600 16px var(--osw) !important;
+}
+@media (max-width: 700px) {
+  #hlr-passport span {
+    display: none;
+  }
+  #hlr-passport {
+    inset: 8px auto auto 66px !important;
+    padding: 6px !important;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 349px) {
+  .hlr-shell-nav {
+    font-size: 15px;
+    column-gap: 9px;
+  }
+}
+@media (max-width: 318px) {
+  #hlr-passport {
+    position: static !important;
+    margin: 14px auto;
+  }
+}
+.wrap,
+.spread {
+  width: var(--width);
+  margin-inline: auto;
+}
+.mast {
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 80% 66%, #781017aa, transparent 57%),
+    linear-gradient(105deg, #0b0908 30%, #1b1110 83%), var(--grain);
+  background-blend-mode: normal, overlay, normal;
+}
+.mast:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grain);
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+.mast:after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 -18px;
+  height: 36px;
+  background: url(../hlr-missing-years/torn.webp) center/1540px 36px repeat-x;
+  pointer-events: none;
+}
+.spread {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(38px, 6vw, 84px);
+  gap: 24px;
+}
+.slug,
+.eyebrow,
+.label,
+.tag,
+.role,
+.tagline,
+.folder-label span {
+  font: 700 14px/1.35 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+.slug {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-wrap: balance;
+  color: var(--iv);
+}
+.slug:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.intro {
+  min-width: 0;
+}
+.intro h1 {
+  font: 400 clamp(68px, 19vw, 122px)/1 var(--poster);
+  text-transform: uppercase;
+  letter-spacing: -0.018em;
+  margin: 24px 0 34px;
+  width: fit-content;
+  text-shadow: 1px 3px #0005;
+}
+.intro h1 em {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: var(--accent);
+  font: 700 1.07em/0.84 var(--hand);
+  letter-spacing: -0.065em;
+  text-transform: none;
+  transform: rotate(-5deg);
+  margin: -0.08em 0 0 0.21em;
+  text-shadow: 1px 2px 0 #3e090d;
+}
+.scrawl {
+  position: absolute;
+  bottom: -0.14em;
+  left: -3%;
+  width: 108%;
+  height: 0.16em;
+  fill: currentColor;
+}
+.curl {
+  width: 3em;
+  height: auto;
+}
+main .intro .lead {
+  max-width: 48ch;
+  font-size: clamp(16px, 1.3vw, 18px) !important;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.arrange {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 505px);
+  margin: auto;
+  aspect-ratio: 1.25;
+  container-type: inline-size;
+}
+.section {
+  padding-block: clamp(44px, 6.25vw, 86px);
+}
+.section + .section {
+  border-top: var(--rule);
+}
+.big,
+.folder-label h2 {
+  font: 400 clamp(36px, 4.7vw, 66px)/1.1 var(--poster);
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin: 12px 0 24px;
+}
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.grid > * {
+  min-width: 0;
+}
+@media (min-width: 740px) {
+  .spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+  }
+  .arrange {
+    width: 100%;
+    max-width: 590px;
+  }
+  .intro h1 {
+    font-size: clamp(82px, 10.2vw, 149px);
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrawl {
+    animation: ink-in 0.55s ease-out 0.12s backwards;
+  }
+  @keyframes ink-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .btn {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      translate 0.16s;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+/* Ensure display text and gestures remain usable when motion or custom fonts are unavailable. */
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *::before,
+  main *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A parcel of the actual Fourthwall pieces. Each photo keeps its own shop link. */
+.intro h1 {
+  font-size: clamp(58px, 16vw, 112px);
+}
+.arrange {
+  aspect-ratio: 1.12;
+}
+.pack {
+  position: absolute;
+  inset: 8% 9% 7%;
+  background:
+    linear-gradient(90deg, #301e10aa, transparent 4% 96%, #38220abb),
+    repeating-linear-gradient(88deg, #693d0c22 0 1px, transparent 1px 5px),
+    #c59962 var(--paper);
+  background-blend-mode: multiply;
+  rotate: -6deg;
+  box-shadow:
+    2px 5px #8e684a,
+    4px 9px #67401e,
+    6px 14px 20px #070503ab;
+}
+.pack:before,
+.pack:after {
+  content: "";
+  position: absolute;
+  inset: -1% 41%;
+  background: #f9d39588;
+  clip-path: var(--rip);
+}
+.pack:after {
+  inset: 41% -1%;
+}
+/* Keep the three hit areas disjoint, independent of the rotated photos. */
+.hero-visual a {
+  position: absolute;
+  display: block;
+  top: 6%;
+  bottom: 17%;
+  width: 26%;
+  transition: translate 0.18s;
+}
+.hero-visual img {
+  position: absolute;
+  pointer-events: none;
+  width: 185%;
+  max-width: none;
+  filter: drop-shadow(0 8px 8px #11070075);
+}
+.hero-visual a:first-child {
+  left: 27%;
+  bottom: 7%;
+  width: 44%;
+  z-index: 2;
+}
+.hero-visual a:first-child img {
+  width: 133%;
+  left: -16%;
+  bottom: 4%;
+  rotate: -4deg;
+}
+.hero-visual a:nth-child(2) {
+  left: 1%;
+}
+.hero-visual a:nth-child(2) img {
+  left: 0;
+  top: -5%;
+  rotate: -15deg;
+}
+.hero-visual a:nth-child(3) {
+  right: 3%;
+}
+.hero-visual a:nth-child(3) img {
+  right: 0;
+  top: -11%;
+  rotate: 13deg;
+}
+.hero-visual a:focus-visible {
+  z-index: 4;
+}
+.hero-cap {
+  position: absolute;
+  left: 0;
+  bottom: 1%;
+  padding: 0.18em 0.6em;
+  background: #110e0c;
+  color: var(--iv);
+  font: 700 3.6cqw/1.25 var(--hand);
+  white-space: nowrap;
+  rotate: -6deg;
+  pointer-events: none;
+}
+.hero-visual a:not(:first-child) .hero-cap {
+  clip-path: inset(50%);
+  width: 1px;
+  overflow: hidden;
+}
+.swing {
+  position: absolute;
+  right: 3%;
+  bottom: 6%;
+  rotate: 14deg;
+  z-index: 3;
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  pointer-events: none;
+  background: #f4eacc var(--paper);
+  background-blend-mode: multiply;
+  color: #18120e;
+  padding: 4cqw 2cqw 2cqw;
+  box-shadow: 0 4px 10px #13070466;
+}
+.swing:before {
+  content: "";
+  position: absolute;
+  width: 2cqw;
+  aspect-ratio: 1;
+  top: 1cqw;
+  background: #331c14;
+  border-radius: 50%;
+  border: 0.5cqw solid #af8b51;
+}
+.swing:after {
+  content: "";
+  position: absolute;
+  bottom: 93%;
+  right: 50%;
+  width: 4cqw;
+  height: 18cqw;
+  transform-origin: bottom;
+  rotate: -37deg;
+  border: 0.4cqw solid #d9c695;
+  box-shadow: 2px 0 #0004;
+  border-radius: 50%;
+}
+.swing b {
+  font: 400 6cqw/1 var(--poster);
+  letter-spacing: 0.04em;
+}
+.swing span {
+  font: 700 4cqw var(--hand);
+  color: #9b151c;
+}
+.swing strong {
+  font: 700 3.3cqw var(--mono);
+}
+.swing i {
+  width: 95%;
+  height: 3cqw;
+  margin-top: 1cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    #241810 0 2px,
+    transparent 2px 3px,
+    #241810 3px 4px,
+    transparent 4px 6px
+  );
+}
+.collections {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  padding: 32px var(--pad) 14px;
+  border-bottom: var(--rule);
+}
+main .collections a {
+  font: 600 16px/1.2 var(--osw);
+  color: #ffb0ac;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  letter-spacing: 0.025em;
+}
+main .collections a:hover {
+  text-decoration: underline;
+}
+.trust {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 24px;
+}
+.trust div {
+  display: grid;
+  border-left: 3px solid var(--red);
+  padding-left: 18px;
+}
+.trust b {
+  font: 700 15px/1.6 var(--mono);
+  letter-spacing: 0.06em;
+}
+.trust span {
+  color: var(--wg);
+  font-size: 15px;
+}
+.drop {
+  padding-block: clamp(38px, 5.4vw, 72px);
+  border-bottom: var(--rule);
+}
+.feature {
+  position: relative;
+  display: grid;
+  align-items: center;
+  background:
+    linear-gradient(105deg, #65111688, transparent),
+    #240f10 var(--grain);
+  gap: 24px;
+  padding: clamp(18px, 4vw, 52px);
+}
+.feature-media img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  filter: drop-shadow(6px 8px 8px #050404a8);
+}
+.feature-media {
+  rotate: -5deg;
+}
+.feature-copy .tag {
+  color: #ffbaba;
+}
+.feature-copy h2,
+.email-box h2,
+#artist-stores h2 {
+  font: 400 clamp(34px, 4vw, 58px)/1.1 var(--poster);
+  margin: 12px 0 20px;
+}
+.manifesto {
+  max-width: 68ch;
+  color: var(--wg);
+}
+.products,
+#hlr-store-results {
+  display: grid;
+  gap: 32px 20px;
+  margin-top: 32px;
+}
+.product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #f0e4c5 var(--paper);
+  background-blend-mode: multiply;
+  --iv: #201916;
+  --accent: #7e141b;
+  color: var(--iv);
+  box-shadow: 0 10px 16px #0006;
+}
+.product > img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 4%;
+  background: radial-gradient(ellipse at center, #a9865b19, #713c1b2a);
+  border-bottom: 2px dashed #7b5d3b88;
+}
+.product-body {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 28px);
+}
+.product-body h3 {
+  font: 600 clamp(22px, 2.1vw, 30px)/1.14 var(--osw);
+  margin: 4px 0 10px;
+}
+.product-body p {
+  margin-bottom: 22px;
+  font-size: 15px;
+}
+.product-body .btn {
+  margin-top: auto;
+}
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #87111a;
+  color: white;
+  font: 700 19px/1 var(--mono);
+  padding: 12px 15px;
+  margin: 6px 0 18px;
+  clip-path: polygon(0 50%, 8% 0, 100% 0, 100% 100%, 8% 100%);
+}
+.price:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #f5e9ce;
+  border-radius: 50%;
+}
+.feature .price {
+  display: flex;
+  width: max-content;
+  margin-top: 22px;
+  background: #fcf1cc;
+  color: #181513;
+}
+.feature .price:before {
+  background: #341512;
+}
+#artist-stores {
+  margin-block: 60px;
+}
+#artist-stores label {
+  display: block;
+  margin: 22px 0 6px;
+  font-weight: 700;
+}
+#hlr-store-search {
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid #ab9a7d;
+  padding: 14px;
+  font: inherit;
+  background: #100e0e;
+  color: white;
+}
+#hlr-store-search::placeholder {
+  color: #c9c0ac;
+}
+.fine {
+  margin-top: 16px;
+  color: var(--wg);
+  font-size: 15px;
+}
+.email-box {
+  background: #301113 var(--grain);
+  background-blend-mode: overlay;
+  padding: clamp(24px, 4vw, 50px);
+  border-top: 4px solid var(--red);
+  margin-bottom: 20px;
+}
+.email-box h2 {
+  font: 700 clamp(42px, 5vw, 70px)/1 var(--hand);
+}
+.email-box p {
+  max-width: 60ch;
+  margin-bottom: 20px;
+}
+.shop-all {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media (min-width: 600px) {
+  .feature {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .products,
+  #hlr-store-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 740px) {
+  .intro h1 {
+    font-size: min(7.8vw, 105px);
+  }
+  .trust {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 880px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #collection-3 .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1120px) {
+  #collection-3 .products,
+  #hlr-store-results {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .hero-visual a:hover {
+    translate: 0 -6px;
+    z-index: 4;
+  }
+  .product > img {
+    transition: padding 0.22s;
+  }
+  .product:hover > img {
+    padding: 2%;
+  }
+}
+@media (min-width: 600px) {
+  .products .product-body {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    justify-items: start;
+  }
+  .product-body .tagline {
+    grid-row: 1;
+  }
+  .product-body h3 {
+    grid-row: 2;
+  }
+  .product-body .price {
+    grid-row: 3;
+  }
+  .product-body p {
+    grid-row: 4;
+  }
+  .product-body .btn {
+    grid-row: 5;
+  }
+  @supports (grid-template-rows: subgrid) {
+    .products .product {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .products .product-body {
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}

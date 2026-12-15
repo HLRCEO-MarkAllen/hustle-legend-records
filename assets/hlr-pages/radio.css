@@ -1,0 +1,693 @@
+/* Isolated page styles. Color, display and button tokens come from archive.css. */
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-regular.woff) format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url(../hlr-missing-years/producer-caveat-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(../hlr-missing-years/danie-barlow-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-block: 20px 78px;
+}
+body {
+  --poster: Anton, Impact, Oswald, Barlow, sans-serif;
+  --pen: "Nothing You Could Do", var(--hand);
+  --paper: url(../hlr-missing-years/paper.webp);
+  --grain: url(../hlr-missing-years/grain.webp);
+  --pad: clamp(18px, 5vw, 64px);
+  --width: min(1180px, 100% - var(--pad) * 2);
+  --accent: #ff4852;
+  --rule: 1px solid #f1e9da47;
+  --rip: polygon(
+    0 6%,
+    8% 2%,
+    9% 8%,
+    18% 0,
+    33% 7%,
+    41% 2%,
+    43% 9%,
+    59% 0,
+    71% 6%,
+    74% 1%,
+    97% 4%,
+    100% 1%,
+    98% 22%,
+    100% 40%,
+    97% 61%,
+    100% 94%,
+    93% 98%,
+    71% 93%,
+    68% 100%,
+    45% 95%,
+    22% 99%,
+    16% 91%,
+    1% 100%,
+    3% 76%,
+    0 58%,
+    2% 44%
+  );
+  margin: 0;
+  background: #141211 var(--grain);
+  background-blend-mode: overlay;
+  color: var(--iv);
+  font:
+    400 16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+}
+.jump {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  padding: 12px 18px;
+  background: var(--bk);
+  z-index: 99;
+}
+.jump:focus {
+  top: 1rem;
+}
+.hlr-shell-more > div {
+  max-height: 75svh;
+  overflow: auto;
+}
+main {
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+main :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+main :is(h2, h3) {
+  font: 600 clamp(24px, 3vw, 38px)/1.12 var(--osw);
+  text-wrap: balance;
+}
+main :is(p, li) {
+  text-wrap: pretty;
+}
+main p + p {
+  margin-top: 1em;
+}
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+main a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+main a:hover {
+  text-decoration-thickness: 2px;
+}
+main :is(a, button, summary, input, textarea, select):focus-visible,
+.jump:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #8d1420 !important;
+}
+main :is(summary, button) {
+  cursor: pointer;
+}
+main .btn {
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  touch-action: manipulation;
+}
+main [hidden] {
+  display: none !important;
+}
+/* Dock the existing Passport beside the logo so it cannot cover reading or playback. */
+#hlr-passport {
+  position: absolute !important;
+  inset: 11px auto auto max(82px, 50% - 534px) !important;
+  align-items: center;
+  min-height: 44px;
+  border-color: #a63b41 !important;
+  color: #f1e9da !important;
+  border-radius: 2px !important;
+  font: 600 16px var(--osw) !important;
+}
+@media (max-width: 700px) {
+  #hlr-passport span {
+    display: none;
+  }
+  #hlr-passport {
+    inset: 8px auto auto 66px !important;
+    padding: 6px !important;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 349px) {
+  .hlr-shell-nav {
+    font-size: 15px;
+    column-gap: 9px;
+  }
+}
+@media (max-width: 318px) {
+  #hlr-passport {
+    position: static !important;
+    margin: 14px auto;
+  }
+}
+.wrap,
+.spread {
+  width: var(--width);
+  margin-inline: auto;
+}
+.mast {
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 80% 66%, #781017aa, transparent 57%),
+    linear-gradient(105deg, #0b0908 30%, #1b1110 83%), var(--grain);
+  background-blend-mode: normal, overlay, normal;
+}
+.mast:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grain);
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+.mast:after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 -18px;
+  height: 36px;
+  background: url(../hlr-missing-years/torn.webp) center/1540px 36px repeat-x;
+  pointer-events: none;
+}
+.spread {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(38px, 6vw, 84px);
+  gap: 24px;
+}
+.slug,
+.eyebrow,
+.label,
+.tag,
+.role,
+.tagline,
+.folder-label span {
+  font: 700 14px/1.35 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+.slug {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-wrap: balance;
+  color: var(--iv);
+}
+.slug:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.intro {
+  min-width: 0;
+}
+.intro h1 {
+  font: 400 clamp(68px, 19vw, 122px)/1 var(--poster);
+  text-transform: uppercase;
+  letter-spacing: -0.018em;
+  margin: 24px 0 34px;
+  width: fit-content;
+  text-shadow: 1px 3px #0005;
+}
+.intro h1 em {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: var(--accent);
+  font: 700 1.07em/0.84 var(--hand);
+  letter-spacing: -0.065em;
+  text-transform: none;
+  transform: rotate(-5deg);
+  margin: -0.08em 0 0 0.21em;
+  text-shadow: 1px 2px 0 #3e090d;
+}
+.scrawl {
+  position: absolute;
+  bottom: -0.14em;
+  left: -3%;
+  width: 108%;
+  height: 0.16em;
+  fill: currentColor;
+}
+.curl {
+  width: 3em;
+  height: auto;
+}
+main .intro .lead {
+  max-width: 48ch;
+  font-size: clamp(16px, 1.3vw, 18px) !important;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.arrange {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 505px);
+  margin: auto;
+  aspect-ratio: 1.25;
+  container-type: inline-size;
+}
+.section {
+  padding-block: clamp(44px, 6.25vw, 86px);
+}
+.section + .section {
+  border-top: var(--rule);
+}
+.big,
+.folder-label h2 {
+  font: 400 clamp(36px, 4.7vw, 66px)/1.1 var(--poster);
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin: 12px 0 24px;
+}
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.grid > * {
+  min-width: 0;
+}
+@media (min-width: 740px) {
+  .spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+  }
+  .arrange {
+    width: 100%;
+    max-width: 590px;
+  }
+  .intro h1 {
+    font-size: clamp(82px, 10.2vw, 149px);
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrawl {
+    animation: ink-in 0.55s ease-out 0.12s backwards;
+  }
+  @keyframes ink-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .btn {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      translate 0.16s;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+/* Ensure display text and gestures remain usable when motion or custom fonts are unavailable. */
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *::before,
+  main *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The tuner is a decorative 24-hour program scale. Playback stays in #listen. */
+.spread {
+  padding-block: clamp(34px, 4vw, 60px);
+}
+.intro h1 {
+  display: flex;
+  gap: 0.15em;
+  align-items: baseline;
+  margin: 28px 0 38px;
+  font-size: clamp(61px, 15.8vw, 100px);
+}
+.intro h1 em {
+  margin: 0;
+  line-height: 0.95;
+}
+.intro a:not(.btn) {
+  color: #ffb5b1;
+}
+.arrange {
+  aspect-ratio: 1.68;
+  margin: 4cqw auto 0;
+  pointer-events: none;
+}
+.unit {
+  position: absolute;
+  inset: 6% 1% 9%;
+  rotate: 4deg;
+  background:
+    repeating-linear-gradient(92deg, #160a0533 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, #3c2214, #935438 3%, #593321 6% 93%, #7f4830 98%, #371c14);
+  padding: 1.8cqw 3.8cqw;
+  border-radius: 1.4cqw;
+  box-shadow:
+    0 1cqw #331d13,
+    0 2cqw #1a0e08,
+    0 5cqw 6cqw #0009;
+}
+.faceplate {
+  height: 100%;
+  padding: 2.6cqw;
+  background:
+    repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 3px),
+    linear-gradient(140deg, #383634, #100e0e 70%);
+  box-shadow:
+    0 0 0 0.6cqw #100e0e,
+    inset 0 0 0 0.3cqw #54504c;
+  border-radius: 1cqw;
+}
+.rack,
+.scale,
+.dials {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rack i {
+  background: linear-gradient(45deg, #76716c 36%, #141212 42% 56%, #817865 62%);
+  width: 2cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.2cqw #0d0c0a;
+}
+.rack b {
+  font: 400 4.3cqw/0.95 var(--poster);
+  letter-spacing: 0.04em;
+}
+.rack b span {
+  font: 700 5cqw var(--hand);
+  letter-spacing: -0.05em;
+}
+.lamp {
+  margin-left: auto;
+  margin-right: 4cqw;
+  border: 0.6cqw solid #191613;
+  box-shadow:
+    0 0 3cqw #ef151580,
+    inset 0 0 1cqw #bc0101;
+  background: linear-gradient(#ff5b4a, #df0009 62%, #9a0000);
+  color: white;
+  text-shadow: 0 0 0.5cqw #fff;
+  padding: 0.4cqw 2cqw;
+  font: 700 3.2cqw/1.03 var(--osw);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 0.9cqw;
+}
+.tuner {
+  position: relative;
+  margin: 1.6cqw 1cqw;
+  padding: 1.7cqw 3cqw;
+  background: linear-gradient(154deg, #fff2, transparent 55%), #160f0d;
+  box-shadow:
+    0 0 0 0.5cqw #5e5752,
+    0 0 0 1cqw #141312,
+    inset 0 0 3cqw #da5b174d;
+  color: #ffce97;
+}
+.band {
+  height: 5cqw;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 0.3cqw, transparent 0.3cqw 6cqw),
+    repeating-linear-gradient(90deg, currentColor 0 0.2cqw, transparent 0.2cqw 1.2cqw) left top/100% 50%
+      no-repeat;
+  border-top: 0.2cqw solid;
+}
+.tuner i {
+  position: absolute;
+  top: -2%;
+  bottom: 0;
+  left: 40%;
+  width: 0.5cqw;
+  background: #ff352c;
+  box-shadow: 0 0 1cqw #f92b1f;
+}
+.scale {
+  font: 700 2.5cqw/1.1 var(--mono);
+  margin-top: 0.8cqw;
+}
+.dials {
+  padding: 1cqw;
+  gap: 3cqw;
+}
+.speaker {
+  height: 13cqw;
+  flex: 1;
+  background: radial-gradient(#080606 48%, #474442 55%, transparent 62%) 0 0/1.5cqw 1.5cqw;
+}
+.knob {
+  width: 10cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0.5cqw solid #262326;
+  background: conic-gradient(#efebd9, #817c77, #e3d9c7, #6e6962, #fff6e8, #929089, #ded7c2);
+  box-shadow:
+    0 1cqw 1cqw #0008,
+    0 0 0 0.3cqw #797169,
+    inset 0 0 0.8cqw #fff;
+  rotate: -35deg;
+}
+.knob:before {
+  content: "";
+  display: block;
+  width: 0.6cqw;
+  height: 30%;
+  margin: auto;
+  background: black;
+}
+.knob:last-child {
+  width: 15cqw;
+  rotate: 32deg;
+}
+#listen h2 {
+  font: 400 clamp(31px, 4vw, 56px)/1.15 var(--poster);
+  text-transform: uppercase;
+  margin-block: 14px 26px;
+}
+#listen > .section:first-child {
+  padding-top: 42px;
+}
+.station {
+  display: grid;
+  gap: 22px;
+  align-items: start;
+}
+.panel {
+  min-width: 0;
+  background: #211f1d var(--grain);
+  background-blend-mode: overlay;
+  padding: clamp(18px, 2.6vw, 38px);
+  border: 1px solid #5a534b;
+  border-top: 3px solid #857c70;
+  box-shadow: 0 14px 24px #0005;
+}
+article.panel {
+  background: linear-gradient(145deg, #261e1b, #100f0e);
+  border-top-color: var(--red);
+}
+.status,
+.pill,
+.slotTime,
+.trackIndex {
+  font: 700 14px/1.3 var(--mono);
+  letter-spacing: 0.07em;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bred);
+  box-shadow: 0 0 12px #ff1111;
+}
+.nowTitle {
+  font: 600 clamp(30px, 4vw, 52px)/1.08 var(--osw);
+  margin: 16px 0 8px;
+}
+.nowArtist {
+  color: var(--wg);
+}
+.metaRow,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.pill {
+  font-size: 12px;
+  border: 1px solid #776458;
+  padding: 7px;
+}
+#sourceBadge {
+  color: #ffb1a4;
+}
+.small,
+.notice,
+.road span,
+.trackRole {
+  display: block;
+  color: var(--wg);
+  font-size: 15px;
+}
+#nowNote {
+  color: var(--iv);
+  font-size: 17px;
+}
+#directPlayer,
+.embed iframe {
+  width: 100%;
+  border: 0;
+  display: block;
+  margin-bottom: 15px;
+}
+#sourceNote,
+.notice {
+  margin-top: 14px;
+}
+#clock {
+  font: 700 clamp(29px, 4.5vw, 54px)/1.35 var(--mono);
+  color: #ff7169;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 10px #fe121240;
+}
+aside .panel + .panel {
+  margin-top: 18px;
+}
+.slot {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: baseline;
+  border-top: var(--rule);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.slotTime {
+  color: #ff918a;
+}
+.queue {
+  display: grid;
+  gap: 8px;
+}
+.queue button {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  color: var(--iv);
+  background: #211d1b;
+  border: 1px solid #48403c;
+  padding: 16px;
+  border-left: 4px solid transparent;
+  align-items: center;
+  min-width: 0;
+  font: inherit;
+}
+.trackIndex {
+  color: #ff948b;
+}
+.trackName {
+  font: 600 21px/1.2 var(--osw);
+}
+.queue button:hover {
+  border-color: var(--accent);
+}
+.queue .active {
+  background: #621116;
+  border-left: 4px solid var(--accent);
+}
+.queue .active :is(.trackIndex, .trackRole) {
+  color: var(--iv);
+}
+.roadmap {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0;
+}
+.road {
+  padding: 12px 16px;
+  border-left: 3px solid var(--red);
+}
+.utilities {
+  margin: 0 auto 54px;
+}
+@media (min-width: 560px) {
+  .queue button {
+    grid-template-columns: 90px 1fr 35%;
+  }
+  .roadmap {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 740px) {
+  .intro h1 {
+    font-size: min(7.4vw, 106px);
+  }
+  .arrange {
+    margin-block: auto;
+  }
+}
+@media (min-width: 960px) {
+  .station {
+    grid-template-columns: 1.65fr 1fr;
+  }
+  .queue {
+    grid-template-columns: 1fr 1fr;
+  }
+  .queue button {
+    grid-template-columns: 90px 1fr;
+  }
+  .trackRole {
+    grid-column: 2;
+  }
+}

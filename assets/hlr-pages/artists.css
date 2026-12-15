@@ -1,0 +1,635 @@
+/* Isolated page styles. Color, display and button tokens come from archive.css. */
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-regular.woff) format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url(../hlr-missing-years/producer-caveat-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(../hlr-missing-years/danie-barlow-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-block: 20px 78px;
+}
+body {
+  --poster: Anton, Impact, Oswald, Barlow, sans-serif;
+  --pen: "Nothing You Could Do", var(--hand);
+  --paper: url(../hlr-missing-years/paper.webp);
+  --grain: url(../hlr-missing-years/grain.webp);
+  --pad: clamp(18px, 5vw, 64px);
+  --width: min(1180px, 100% - var(--pad) * 2);
+  --accent: #ff4852;
+  --rule: 1px solid #f1e9da47;
+  --rip: polygon(
+    0 6%,
+    8% 2%,
+    9% 8%,
+    18% 0,
+    33% 7%,
+    41% 2%,
+    43% 9%,
+    59% 0,
+    71% 6%,
+    74% 1%,
+    97% 4%,
+    100% 1%,
+    98% 22%,
+    100% 40%,
+    97% 61%,
+    100% 94%,
+    93% 98%,
+    71% 93%,
+    68% 100%,
+    45% 95%,
+    22% 99%,
+    16% 91%,
+    1% 100%,
+    3% 76%,
+    0 58%,
+    2% 44%
+  );
+  margin: 0;
+  background: #141211 var(--grain);
+  background-blend-mode: overlay;
+  color: var(--iv);
+  font:
+    400 16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+}
+.jump {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  padding: 12px 18px;
+  background: var(--bk);
+  z-index: 99;
+}
+.jump:focus {
+  top: 1rem;
+}
+.hlr-shell-more > div {
+  max-height: 75svh;
+  overflow: auto;
+}
+main {
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+main :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+main :is(h2, h3) {
+  font: 600 clamp(24px, 3vw, 38px)/1.12 var(--osw);
+  text-wrap: balance;
+}
+main :is(p, li) {
+  text-wrap: pretty;
+}
+main p + p {
+  margin-top: 1em;
+}
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+main a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+main a:hover {
+  text-decoration-thickness: 2px;
+}
+main :is(a, button, summary, input, textarea, select):focus-visible,
+.jump:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #8d1420 !important;
+}
+main :is(summary, button) {
+  cursor: pointer;
+}
+main .btn {
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  touch-action: manipulation;
+}
+main [hidden] {
+  display: none !important;
+}
+/* Dock the existing Passport beside the logo so it cannot cover reading or playback. */
+#hlr-passport {
+  position: absolute !important;
+  inset: 11px auto auto max(82px, 50% - 534px) !important;
+  align-items: center;
+  min-height: 44px;
+  border-color: #a63b41 !important;
+  color: #f1e9da !important;
+  border-radius: 2px !important;
+  font: 600 16px var(--osw) !important;
+}
+@media (max-width: 700px) {
+  #hlr-passport span {
+    display: none;
+  }
+  #hlr-passport {
+    inset: 8px auto auto 66px !important;
+    padding: 6px !important;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 349px) {
+  .hlr-shell-nav {
+    font-size: 15px;
+    column-gap: 9px;
+  }
+}
+@media (max-width: 318px) {
+  #hlr-passport {
+    position: static !important;
+    margin: 14px auto;
+  }
+}
+.wrap,
+.spread {
+  width: var(--width);
+  margin-inline: auto;
+}
+.mast {
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 80% 66%, #781017aa, transparent 57%),
+    linear-gradient(105deg, #0b0908 30%, #1b1110 83%), var(--grain);
+  background-blend-mode: normal, overlay, normal;
+}
+.mast:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grain);
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+.mast:after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 -18px;
+  height: 36px;
+  background: url(../hlr-missing-years/torn.webp) center/1540px 36px repeat-x;
+  pointer-events: none;
+}
+.spread {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(38px, 6vw, 84px);
+  gap: 24px;
+}
+.slug,
+.eyebrow,
+.label,
+.tag,
+.role,
+.tagline,
+.folder-label span {
+  font: 700 14px/1.35 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+.slug {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-wrap: balance;
+  color: var(--iv);
+}
+.slug:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.intro {
+  min-width: 0;
+}
+.intro h1 {
+  font: 400 clamp(68px, 19vw, 122px)/1 var(--poster);
+  text-transform: uppercase;
+  letter-spacing: -0.018em;
+  margin: 24px 0 34px;
+  width: fit-content;
+  text-shadow: 1px 3px #0005;
+}
+.intro h1 em {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: var(--accent);
+  font: 700 1.07em/0.84 var(--hand);
+  letter-spacing: -0.065em;
+  text-transform: none;
+  transform: rotate(-5deg);
+  margin: -0.08em 0 0 0.21em;
+  text-shadow: 1px 2px 0 #3e090d;
+}
+.scrawl {
+  position: absolute;
+  bottom: -0.14em;
+  left: -3%;
+  width: 108%;
+  height: 0.16em;
+  fill: currentColor;
+}
+.curl {
+  width: 3em;
+  height: auto;
+}
+main .intro .lead {
+  max-width: 48ch;
+  font-size: clamp(16px, 1.3vw, 18px) !important;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.arrange {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 505px);
+  margin: auto;
+  aspect-ratio: 1.25;
+  container-type: inline-size;
+}
+.section {
+  padding-block: clamp(44px, 6.25vw, 86px);
+}
+.section + .section {
+  border-top: var(--rule);
+}
+.big,
+.folder-label h2 {
+  font: 400 clamp(36px, 4.7vw, 66px)/1.1 var(--poster);
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin: 12px 0 24px;
+}
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.grid > * {
+  min-width: 0;
+}
+@media (min-width: 740px) {
+  .spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+  }
+  .arrange {
+    width: 100%;
+    max-width: 590px;
+  }
+  .intro h1 {
+    font-size: clamp(82px, 10.2vw, 149px);
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrawl {
+    animation: ink-in 0.55s ease-out 0.12s backwards;
+  }
+  @keyframes ink-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .btn {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      translate 0.16s;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+/* Ensure display text and gestures remain usable when motion or custom fonts are unavailable. */
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *::before,
+  main *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.folder-label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-bottom: var(--rule);
+  margin-bottom: 36px;
+  padding-bottom: 16px;
+}
+.folder-label h2 {
+  margin: 0;
+}
+.sleeve .grid {
+  counter-reset: credit;
+}
+.sleeve article {
+  position: relative;
+  counter-increment: credit;
+}
+.sleeve article:after {
+  content: counter(credit, decimal-leading-zero);
+  position: absolute;
+  inset: -8px auto auto 10px;
+  color: #fff;
+  background: var(--redh);
+  padding: 6px 12px;
+  font: 700 16px var(--mono);
+  transform: rotate(-4deg);
+}
+.note {
+  margin-top: 44px;
+  border-left: 3px solid var(--red);
+  padding-left: 20px;
+  color: var(--wg);
+  font-size: 15px;
+  max-width: 92ch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sleeve .is-visible .folder-label {
+    animation: label-in 0.42s ease-out;
+  }
+  @keyframes label-in {
+    from {
+      translate: 0 12px;
+      opacity: 0.6;
+    }
+  }
+}
+/* Taped A&R proofs, with the roster repeated as readable profile sheets. */
+.intro h1 {
+  font-size: clamp(62px, 17vw, 116px);
+}
+.intro h1 em {
+  font-size: 0.62em;
+  margin: 0 0 0 0.2em;
+}
+.arrange {
+  aspect-ratio: 1.16;
+}
+.proof {
+  position: absolute;
+  width: 37%;
+  padding: 1.3%;
+  background: #e4d9c2 var(--paper);
+  background-blend-mode: multiply;
+  box-shadow: 0 10px 19px #0009;
+  color: #201712;
+}
+.proof img {
+  width: 100%;
+  aspect-ratio: 1/1.06;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.proof span {
+  display: block;
+  text-align: center;
+  margin: 0.15em 0 0;
+  font: 700 4.3cqw/1.15 var(--hand);
+}
+.proof:nth-child(1) {
+  left: 4%;
+  top: 5%;
+  rotate: -11deg;
+  z-index: 2;
+}
+.proof:nth-child(2) {
+  right: 6%;
+  top: 3%;
+  rotate: 11deg;
+}
+.proof:nth-child(3) {
+  left: 29%;
+  top: 0;
+  rotate: 4deg;
+  z-index: 3;
+  width: 34%;
+}
+.proof:nth-child(4) {
+  right: 10%;
+  top: 40%;
+  rotate: -6deg;
+  z-index: 4;
+  width: 34%;
+}
+.proof:before,
+.card:before {
+  content: "";
+  position: absolute;
+  width: 52%;
+  height: 12%;
+  top: -5%;
+  left: 27%;
+  rotate: -6deg;
+  background: #d9cbb0bf var(--grain);
+  background-blend-mode: screen;
+  opacity: 0.68;
+  clip-path: var(--rip);
+}
+.cassette {
+  position: absolute;
+  inset: 52% auto auto 6%;
+  width: 51%;
+  aspect-ratio: 1.57;
+  background: repeating-linear-gradient(0deg, #181617 0 2px, #242326 2px 3px);
+  z-index: 5;
+  border: 1px solid #645a51;
+  box-shadow: 0 8px 14px #070605cc;
+  border-radius: 4%;
+  rotate: 11deg;
+}
+.cassette:after {
+  position: absolute;
+  content: "";
+  inset: auto 14% 0;
+  height: 20%;
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  background:
+    radial-gradient(circle at 14% 64%, #060606 4%, transparent 5%),
+    radial-gradient(circle at 86% 64%, #060606 4%, transparent 5%),
+    linear-gradient(#514d48, #242321 12%, #151516);
+}
+.cassette-face {
+  position: absolute;
+  inset: 8% 6% 25%;
+  border-radius: 3%;
+  background: linear-gradient(#f1e5ca 40%, #a5141a 40% 49%, #d92b2e 49% 66%, #ff892f 66% 75%, #e5d9c2 75%);
+  text-align: center;
+}
+.cassette-face:before {
+  content: "";
+  position: absolute;
+  inset: 43% 16% 17%;
+  border-radius: 999px;
+  background: #0b0a0a;
+  border: 1px solid #635f58;
+}
+.cassette-face span {
+  display: block;
+  color: #171513;
+  font: 700 4.45cqw/1.65 var(--hand);
+  rotate: -2deg;
+}
+.cassette-face i {
+  position: absolute;
+  left: 20%;
+  top: 48%;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #141313 50%, transparent 55%),
+    repeating-conic-gradient(#c2bba8 0 46deg, #fff 46deg 60deg);
+}
+.cassette-face i + i {
+  left: 67%;
+}
+.card {
+  --iv: #241e18;
+  --wg: #322920;
+  --accent: #861a21;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  background: #eee3ca var(--paper);
+  background-blend-mode: multiply;
+  color: var(--iv);
+  padding: 22px;
+  box-shadow: 0 9px 21px #0007;
+}
+.card:before {
+  width: 30%;
+  height: 26px;
+  top: -13px;
+  left: 34%;
+  rotate: 3deg;
+}
+.card .team-portrait {
+  width: 100%;
+  max-height: 375px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #0d0c0b;
+  margin-bottom: 22px;
+}
+.card h2 {
+  font: 700 clamp(35px, 4vw, 55px)/1 var(--hand);
+  letter-spacing: -0.04em;
+  margin: 7px 0;
+  border-bottom: 1px solid #21160b50;
+  width: 100%;
+  padding-bottom: 10px;
+}
+.card p {
+  margin: 8px 0 20px;
+  max-width: 46ch;
+}
+.card > .btn,
+.card .social-links {
+  margin-top: auto;
+}
+.social-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.grid {
+  row-gap: 36px;
+}
+@media (min-width: 740px) {
+  .intro h1 {
+    font-size: min(9.8vw, 132px);
+  }
+}
+@media (min-width: 1060px) {
+  .card {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0 24px;
+  }
+  .card .team-portrait {
+    grid-row: 1/5;
+    align-self: center;
+    margin: 0;
+    aspect-ratio: 4/5;
+  }
+  .card h2 {
+    font-size: 41px;
+  }
+  .card:before {
+    left: 12%;
+  }
+}
+.proof:nth-child(3) span {
+  font-size: 3.35cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-align: left;
+  padding-left: 1cqw;
+}
+.proof:nth-child(4) span {
+  font: 400 3.6cqw/1.36 var(--pen);
+}
+.proof:nth-child(-n + 2) span {
+  display: none;
+}
+.proof:nth-child(1) {
+  top: 3%;
+}
+.cassette {
+  top: 55%;
+}

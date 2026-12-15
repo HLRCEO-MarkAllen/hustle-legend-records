@@ -131,6 +131,26 @@ a:focus-visible,button:focus-visible{outline:2px solid #F2EBDD;outline-offset:3p
 .hlr-deck-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:650px){.hlr-deck-wrap{grid-template-columns:1fr;gap:20px}.hlr-deck-label{text-align:center}.hlr-deck-label h2{margin-bottom:9px}.pod-notice{margin:5px 0 0}.hlr-deck{width:min(100%,285px)}}
 
+/* A ruled-paper listening spread with a taped-down record sleeve. */
+@font-face{font-family:HLRListeningInk;src:url(/assets/hlr-missing-years/nick-marker-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:HLRListeningInk;src:url(/assets/hlr-missing-years/producer-caveat-bold.woff) format("woff");font-weight:700;font-display:swap}
+.hlr-deck-section{color:#28201c;background-color:#e9d9b6;background-image:repeating-linear-gradient(0deg,transparent 0 27px,#355f822f 28px 29px),url(/assets/hlr-lyric-home/notebook-d78a08ee1d57.png);background-blend-mode:multiply;border-block:1px solid #9b8372}
+.hlr-deck-section:before{background:linear-gradient(90deg,transparent clamp(16px,5.75vw,72px),#9844416b clamp(16px,5.75vw,72px),#9844416b calc(clamp(16px,5.75vw,72px) + 1px),transparent calc(clamp(16px,5.75vw,72px) + 1px)),radial-gradient(ellipse at 50% 48%,#fff5ce66,#80604a1f 82%)}
+.hlr-deck-wrap{max-width:1030px;padding-inline:clamp(24px,6vw,66px);gap:clamp(21px,5vw,60px)}
+.hlr-deck-label{color:#25202a;position:relative;max-width:435px}
+.hlr-deck-label .pod-tag{display:inline-flex;color:#752124;border:1px solid #914c46;background:#f4e4c8aa;padding:6px 9px;transform:rotate(-2deg)}
+.hlr-deck-label h2{font:700 clamp(45px,6.6vw,83px)/.86 HLRListeningInk,"Nothing You Could Do",cursive;text-transform:none;letter-spacing:-.025em;margin:20px 0 21px}
+.hlr-deck-label h2 span{display:block;width:max-content;max-width:100%;color:#7c282a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.13em;transform:rotate(-3deg)}
+.hlr-deck-label .pod-note{margin:0;max-width:29ch;color:#273951;font:700 clamp(23px,3vw,32px)/.98 HLRListeningInk,"Nothing You Could Do",cursive}
+.hlr-deck-label .pod-note em{font-style:normal}
+.hlr-deck-label .pod-notice{color:#533f3a;font:400 clamp(19px,2.1vw,24px)/1.05 HLRListeningInk,"Nothing You Could Do",cursive;margin:15px 0 0}
+.pod-ink-arrow{position:absolute;width:clamp(70px,12vw,147px);bottom:-38px;right:-18px;color:#8c3e3d;pointer-events:none;transform:rotate(-6deg)}
+.pod-sleeve{position:relative;isolation:isolate;width:min(100%,370px);display:grid;justify-items:center;padding:22px 15px 26px}
+.pod-sleeve:before{content:"";position:absolute;inset:4px 5px;z-index:-1;border-radius:3px;border:1px solid #70443c;transform:rotate(3deg);background:repeating-linear-gradient(160deg,#ffffff04 0 1px,transparent 2px 6px),radial-gradient(ellipse at 60% 18%,#5a3732,#302425 70%);box-shadow:3px 7px 17px #4830267d,inset 0 0 20px #1a101066}
+.pod-sleeve:after{content:"";position:absolute;z-index:1;top:0;right:-2px;width:76px;height:23px;background:linear-gradient(0deg,#b89c6873,#d9bb82b3);transform:rotate(26deg);pointer-events:none;clip-path:polygon(0 4%,100% 0,97% 19%,100% 36%,97% 60%,100% 82%,98% 100%,0 96%,3% 73%,0 53%,3% 34%,0 16%)}
+#stereo,#pod-heading{scroll-margin-top:clamp(90px,12vw,135px)}
+@media(max-width:650px){.hlr-deck-wrap{padding-inline:clamp(20px,5.75vw,32px);gap:17px}.hlr-deck-label h2{margin:14px 0 16px}.hlr-deck-label h2 span{margin:auto}.hlr-deck-label .pod-note{margin-inline:auto}.pod-ink-arrow{display:none}.pod-sleeve{padding:18px 8px 21px}.pod-sleeve:before{inset:4px 4px;transform:rotate(1.6deg)}}
+
 </style>
 <style>
 :root{--osw:Oswald,Impact,sans-serif;--mono:"Courier Prime",monospace;--wg:#cfc7b8;--r2:#3a3a3a}
@@ -270,11 +290,13 @@ html{scroll-padding-block:88px}
 <section class="grain hlr-deck-section" aria-labelledby="pod-heading">
  <div class="hlr-deck-wrap">
   <div class="hlr-deck-label">
-   <div class="pod-tag">Evidence 03 · HLR Audio</div>
-   <h2 id="pod-heading">Pocket player</h2>
-   <div class="pod-note">20 tracks. 30 seconds each.</div>
+   <div class="pod-tag">Exhibit 03 · Listening notes</div>
+   <h2 id="pod-heading">The Lyric Book, <span>out loud.</span></h2>
+   <p class="pod-note">Twenty tracks from <em>Born 2 Be A Legend</em>. Hear the comeback thirty seconds at a time.</p>
    <p class="pod-notice">Pick a track, then press play.</p>
+   <svg class="pod-ink-arrow" viewBox="0 0 150 50" aria-hidden="true"><path d="M3 45C35 15 76 2 132 19M118 7l17 12-20 9" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
+  <div class="pod-sleeve">
   <div id="stereo" class="hlr-deck" role="region" aria-label="HLR click-wheel music player" data-player-version="click-wheel-1">
    <div class="pod-mark"><span>HLR AUDIO</span><span>VOL. 01</span></div>
    <div class="pod-lcd" aria-label="Now playing">
@@ -294,6 +316,7 @@ html{scroll-padding-block:88px}
    <a class="pod-stream" id="st-full" href="https://open.spotify.com/track/1a3CdT9SyRj6fyKlawj6BE">Full song on Spotify ↗</a>
    <span id="st-msg" class="hlr-deck-sr" role="status"></span>
    <noscript><a class="pod-stream" href="/start/">Listen to the album</a></noscript>
+  </div>
   </div>
  </div>
 </section>

@@ -478,7 +478,9 @@ window.HLR_TRACKS = [
   var idx = featured < 0 ? 0 : featured;
   var broken = {};   // index -> true when the file failed to load
   var ended = false;
-  var notice = root.parentElement.querySelector('.pod-notice');
+  var deck = root.closest('.hlr-deck-wrap');
+  var notice = deck ? deck.querySelector('.pod-notice') : null;
+  function note(text) { if (notice) notice.textContent = text; }
   var albumLink = 'https://open.spotify.com/album/117U2xbXj8zQxjXgxv13WI';
   function clipUrl(track, retry) { return track.preview + '?v=wheel1' + (retry ? '&retry=' + Date.now() : ''); }
 
@@ -518,7 +520,7 @@ window.HLR_TRACKS = [
     el.full.href = t.spotify || albumLink;
     el.full.textContent = t.spotify ? 'Full song on Spotify ↗' : 'Full album on Spotify ↗';
     el.full.setAttribute('aria-label', t.spotify ? 'Listen to the full track, ' + t.title + ', on Spotify' : 'Listen to the full album on Spotify');
-    notice.textContent = broken[idx] ? 'Could not load the clip. Press play to retry.' : 'Pick a track, then press play.';
+    note(broken[idx] ? 'Could not load the clip. Press play to retry.' : 'Pick a track, then press play.');
   }
 
   function load(i, autoplay) {
@@ -546,7 +548,7 @@ window.HLR_TRACKS = [
       if (tracks[idx] !== track || err.name === 'AbortError') return;
       say('This preview could not start. Press play to try again.');
       render();
-      notice.textContent = 'Could not start playback. Press play to retry.';
+      note('Could not start playback. Press play to retry.');
     });
   }
 

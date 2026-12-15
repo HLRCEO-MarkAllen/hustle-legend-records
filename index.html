@@ -41,6 +41,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--iv);outline-offset:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style>.hero-listen{display:inline-flex;align-items:center;min-height:48px;margin:8px 0 0 12px;padding:8px 3px;font:600 19px/1.15 var(--osw);text-decoration:underline;text-underline-offset:4px}.skip-link{position:absolute;z-index:99;left:12px;top:-100px}.skip-link:focus{top:12px;background:#0a0a0a;padding:12px}@media(max-width:385px){.hero-listen{margin-left:2px}}</style>
+<link rel="stylesheet" href="/assets/hlr-missing-years/public-shell.css?v=footer-2" data-hlr-shell>
+<script src="/assets/hlr-missing-years/public-shell.js" defer data-hlr-shell></script>
 </head>
 <body>
 <a href="#top" class="skip-link">Skip to main content</a>
@@ -65,12 +67,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--iv);outline-offset:
 <header class="hd" id="hd">
 <div class="wrap">
 <div style="display:flex;align-items:center">
-<nav class="nv" aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="#music">Music</a></nav>
+<nav class="nv" aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="/tracks/">Music</a></nav>
 <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path id="menuPath" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div>
 <a class="logo" href="#top"><img src="/assets/hlr-missing-years/logo.webp" alt="Hustle Legend Records" width="316" height="364" fetchpriority="high"></a>
 <div class="rg">
-<nav class="nv" aria-label="More"><a href="#story">Artist</a><a href="#footer">Contact</a></nav>
+<nav class="nv" aria-label="More"><a href="/artists/mark-allen/">Artist</a><details class="hlr-shell-more"><summary>More</summary><div><a href="/radio/">HLR Radio</a><a href="/podcast/">INVERTED TIME</a><a href="/team/">Meet the Team</a><a href="/merch/">Shop</a><a href="/press/">Press</a><a href="/licensing/">Licensing</a><a href="/contact/">Contact</a></div></details></nav>
 <div style="display:flex;gap:12px">
 <a class="ico mig" href="https://www.instagram.com/mark682331" aria-label="Instagram"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
 <a class="ico soc" href="https://www.youtube.com/@hustlelegendrecords" aria-label="YouTube"><svg width="32" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="currentColor"/><path d="M14 7v10l9-5z" fill="#0A0A0A"/></svg></a>
@@ -79,7 +81,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--iv);outline-offset:
 </div>
 </div>
 <nav id="site-menu" aria-label="Menu" hidden>
-<a href="#top">Home</a><a href="#music">Music</a><a href="#story">Artist</a><a href="#footer">Press</a><a href="#footer">Contact</a>
+<a href="#top">Home</a><a href="/tracks/">Music</a><a href="/artists/mark-allen/">Artist</a><a href="/radio/">HLR Radio</a><a href="/podcast/">INVERTED TIME</a><a href="/team/">Meet the Team</a><a href="/merch/">Shop</a><a href="/press/">Press</a><a href="/licensing/">Licensing</a><a href="/contact/">Contact</a>
 <a class="buy" href="/buy/?utm_source=hlr_homepage&amp;utm_medium=referral&amp;utm_campaign=direct_album" data-buy="menu">Buy the album · $9.99 ↗</a>
 </nav>
 </header>
@@ -300,17 +302,36 @@ ol.trk{list-style:none;margin:8px 0 0;padding:0}
 .sig p{margin:0;font:700 clamp(28px,4vw,52px)/1.1 var(--osw);text-transform:uppercase}.sig span{color:var(--bred)}
 .cr{font:700 13px var(--mono);letter-spacing:1px;color:#9A9284;text-align:center}.cr a{color:#9A9284}
 </style>
-<footer class="grain ft" id="footer">
+<style>
+.home-crew{padding-block:clamp(44px,8vw,90px);border-top:1px solid var(--r2);background-color:#111}
+.home-crew .wrap{max-width:1050px;text-align:center}
+.home-crew-kicker{margin:0 0 12px;color:#ff797e;font:700 .8rem/1.4 var(--mono);letter-spacing:.17em}
+.home-crew h2{margin:0;font:700 clamp(2rem,6vw,3.75rem)/1.05 var(--osw);text-transform:uppercase}
+.home-crew p:not(.home-crew-kicker){max-width:35rem;margin:12px auto 22px;color:var(--wg)}
+.home-crew-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:760px;margin:0 auto 22px}
+.home-crew-strip img{flex:0 0 auto;width:clamp(44px,calc((100% - 48px)/7),100px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 33%;border:1px solid #62544b;background:#211b19}
+.home-crew-cta{display:inline-flex;align-items:center;padding:10px 17px;min-height:46px;border:1px solid #aaa097;font:600 1.125rem/1 var(--osw);text-transform:uppercase;letter-spacing:.07em;gap:.65em}
+.home-crew-cta:hover{border-color:#ff797e;color:#ff9da2}
+@media(max-width:460px){.home-crew-strip img{width:calc((100% - 48px)/7)}}
+</style>
+<section class="home-crew grain" id="our-team" aria-labelledby="home-crew-heading">
 <div class="wrap">
-<div class="cols">
-<div><h3>MUSIC</h3><a href="#music">Born 2 Be A Legend</a><a href="https://hustlelegendrecords.com/radio/">HLR Radio</a><a href="/podcast/">INVERTED TIME</a><a href="/tracks/">Track Story Map</a></div>
-<div><h3>THE LABEL</h3><a href="https://hustlelegendrecords.com/artists/mark-allen/">Artist</a><a href="https://hustlelegendrecords.com/press/">Press</a><a href="https://hustlelegendrecords.com/licensing/">Licensing</a><a href="https://hustlelegendrecords.com/contact/">Contact</a><a href="/merch/">Shop</a><a href="/team/">Our Team</a><a href="/hq-v2.html">Staff Login</a></div>
-<div><h3>CONNECT</h3><a href="https://www.instagram.com/mark682331">Instagram</a><a href="https://www.youtube.com/@hustlelegendrecords">YouTube</a><a href="https://www.tiktok.com/@marka4586">TikTok</a></div>
+<p class="home-crew-kicker">HUSTLE LEGEND RECORDS</p>
+<h2 id="home-crew-heading">The people behind HLR</h2>
+<p>Meet the crew behind the records, the radio, and INVERTED TIME.</p>
+<div class="home-crew-strip" aria-hidden="true">
+<img src="/assets/team/grace-chairman-fixed-20260921.jpg" alt="" width="120" height="150" loading="lazy" decoding="async">
+<img src="/assets/team/mark-allen-leadership-20260921.webp" alt="" width="120" height="150" loading="lazy" decoding="async">
+<img src="/assets/team/dj-nick-nasty-leadership-20260921.webp" alt="" width="120" height="150" loading="lazy" decoding="async">
+<img src="/assets/team/danielle-hein-leadership-20260921.webp" alt="" width="120" height="150" loading="lazy" decoding="async">
+<img src="/assets/team/torown-leadership-20260921.webp" alt="" width="120" height="150" loading="lazy" decoding="async">
+<img src="/assets/team/schwrtzma8d-hlr-staff-20261215.webp" alt="" width="120" height="150" loading="lazy" decoding="async">
+<img src="/podcast/ty-inverted-time-manager.webp" alt="" width="120" height="150" loading="lazy" decoding="async">
 </div>
-<div class="sig"><img src="/assets/hlr-missing-years/logo.webp" alt="Hustle Legend Records" width="316" height="364" loading="lazy"><p>Nobody sees the hustle.<br><span>Everybody sees the legend.</span></p></div>
-<div class="cr">℗ &amp; © 2026 HUSTLE LEGEND RECORDS · <a href="https://hustlelegendrecords.com/privacy/">PRIVACY</a> · <a href="https://hustlelegendrecords.com/terms/">TERMS</a></div>
+<a class="home-crew-cta" href="/team/">Meet the Team <span aria-hidden="true">↗</span></a>
 </div>
-</footer>
+</section>
+<footer class="hlr-shell-foot" id="footer" data-hlr-shell><div class="hlr-foot-inner"><nav class="hlr-foot-groups" aria-label="Footer"><section><h2>Music</h2><a href="/tracks/">Born 2 Be A Legend</a></section><section><h2>Media Stations</h2><a href="/radio/">HLR Radio</a><a href="/podcast/">INVERTED TIME</a></section><section><h2>The Label</h2><a href="/team/">Meet the Team</a><a href="/artists/">Artists</a><a href="/press/">Press</a><a href="/licensing/">Licensing</a><a href="/contact/">Contact</a><a href="/merch/">Shop</a></section><section><h2>Connect</h2><a href="https://www.instagram.com/mark682331">Instagram</a><a href="https://www.youtube.com/@hustlelegendrecords">YouTube</a><a href="https://www.tiktok.com/@marka4586">TikTok</a></section><section><h2>More from this page</h2><a href="/artists/mark-allen/">Artist</a></section></nav><div class="hlr-foot-signature"><a href="/"><img src="/assets/hlr-missing-years/logo.webp" alt="Hustle Legend Records" width="316" height="364" loading="lazy" decoding="async"></a><p>Nobody sees the hustle.<br><span>Everybody sees the legend.</span></p></div><div class="hlr-foot-bottom"><p class="hlr-foot-note">℗ &amp; © 2026 Hustle Legend Records</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/hq-v2.html">Staff Login</a></div></div></footer>
 
 <style>
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,10,10,.97);border-top:1px solid var(--r2);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px}

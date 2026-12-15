@@ -1,0 +1,351 @@
+.hd{position:sticky;top:0;z-index:20;background:var(--bk);border-bottom:1px solid var(--r2)}
+.hd .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:10px}
+.hd .logo img{display:block;height:76px;width:auto}
+.nv{display:none;gap:24px;font:600 19px/1 var(--osw);letter-spacing:1px;text-transform:uppercase}
+.nv a{padding:8px 0;border-bottom:4px solid transparent}.nv a:hover{border-color:var(--red);color:var(--iv)}.nv a[aria-current]{border-color:var(--red)}
+.rg{display:flex;justify-content:flex-end;align-items:center;gap:20px}
+.ico{display:flex;width:44px;height:44px;align-items:center;justify-content:center}
+.soc{display:none}.hbuy{display:none}
+.menu{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--iv);padding:0;cursor:pointer}
+.js .menu{display:flex}.menu{display:none}
+#site-menu{border-top:1px solid var(--r2);padding:8px 24px 24px;display:flex;flex-direction:column;font:600 26px/1 var(--osw);text-transform:uppercase;letter-spacing:1px}
+#site-menu a{padding:14px 0;border-bottom:1px solid var(--r1)}#site-menu .buy{margin-top:20px;border:0;font-size:22px}
+#site-menu[hidden]{display:none}
+@media (min-width:1024px){.hd .logo img{height:88px}.nv{display:flex}.hbuy{display:inline-flex;font-size:18px;min-height:44px;padding:10px 16px}.js .menu,.menu{display:none}#site-menu{display:none!important}.mig{display:none}}
+@media (min-width:1280px){.hd .logo img{height:104px}.nv{gap:48px;font-size:22px}.rg{gap:40px}.soc{display:flex}.mig{display:flex}}
+
+:root{color-scheme:dark;--bk:#0a0a0a;--iv:#f1e9da;--red:#d7141e;--redh:#b00f18;--bred:#ff333d;--r1:#2e2e2e;--r2:#3a3a3a;--osw:Oswald,Impact,"Arial Narrow",sans-serif;--green:#87ff8e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bk);color:var(--iv);font:17px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--bred)}:focus-visible{outline:2px solid #fff2d8;outline-offset:4px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left))}
+.hd .buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--red);color:#fff;font:600 clamp(18px,5.6vw,22px)/1.1 var(--osw);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;padding:12px 14px}
+.hd .buy:hover{background:var(--redh);color:#fff}
+@media(min-width:1024px){.hd .hbuy{font-size:18px;min-height:44px;padding:10px 16px}}
+@media(max-width:1023px){.hd .buy.hbuy{display:none}}
+
+
+/* Amber glass, brushed gold and black: sampled from Torown’s portrait treatment. */
+@font-face{font-family:"Torown Display";src:url("/assets/hlr-missing-years/danie-barlow-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Torown Text";src:url("/assets/hlr-missing-years/danie-inter-regular.woff") format("woff");font-weight:400;font-display:swap}
+.tor{--gold:#f0ce88;--amber:#ff9e43;--paper:#fff5e5;--muted:#ddcdbb;--line:#735031;--display:"Torown Display",Impact,"Arial Narrow",sans-serif;background:#100d0b;color:var(--paper);font:400 clamp(.96rem,1.5vw,1.06rem)/1.65 "Torown Text",system-ui,sans-serif;overflow:clip}
+.tor-skip{position:fixed;top:10px;left:10px;z-index:100;background:#fff;color:#120d07;padding:10px 16px;transform:translateY(-200%)}
+.tor-skip:focus{transform:none}
+.tor-wrap{width:min(100% - 3rem,1190px);margin-inline:auto}
+.tor-hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 79% 51%,#603417 0%,transparent 55%),linear-gradient(140deg,#1d1510,#100d0b 59%);border-bottom:1px solid #88582e}
+.tor-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(118deg,transparent 0 38%,#e5a96124 40%,#ffe0a575 41%,#e7a36029 42.1%,transparent 45% 63%);opacity:.63;mask-image:linear-gradient(90deg,transparent 20%,#000 90%)}
+.tor-overline{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:1.05rem 0;border-bottom:1px solid #e1b16c4d;color:#efd7b4;font:700 .73rem/1.25 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.tor-overline b{color:var(--amber)}
+.tor-hero-grid{display:grid;grid-template-columns:1fr .83fr;gap:clamp(2rem,7vw,6rem);align-items:center;padding:clamp(2.7rem,6vw,5.9rem) 0}
+.tor-label{margin:0;color:var(--gold);font:700 clamp(.82rem,1.4vw,1rem)/1.22 var(--display);letter-spacing:.17em;text-transform:uppercase}
+.tor-name{position:relative;margin:.45rem 0 .5rem;width:min(100%,33rem);line-height:1}
+.tor-name span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tor-name svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px #0009)}
+.tor-hook{margin:.24rem 0 1.25rem;font:700 clamp(2.75rem,6.2vw,6rem)/.91 var(--display);letter-spacing:-.02em;text-transform:uppercase}
+.tor-hook em{color:#ffbc79;font-style:normal}
+.tor-lead,.tor-body p,.tor-track-info p:not(.tor-label),.tor-timeline p,.tor-note{color:var(--muted)}
+.tor-lead,.tor-track-info>p{max-width:55ch}
+.tor-actions{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;align-items:center;margin-top:1.3rem}
+.tor-button{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;padding:.5rem 1rem;min-height:48px;background:#f6ce8d;color:#211109;border:1px solid #fff1c6;border-radius:3px;font:700 1.16rem/1 var(--display);text-transform:uppercase;letter-spacing:.065em;box-shadow:3px 3px #7d4d24}
+.tor-button:hover{background:#ffdfa5;color:#211109}
+.tor-link,.tor-overline a{color:#ffce96}
+.tor-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
+.tor-link:hover,.tor-overline a:hover{color:#fff2d4}
+.tor-portrait{position:relative;margin:0;padding:8px;border:1px solid #d7aa68;border-radius:6px;background:linear-gradient(145deg,#8b5f31,#20140d 42%,#422b16);box-shadow:0 0 0 4px #110b07,0 0 0 5px #6c4726,0 16px 46px #000b}
+.tor-portrait img{width:100%;height:auto;display:block;border-radius:3px}
+.tor-portrait figcaption,.tor-wrapped figcaption{padding:.65rem .25rem .2rem;color:#ffe5bc;font:700 .71rem/1.3 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.tor-portrait figcaption{display:flex;justify-content:space-between;gap:.65rem}
+.tor-section{padding-block:clamp(2.5rem,6vw,5rem) 0}
+.tor-rule{height:2px;margin-bottom:clamp(1.9rem,4.5vw,3.65rem);background:linear-gradient(90deg,#ffb65d 0 15%,#9c6533 15.5% 76%,transparent 76% 78%,#b5854e 78% 80%,transparent 80% 81%,#d89c55 81% 100%)}
+.tor-role-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1rem,6vw,4.8rem);align-items:start}
+.tor h2{margin:.43rem 0 .88rem;font:700 clamp(2.55rem,6.25vw,5.25rem)/.9 var(--display);letter-spacing:-.015em;text-transform:uppercase}
+.tor-body p:first-child{margin-top:0}
+.tor-track-grid{display:grid;grid-template-columns:1fr minmax(245px,.62fr);align-items:center;gap:clamp(2rem,6vw,5rem);padding:clamp(1.25rem,4.5vw,3.6rem);border:1px solid #a37141;border-left:4px solid #f1b46a;background:radial-gradient(ellipse at 87% 31%,#6a3b2182,transparent 68%),linear-gradient(126deg,#26191a,#141013);box-shadow:4px 4px #4c291d}
+.tor-track-info h2{font-size:clamp(4.1rem,12vw,9.4rem);color:#ffdc9b;line-height:.79;margin:.5rem 0 .75rem}
+.tor-track-info .tor-track-credit{color:#fff1cf;font:700 clamp(1.25rem,3vw,2.05rem)/1 var(--display);text-transform:uppercase;letter-spacing:.065em;margin:1.05rem 0}
+.tor-wrapped{width:min(100%,345px);margin:0 auto;padding:7px;background:#1b1413;border:1px solid #e8b06e;box-shadow:0 0 0 4px #100b0a,0 16px 34px #000b}
+.tor-wrapped img{display:block;width:100%;height:auto}
+.tor-wrapped figcaption{text-align:center;font-size:.63rem}
+.tor-wrapped-copy{border-top:1px solid #bd865786;margin-top:1.8rem;padding-top:1.2rem}
+.tor-wrapped-copy h3,.tor-timeline h3{font:700 clamp(1.4rem,3vw,2.3rem)/1 var(--display);margin:.42rem 0;color:#ffedce}
+.tor-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.9rem 0}
+.tor-stats>div{display:flex;flex-direction:column-reverse;gap:.28rem;border-left:2px solid #c78348;padding-left:.62rem}
+.tor-stats dt{color:#ffe0b6;font:700 .64rem/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+.tor-stats dd{margin:0;color:#ffcf92;font:700 clamp(1.8rem,4vw,3.25rem)/.9 var(--display)}
+.tor-track-info p.tor-note{font-size:.81rem;margin:.85rem 0 0;max-width:67ch}
+.tor-timeline{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tor-timeline li{padding:1.1rem 1.3rem;border:1px solid #694b32;border-top:2px solid #bc8a53;background:linear-gradient(147deg,#24180e,#130d0a 85%)}
+.tor-timeline p{margin:.6rem 0 0;font-size:.92rem}
+.tor-timeline .tor-link{margin-right:.9rem}
+.tor-connect{padding-bottom:clamp(3rem,6vw,5.5rem)}
+.tor-connect-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem}
+.tor-connect-inner h2{font-size:clamp(2rem,4.4vw,3.7rem)}
+.tor-connect .tor-actions{margin-top:0}
+.tor-feature{scroll-margin-top:115px}
+@media(max-width:740px){.tor-hero-grid{gap:2rem}.tor-role-grid,.tor-track-grid{grid-template-columns:1fr}.tor-wrapped{width:min(100%,280px);margin-left:0}.tor-connect-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.tor-wrap{width:calc(100% - 2rem)}.tor-hero-grid,.tor-timeline{grid-template-columns:1fr}.tor-portrait{width:min(100% - .5rem,435px);margin-inline:auto}.tor-overline{letter-spacing:.035em}.tor-overline span{text-align:right}.tor-hero::before{opacity:.36}.tor-name{width:min(100% - .3rem,25rem)}.tor-track-grid{gap:1.7rem}}
+@media(forced-colors:active){.tor-button,.tor-portrait,.tor-wrapped,.tor-track-grid{border:1px solid CanvasText}.tor-name span{position:static;width:auto;height:auto;clip-path:none}.tor-name svg{display:none}}
+
+/* Case 015: soot, the flash of amber lenses, and HLR’s red archive ink. */
+.tor{--gold:#ebc785;--amber:#ffaf66;--paper:#f5eee4;--muted:#dad0c6;--line:#503934;background:#080809}
+.tor-hero{background:radial-gradient(ellipse at 88% 47%,#2b130d 0%,transparent 55%),radial-gradient(ellipse at 11% 85%,#251513 0%,transparent 47%),linear-gradient(120deg,#0f0f11,#09090a 58%,#100b0b);border-bottom:1px solid #84332d}
+.tor-hero::before{inset:0;background:
+  linear-gradient(118deg,transparent 0 49%,#ff8e4810 51%,#ffb05b5f 51.35%,#bd573122 52.15%,transparent 55%),
+  radial-gradient(ellipse at 92% 39%,#a74c3466,transparent 53%);
+  opacity:.73;mask-image:none}
+.tor-hero::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url("/assets/hlr-missing-years/grain.webp") repeat;opacity:.2;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 10%,#000 63%)}
+.tor-hero-grid{position:relative;isolation:isolate}
+.tor-overline{border-color:#73352e7c}
+.tor-hlr-print{position:absolute;right:1%;top:3%;width:min(55vw,630px);height:94%;z-index:-1;pointer-events:none;overflow:hidden}
+.tor-hlr-print::before{content:"";position:absolute;inset:0;background:linear-gradient(165deg,#ac4c3e,#e28b5a 40%,#5d282b 80%);mask:url("/assets/hlr-missing-years/logo.webp") center/contain no-repeat;transform:rotate(-11deg) scale(1.06);opacity:.26}
+.tor-hook em{color:#ffb16f}
+.tor-portrait{background:linear-gradient(150deg,#795b3a,#140d0f 37%,#4b2920);box-shadow:0 0 0 4px #080809,0 0 0 5px #776051,0 20px 50px #000d}
+.tor-portrait-stamp{position:absolute;right:-10px;bottom:13%;display:grid;gap:3px;transform:rotate(8deg);padding:.46rem .72rem .5rem;background:#641d1c;border:2px double #ffb1a0;color:#fff0df;font:700 .72rem/1 ui-monospace,monospace;letter-spacing:.1em;box-shadow:3px 4px #0c0505ad;text-align:center}
+.tor-portrait-stamp b{font:700 1.16rem/1 var(--display);letter-spacing:.12em}
+.tor-rule{height:3px;background:linear-gradient(90deg,#f0c482 0 10%,#b1473d 10.2% 73%,transparent 73% 76%,#8a3734 76% 79%,transparent 79% 81%,#a75b49 81% 100%);clip-path:polygon(0 12%,15% 0,29% 24%,48% 7%,66% 42%,81% 20%,100% 4%,100% 90%,84% 81%,69% 100%,48% 66%,29% 100%,0 91%)}
+.tor-label{color:#f2cc93}
+.tor-button{box-shadow:3px 3px #772b26}
+.tor-track-grid{isolation:isolate;position:relative;border-color:#6f3b32;border-left-color:#bf4d3d;background:
+  radial-gradient(ellipse at 88% 40%,#46171094,transparent 64%),
+  linear-gradient(126deg,#201314,#101013 75%);
+  box-shadow:4px 4px #261112}
+.tor-vinyl-shadow{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.tor-vinyl-shadow::after{content:"";position:absolute;right:-18%;bottom:-61%;width:min(69vw,740px);aspect-ratio:1;border-radius:50%;transform:rotate(-24deg);background:
+  linear-gradient(113deg,transparent 12%,#e68f525a 37%,transparent 54% 74%,#a8403452 86%,transparent 96%),
+  repeating-radial-gradient(circle,#0a080b 0 3px,#3d292b 4px,#151016 5px 9px);
+  box-shadow:inset 0 0 0 8px #2e2127,0 0 0 2px #8a4949;opacity:.51}
+.tor-track-info h2{color:#fff0db;text-shadow:4px 4px #722b27}
+.tor-track-info h2 em{color:#fcab68;font-style:normal}
+.tor-wrapped{position:relative;border-color:#a36d55;box-shadow:0 0 0 4px #120a0a,0 16px 34px #000d}
+.tor-exhibit-tab{position:absolute;left:-.5rem;top:1.2rem;padding:.38rem .56rem;background:#6b1a1e;color:#ffece0;border:1px solid #d97c75;transform:rotate(-6deg);font:700 .69rem/1 ui-monospace,monospace;letter-spacing:.1em;box-shadow:2px 3px #150505aa}
+.tor-timeline li{border-color:#472b28;border-top-color:#a44e43;background:linear-gradient(149deg,#1e1414,#0e0c0e 76%)}
+@media(max-width:600px){.tor-hlr-print{top:5%;right:-7%;width:74%;height:35%}.tor-hlr-print::before{opacity:.21}.tor-portrait-stamp{right:-4px}.tor-vinyl-shadow::after{bottom:-12%;right:-24%;width:105%}}
+@media(forced-colors:active){.tor-hlr-print,.tor-vinyl-shadow{display:none}.tor-portrait-stamp,.tor-exhibit-tab{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
+
+.tor-email{display:grid;justify-items:start;max-width:100%;gap:.05rem;padding-block:.25rem}
+.tor-email .tor-label{font-size:.72rem}
+.tor-email .tor-link{display:block;min-height:0;padding:.25rem 0;line-height:1.35;overflow-wrap:anywhere}
+
+/* Press-kit finish: true blacks, clean type and gold reserved for the artist’s marks. */
+@font-face{font-family:"Torown Text";src:url("/assets/hlr-missing-years/danie-inter-bold.woff") format("woff");font-weight:700;font-display:swap}
+.tor{--gold:#f3d58d;--amber:#ffc778;--paper:#f9f8f6;--muted:#dfdedd;--line:#3d3c3b;background:#050506}
+.tor-hero{background:
+  radial-gradient(ellipse at 78% 44%,#202023 0%,transparent 57%),
+  linear-gradient(124deg,#080809,#030304 55%,#111113);
+  border-bottom:1px solid #515157}
+.tor-hero::before{background:
+  linear-gradient(118deg,transparent 0 48%,#fff0 50%,#bcbcc747 51.2%,#ffffff36 51.45%,#bcbcce12 52.1%,transparent 55%);
+  opacity:.75}
+.tor-hero::after{opacity:.14;filter:grayscale(1)}
+.tor-overline{border-color:#3b3b41;color:#e5e4e7}
+.tor-hlr-print::before{background:linear-gradient(165deg,#f4f3fa 0%,#6c6972 64%,#363639);opacity:.15}
+.tor h2,.tor h3{font-weight:700}
+.tor-label{color:#f3d58d}
+.tor-hook{font-size:clamp(2.75rem,6.6vw,6.35rem);color:#fff;letter-spacing:.012em;text-shadow:0 3px 14px #0009}
+.tor-hook em{color:#f8d48f}
+.tor-lead{color:#f3f0ec;font-size:clamp(1.05rem,1.75vw,1.2rem);line-height:1.59}
+.tor h2{color:#fcfaf8;letter-spacing:.007em}
+.tor-button{background:#f1d18a;border-color:#fbe7b3;color:#211a0d;box-shadow:3px 3px #5e5033}
+.tor-link,.tor-overline a{color:#f4da9f}
+.tor-portrait{padding:7px;border-color:#858487;background:linear-gradient(147deg,#626066,#101012 39%,#242429);box-shadow:0 0 0 4px #050506,0 0 0 5px #4a484b,0 24px 52px #000d}
+.tor-portrait-stamp{right:-7px;bottom:12%;background:#101012;border:1px solid #af965d;color:#f8e9bc;transform:rotate(0deg);box-shadow:3px 4px #000b}
+.tor-portrait-stamp b{color:#fff7df;letter-spacing:.1em}
+.tor-portrait figcaption,.tor-wrapped figcaption{color:#e4e0dc}
+.tor-rule{height:2px;clip-path:none;background:linear-gradient(90deg,#f1d287 0 13%,#515157 13% 76%,transparent 76% 78%,#825c39 78% 79.2%,transparent 79.2% 80%,#9e3840 80% 100%)}
+.tor-track-grid{border-color:#55545b;border-left:3px solid #b74b50;background:radial-gradient(ellipse at 84% 35%,#202023,transparent 66%),linear-gradient(124deg,#111114,#070708);box-shadow:4px 4px #18181c}
+.tor-track-info h2{color:#fff;text-shadow:3px 3px #4b3d3d}
+.tor-track-info h2 em{color:#f1cf8d}
+.tor-track-info .tor-track-credit{color:#fff;text-shadow:0 1px #000}
+.tor-wrapped-copy{border-color:#59565b}
+.tor-stats>div{border-color:#ad9470}
+.tor-stats dd{color:#f9dda3}
+.tor-stats dt{color:#eae6df}
+.tor-wrapped{background:#151516;border-color:#84818a;box-shadow:0 0 0 4px #080809,0 16px 34px #000b}
+.tor-vinyl-shadow::after{opacity:.35;filter:grayscale(1)}
+.tor-exhibit-tab{background:#231216;border-color:#b46468;color:#fff4ec}
+.tor-timeline li{border-color:#353539;border-top-color:#969287;background:linear-gradient(147deg,#151517,#09090a 77%)}
+.tor-timeline h3,.tor-wrapped-copy h3{color:#fff}
+@media(max-width:600px){.tor-hlr-print::before{opacity:.12}.tor-hook{font-size:clamp(2.6rem,12vw,4.1rem)}.tor-portrait-stamp{right:-3px}}
+
+/* Quiet, amber motion around the edges. None of the copy or original art moves. */
+.tor-overline-right{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.25rem 1.05rem}
+.tor-motion-switch{display:none;align-items:center;gap:.35rem;min-height:36px;color:#f2d8a4;letter-spacing:.035em;font:700 .76rem/1.2 "Torown Text",system-ui,sans-serif;text-transform:none;cursor:pointer}
+.tor-motion-switch input{width:15px;height:15px;accent-color:#e8b86c;margin:0}
+.tor-lens-motion{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.tor-lens-motion::before{content:"";position:absolute;inset:-12%;transform:translateX(5%) rotate(-8deg);
+  background:linear-gradient(124deg,transparent 0 47%,#ffac6422 49%,#f5cf9860 49.6%,#f3a65e24 50.15%,transparent 53%);
+  mask-image:linear-gradient(90deg,transparent 45%,#000 70%);
+  opacity:.64}
+.tor-lens-motion i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffbf78;box-shadow:0 0 12px #eb8535,0 0 30px #f2ba74;top:29%;left:61%;opacity:.48}
+.tor-lens-motion i:nth-child(2){top:65%;left:91%;width:3px;height:3px;opacity:.39}
+.tor-lens-motion i:nth-child(3){top:75%;left:58%;width:2px;height:2px;opacity:.4}
+.tor-portrait::before{content:"";position:absolute;z-index:-1;inset:-4px;border:1px solid #b58d57;border-radius:8px;box-shadow:0 0 23px #eab57326;pointer-events:none;opacity:.6}
+.tor-record-signal{display:block;position:absolute;width:calc(100% - 10px);height:25px;bottom:-15px;left:5px;pointer-events:none;opacity:.85;filter:drop-shadow(0 0 4px #d68f53a6)}
+.tor-record-signal path{fill:none;stroke:#f1cc8d;stroke-width:1.25;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.tor-timeline li{position:relative;isolation:isolate;transition:border-color .22s ease,background-color .22s ease}
+.tor-timeline li::before{content:"";position:absolute;z-index:-1;left:0;top:-2px;width:28%;height:2px;background:#f0c786;pointer-events:none;opacity:.73}
+.tor-timeline li:hover,.tor-timeline li:focus-within{border-color:#b28a58}
+@keyframes tor-lens-drift{0%,100%{transform:translateX(5%) rotate(-8deg);opacity:.52}50%{transform:translateX(11%) rotate(-8deg);opacity:.73}}
+@keyframes tor-ember-trace{0%,100%{transform:translate(0,0);opacity:.3}50%{transform:translate(10px,-14px);opacity:.62}}
+@keyframes tor-vinyl-drift{0%{transform:rotate(-24deg)}100%{transform:rotate(336deg)}}
+@keyframes tor-signal-ink{from{stroke-dasharray:100 100;stroke-dashoffset:93}to{stroke-dasharray:100 100;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .tor-motion-switch{display:inline-flex}
+ .tor-lens-motion::before{animation:tor-lens-drift 8s ease-in-out infinite}
+ .tor-lens-motion i{animation:tor-ember-trace 6s ease-in-out infinite}
+ .tor-lens-motion i:nth-child(2){animation-delay:-1.7s}
+ .tor-lens-motion i:nth-child(3){animation-delay:-3.5s}
+ .tor-vinyl-shadow::after{animation:tor-vinyl-drift 56s linear infinite}
+ .tor-track-grid:hover .tor-record-signal path,.tor-track-grid:focus-within .tor-record-signal path{animation:tor-signal-ink .8s ease-out 1}
+ .tor:has(.tor-motion-switch input:checked) .tor-lens-motion::before,
+ .tor:has(.tor-motion-switch input:checked) .tor-lens-motion i,
+ .tor:has(.tor-motion-switch input:checked) .tor-vinyl-shadow::after,
+ .tor:has(.tor-motion-switch input:checked) .tor-record-signal path{animation:none}
+}
+@media(max-width:600px){.tor-overline-right{gap:.15rem .42rem}.tor-lens-motion::before{mask-image:linear-gradient(90deg,transparent 42%,#000 84%)}}
+@media(prefers-reduced-motion:reduce){.tor-timeline li{transition:none}}
+@media(forced-colors:active){.tor-lens-motion,.tor-record-signal,.tor-timeline li::before,.tor-portrait::before{display:none}}
+
+/* Studio rack details: bolted corners, amber pilot lights and pencilled liner notes. */
+@font-face{font-family:"Torown Liner";src:url("/assets/hlr-missing-years/producer-caveat-bold.woff") format("woff");font-weight:700;font-display:swap}
+.tor p.tor-handnote{display:block;width:fit-content;max-width:100%;position:relative;padding:0 .22em .14em 0;margin:.5rem 0 1rem;color:#f5ce8b;font:700 clamp(1.42rem,3.2vw,2.2rem)/1 "Torown Liner","Segoe Print",cursive;transform:rotate(-2deg);transform-origin:0 70%}
+.tor-handnote::after{content:"";position:absolute;bottom:0;left:0;width:96%;height:5px;background:#d69e55bb;clip-path:polygon(0 72%,21% 39%,54% 20%,89% 18%,100% 46%,75% 43%,41% 60%,10% 100%);pointer-events:none}
+.tor p.tor-handnote--hero{margin-top:-.4rem;margin-bottom:.8rem}
+.tor p.tor-handnote--track{margin:.7rem 0 .85rem}
+.tor-portrait,.tor-wrapped{border-color:#aca19a;border-radius:4px;background:
+  linear-gradient(152deg,#85817c,#242329 34%,#16161b 72%,#b2a491);
+  box-shadow:0 0 0 3px #0b0b0d,0 0 0 4px #494446,0 18px 39px #000b}
+.tor-portrait::after,.tor-wrapped::after{
+  content:"";position:absolute;inset:-4px;z-index:1;pointer-events:none;
+  background:linear-gradient(#e5b372,#e5b372) top left/19px 2px no-repeat,linear-gradient(#e5b372,#e5b372) top left/2px 19px no-repeat,
+  linear-gradient(#e5b372,#e5b372) bottom right/19px 2px no-repeat,linear-gradient(#e5b372,#e5b372) bottom right/2px 19px no-repeat;
+  filter:drop-shadow(0 0 2px #e8b26f50)}
+.tor-portrait figcaption,.tor-wrapped figcaption{background:#101014}
+.tor-portrait-stamp,.tor-exhibit-tab{z-index:2}
+.tor-track-grid{border-color:#686369;border-left:2px solid #b57943;box-shadow:inset 0 0 0 4px #09090c,5px 5px #192021}
+.tor-track-grid::before{content:"";position:absolute;inset:5px;border:1px solid #5d54515c;pointer-events:none}
+.tor-track-grid::after{content:"";position:absolute;inset:10px;pointer-events:none;background:
+  radial-gradient(circle at center,#0c0b0d 0 1px,#bdab93 1.5px 2.9px,#4b3d34 3.2px 4.2px,transparent 4.7px) left top/10px 10px no-repeat,
+  radial-gradient(circle at center,#0c0b0d 0 1px,#bdab93 1.5px 2.9px,#4b3d34 3.2px 4.2px,transparent 4.7px) right bottom/10px 10px no-repeat}
+.tor-rule{height:3px;background:linear-gradient(90deg,#f1c67d 0 9%,#8c7d6a 9% 10%,#4a484a 10% 76%,transparent 76% 78%,#74624e 78% 79.2%,transparent 79.2% 80%,#8a4d3e 80% 100%)}
+.tor-button,.tor-line-button{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:48px;padding:.55rem .85rem .55rem .75rem;border-radius:3px;text-decoration:none}
+.tor-button{background:linear-gradient(180deg,#2c2523 0%,#181419 24%,#111015 76%,#261b19);border:1px solid #bf965f;color:#ffe7b0;box-shadow:inset 0 1px #f5cca96e,inset 0 0 0 3px #191317,0 3px #614c37;text-shadow:0 0 13px #edb5744d}
+.tor-button::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#ffc573;box-shadow:0 0 7px #ffa746d9,0 0 12px #ffd39783}
+.tor-button:hover,.tor-button:focus-visible{background:linear-gradient(180deg,#443326,#20191b 70%);color:#fff2d1;border-color:#ffce88}
+.tor-button:active,.tor-line-button:active{transform:translateY(2px);box-shadow:none}
+.tor-line-button{justify-content:flex-start;color:#efdfc4;background:linear-gradient(180deg,#17171c,#101012 84%);border:1px solid #6f6356;box-shadow:inset 0 1px #b9a58238,0 3px #292429;line-height:1.2}
+.tor-line-button span{color:#eabb75}
+.tor-line-button:hover,.tor-line-button:focus-visible{color:#fff4e2;border-color:#d8a976;background:#251e1d}
+.tor-timeline li{border-top-color:#8f8074}
+@media(prefers-reduced-motion:no-preference){.tor-button,.tor-line-button{transition:background .18s,color .18s,border-color .18s,box-shadow .18s}}
+@media(forced-colors:active){.tor-handnote::after,.tor-portrait::after,.tor-wrapped::after,.tor-track-grid::after,.tor-button::before{display:none}.tor-button,.tor-line-button{border:1px solid ButtonText;color:ButtonText}}
+
+/* Three original portraits at contact-sheet scale, not stretched to wallpaper size. */
+.tor-frames-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.15rem}
+.tor-frames-head h2{margin-bottom:0}
+.tor-film{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,4vw,3rem);padding:2.1rem clamp(1.15rem,4.7vw,4.2rem);isolation:isolate;
+  border:1px solid #6b5f56;background:linear-gradient(146deg,#19191d,#0a0a0d 51%,#191518);box-shadow:4px 4px #161315}
+.tor-film::before,.tor-film::after{content:"";position:absolute;left:12px;right:12px;height:8px;pointer-events:none;opacity:.8;
+  background:repeating-linear-gradient(90deg,#a59585 0 11px,transparent 11px 24px);
+  mask-image:linear-gradient(#000 0 60%,transparent 80%)}
+.tor-film::before{top:10px}
+.tor-film::after{bottom:10px;transform:rotate(180deg)}
+.tor-frame{display:grid;justify-items:center;align-content:start;gap:.7rem;margin:0}
+.tor-frame-img{width:min(100%,206px);aspect-ratio:1;position:relative;isolation:isolate;box-shadow:0 0 0 1px #716458,0 0 0 4px #0d0d0f,0 7px 20px #000d}
+.tor-frame-img::before,.tor-frame-img::after{content:"";position:absolute;z-index:2;pointer-events:none;width:17px;height:17px}
+.tor-frame-img::before{top:-4px;left:-4px;border-top:2px solid #dbb681;border-left:2px solid #dbb681}
+.tor-frame-img::after{bottom:-4px;right:-4px;border-bottom:2px solid #dbb681;border-right:2px solid #dbb681}
+.tor-frame-img img{width:100%;height:auto;display:block}
+.tor-frame figcaption{display:grid;justify-items:center;gap:.22rem;color:#f3d7a5;line-height:1.05}
+.tor-frame figcaption span{font:700 .72rem/1.16 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.tor-frame figcaption strong{font:700 clamp(1.4rem,2.7vw,2.2rem)/.97 var(--display);color:#fff6ee}
+.tor-storm-print{position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto auto;width:min(54%,530px);height:58%;opacity:.24;
+  background:url("/assets/team/torown-frame-storm.png") top right/100% auto no-repeat;
+  mask-image:linear-gradient(123deg,transparent 13%,#000 68%,#000),linear-gradient(180deg,#000 5%,transparent 88%);mask-composite:intersect}
+@media(prefers-reduced-motion:no-preference){.tor-frame-img{transition:box-shadow .22s ease}.tor-frame:hover .tor-frame-img{box-shadow:0 0 0 1px #efa675,0 0 0 4px #201714,0 0 22px #b85c3c5e}}
+@media(max-width:600px){.tor-frames-head{margin-bottom:.85rem}.tor-film{grid-template-columns:1fr;padding:1.8rem .95rem;gap:1.05rem}.tor-frame{grid-template-columns:114px minmax(0,1fr);justify-items:start;align-items:center;gap:1.05rem}.tor-frame figcaption{justify-items:start}.tor-frame figcaption strong{font-size:1.75rem}.tor-frame:not(:last-child){padding-bottom:.85rem;border-bottom:1px solid #594641}.tor-storm-print{width:83%;height:34%;opacity:.2}}
+@media(forced-colors:active){.tor-storm-print,.tor-film::before,.tor-film::after{display:none}.tor-film{border:1px solid CanvasText}}
+
+/* Torown’s bio seal uses the authentic HLR silhouette and the portrait’s warm gold. */
+.tor-role-grid{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(240px,24vw,290px);padding:clamp(1.15rem,3vw,2.6rem);border:1px solid #5c5144;
+ background:linear-gradient(113deg,#141315 0%,#0b0b0e 59%,#1b1511);box-shadow:3px 3px #191818}
+.tor-role-grid::before{content:"";position:absolute;inset:6px;border:1px solid #c9b58b24;pointer-events:none}
+.tor-bio-stamp{position:absolute;z-index:-1;pointer-events:none;top:50%;right:clamp(.7rem,4vw,3.2rem);display:grid;justify-items:center;align-content:center;gap:.25rem;
+ width:clamp(155px,21vw,258px);aspect-ratio:1;transform:translateY(-50%) rotate(-11deg);opacity:.51;mask-image:linear-gradient(90deg,#0004,#000 53%)}
+.tor-bio-stamp-outline{position:absolute;inset:0;border:2px solid #c39763a8;outline:1px dashed #d1ad7277;outline-offset:-8px;border-radius:50%;background:radial-gradient(ellipse,#64401f52,transparent 72%)}
+.tor-bio-stamp-mark{position:relative;width:50%;aspect-ratio:316/364;
+ background:repeating-linear-gradient(177deg,#e2b98440 0 1px,transparent 2px 4px),linear-gradient(127deg,#8b512b 2%,#e8b875 38%,#ab753f 59%,#d6af77 77%,#663627);
+ mask:url("/assets/hlr-missing-years/logo.webp") center/contain no-repeat}
+.tor-bio-stamp-label{color:#e8c290;text-transform:uppercase;font:700 .7rem/1.2 ui-monospace,monospace;letter-spacing:.18em;text-align:center}
+.tor-body>p{position:relative;text-shadow:0 1px 3px #050505,0 0 7px #050505}
+@media(max-width:740px){.tor-bio-stamp{top:auto;bottom:-14px;right:7px;transform:rotate(-11deg);opacity:.37}}
+@media(forced-colors:active){.tor-bio-stamp,.tor-role-grid::before{display:none}.tor-role-grid{border:1px solid CanvasText}.tor-body>p{text-shadow:none}}
+
+/* HLR archive ledger: black folder stock, brushed edges, red file stamp. */
+.tor-history{scroll-margin-top:calc(106px + 1rem)}
+.tor-archive{position:relative;isolation:isolate;overflow:hidden;border:1px solid #7e6651;border-top:3px solid #b04c42;
+ background:radial-gradient(ellipse at 86% 8%,#351919,transparent 54%),linear-gradient(126deg,#1a171c,#0b0b0f 66%);
+ padding:clamp(1.1rem,4vw,3.4rem);box-shadow:5px 5px #191316}
+.tor-archive::before{content:"";position:absolute;z-index:-1;inset:8px;border:1px solid #bba27834;pointer-events:none}
+.tor-archive::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:linear-gradient(133deg,transparent 0 70%,#751f2933 70.2% 78%,transparent 78.2% 79%,#d0644f33 79.2% 79.7%,transparent 80%),
+ repeating-linear-gradient(0deg,#fff0 0 3px,#e6d3cc12 4px 5px);
+ mask-image:linear-gradient(90deg,transparent 13%,#000a 66%,#000)}
+.tor-archive-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1.25rem;padding-bottom:1.1rem;margin-bottom:1.3rem;border-bottom:1px solid #a4765c69}
+.tor-archive-brand{display:flex;align-items:center;gap:.72rem}
+.tor-archive-brand img{width:38px;height:auto;flex:none}
+.tor-archive-brand span{font:400 .67rem/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#f2d9b8}
+.tor-archive-brand b{font:700 clamp(.85rem,1.75vw,1.14rem)/1.05 var(--display);color:#fff4e1;letter-spacing:.105em}
+.tor-archive-stamp{display:grid;gap:.2rem;flex:none;min-width:108px;padding:.4rem .56rem .45rem;border:2px solid #f09786;transform:rotate(-7deg);color:#ffbcab;background:#561c20;
+ font:700 .63rem/1 ui-monospace,monospace;text-align:center;letter-spacing:.12em;box-shadow:2px 3px #090407}
+.tor-archive-stamp b{font:700 1.22rem/.9 var(--display);letter-spacing:.08em;color:#ffe8df}
+.tor-archive-heading h2{max-width:16ch;font-size:clamp(2.9rem,7.5vw,6.3rem);margin-bottom:.42rem}
+.tor-archive-heading p.tor-handnote{margin-bottom:1.65rem}
+.tor-archive .tor-timeline{margin:0;gap:clamp(.85rem,2vw,1.35rem)}
+.tor-archive .tor-timeline li{padding:0 1.1rem .9rem;border:1px solid #61504a;border-top:2px solid #ba855b;background:linear-gradient(155deg,#22181a,#111014 78%);box-shadow:2px 3px #080608}
+.tor-archive .tor-timeline li::before{display:none}
+.tor-entry-head{display:flex;align-items:center;justify-content:space-between;gap:.35rem .6rem;margin:0 -1.1rem .75rem;padding:.42rem .65rem .38rem 1.1rem;
+ border-bottom:1px solid #9a684e50;background:linear-gradient(90deg,#3b2228,#20171b);min-height:33px}
+.tor-entry-head .tor-label{font-size:.86rem;letter-spacing:.095em}
+.tor-entry-tab{color:#ffccc1;font:700 .61rem/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;text-align:right}
+.tor-archive .tor-timeline h3{font-size:clamp(1.65rem,3.2vw,2.55rem);margin:.62rem 0 .65rem}
+.tor-archive .tor-timeline h3 span{color:#f6cd89}
+.tor-archive .tor-timeline li:last-child{border-top-color:#e27e6c}
+.tor-source-links{display:flex;flex-wrap:wrap;column-gap:1rem}
+.tor-source-links .tor-link{margin-right:0;min-height:44px}
+@media(max-width:600px){.tor-archive-top{gap:.6rem}.tor-archive-brand img{width:25px}.tor-archive-brand span{font-size:.56rem;letter-spacing:.025em}.tor-archive-stamp{padding:.34rem;min-width:90px;font-size:.53rem}.tor-archive-stamp b{font-size:1rem}.tor-archive .tor-timeline li{padding-inline:.8rem}.tor-entry-head{margin-inline:-.8rem;padding-left:.8rem}}
+@media(forced-colors:active){.tor-archive::before,.tor-archive::after{display:none}.tor-archive,.tor-archive-stamp,.tor-archive .tor-timeline li{border:1px solid CanvasText}}
+
+/* Three tactile outputs, styled like an HLR studio patch bay. */
+.tor-connect{scroll-margin-top:122px}
+.tor-patchbay{position:relative;isolation:isolate;padding:clamp(1rem,4.5vw,3.2rem);border:1px solid #87705a;border-bottom:3px solid #9a5540;
+ background:radial-gradient(ellipse at 91% 15%,#50403262,transparent 64%),linear-gradient(127deg,#1b1a1e,#0d0d11 68%,#1e171c);
+ box-shadow:inset 0 0 0 5px #09090b,5px 5px #1e1819}
+.tor-patchbay::before{content:"";position:absolute;inset:6px;z-index:-1;pointer-events:none;border:1px solid #86735e64;
+ background:repeating-linear-gradient(170deg,transparent 0 5px,#9f8a7422 6px 7px);mask-image:linear-gradient(90deg,transparent 6%,#000 96%)}
+.tor-patchbay-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-bottom:.88rem;border-bottom:1px solid #7d69565e;margin-bottom:1.2rem}
+.tor-patchbay-top>span{display:flex;align-items:center;gap:.43rem;color:#e6caa1;text-transform:uppercase;text-align:right;font:700 .67rem/1.18 ui-monospace,monospace;letter-spacing:.075em}
+.tor-patchbay-top>span i{height:6px;width:6px;flex:none;border-radius:50%;background:#ffb369;box-shadow:0 0 9px #ff9148}
+.tor-patchbay h2{font-size:clamp(2.75rem,6.9vw,5.9rem);margin-bottom:.32rem}
+.tor-patchbay h2 em{color:#f5d492;font-style:normal}
+.tor-patchbay p.tor-handnote{margin-bottom:1.4rem}
+.tor-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.72rem,2vw,1.4rem)}
+.tor-channel{--led:#8ee9a4;position:relative;isolation:isolate;display:grid;align-content:start;gap:.5rem;min-height:128px;padding:12px 13px;border:1px solid #806a58;border-radius:4px;
+ background:linear-gradient(180deg,#2d2525,#171419 44%,#101015);
+ box-shadow:inset 0 1px #c8ac7a8c,inset 0 0 0 3px #181316,0 4px #5f4734,0 6px 15px #0008;
+ color:#fff2e0;text-decoration:none}
+.tor-channel--apple{--led:#ff8794}.tor-channel--tiktok{--led:#86e9f2}
+.tor-channel::before{content:"";height:1px;position:absolute;inset:auto 10px 7px;background:linear-gradient(90deg,var(--led),transparent 74%);opacity:.47;pointer-events:none}
+.tor-channel-strip{display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:#ddc8b2;font:700 .7rem/1.1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+.tor-channel-strip i{display:inline-block;width:8px;height:8px;flex:none;border-radius:50%;background:var(--led);box-shadow:0 0 6px var(--led)}
+.tor-channel strong{display:block;font:700 clamp(1.95rem,4vw,3.35rem)/.92 var(--display);letter-spacing:.005em}
+.tor-channel-dest{display:flex;justify-content:space-between;gap:.45rem;align-items:center;padding-block:.14rem .36rem;
+ color:#f0dabc;font-size:.8rem;line-height:1.25}
+.tor-channel-dest span{color:var(--led);font-size:1.07rem}
+.tor-channel:hover,.tor-channel:focus-visible{color:#fff;border-color:var(--led);background:linear-gradient(180deg,#38303a,#231b24 44%,#151019)}
+.tor-channel:hover::before,.tor-channel:focus-visible::before{opacity:1}
+.tor-channel:hover .tor-channel-strip i,.tor-channel:focus-visible .tor-channel-strip i{box-shadow:0 0 6px var(--led),0 0 15px var(--led)}
+.tor-channel:active{transform:translateY(3px);box-shadow:inset 0 1px #c8ac7a8c,0 1px #5f4734}
+@media(prefers-reduced-motion:no-preference){.tor-channel,.tor-channel-strip i,.tor-channel::before{transition:box-shadow .2s,border-color .2s,opacity .2s}}
+@media(max-width:600px){.tor-channels{grid-template-columns:1fr}.tor-channel{min-height:105px}.tor-patchbay-top>span{font-size:.57rem;letter-spacing:.025em}}
+@media(forced-colors:active){.tor-channel,.tor-patchbay{border:1px solid ButtonText}.tor-patchbay::before,.tor-channel::before{display:none}.tor-channel-strip i,.tor-patchbay-top>span i{border:1px solid CanvasText}}

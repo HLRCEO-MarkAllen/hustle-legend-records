@@ -1,0 +1,236 @@
+.hd{position:sticky;top:0;z-index:20;background:var(--bk);border-bottom:1px solid var(--r2)}
+.hd .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:10px}
+.hd .logo img{display:block;height:76px;width:auto}
+.nv{display:none;gap:24px;font:600 19px/1 var(--osw);letter-spacing:1px;text-transform:uppercase}
+.nv a{padding:8px 0;border-bottom:4px solid transparent}.nv a:hover{border-color:var(--red);color:var(--iv)}.nv a[aria-current]{border-color:var(--red)}
+.rg{display:flex;justify-content:flex-end;align-items:center;gap:20px}
+.ico{display:flex;width:44px;height:44px;align-items:center;justify-content:center}
+.soc{display:none}.hbuy{display:none}
+.menu{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--iv);padding:0;cursor:pointer}
+.js .menu{display:flex}.menu{display:none}
+#site-menu{border-top:1px solid var(--r2);padding:8px 24px 24px;display:flex;flex-direction:column;font:600 26px/1 var(--osw);text-transform:uppercase;letter-spacing:1px}
+#site-menu a{padding:14px 0;border-bottom:1px solid var(--r1)}#site-menu .buy{margin-top:20px;border:0;font-size:22px}
+#site-menu[hidden]{display:none}
+@media (min-width:1024px){.hd .logo img{height:88px}.nv{display:flex}.hbuy{display:inline-flex;font-size:18px;min-height:44px;padding:10px 16px}.js .menu,.menu{display:none}#site-menu{display:none!important}.mig{display:none}}
+@media (min-width:1280px){.hd .logo img{height:104px}.nv{gap:48px;font-size:22px}.rg{gap:40px}.soc{display:flex}.mig{display:flex}}
+
+:root{color-scheme:dark;--bk:#0a0a0a;--iv:#f1e9da;--red:#d7141e;--redh:#b00f18;--bred:#ff333d;--r1:#2e2e2e;--r2:#3a3a3a;--osw:Oswald,Impact,"Arial Narrow",sans-serif;--green:#87ff8e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bk);color:var(--iv);font:17px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--bred)}:focus-visible{outline:2px solid #fff2d8;outline-offset:4px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left))}
+.hd .buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--red);color:#fff;font:600 clamp(18px,5.6vw,22px)/1.1 var(--osw);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;padding:12px 14px}
+.hd .buy:hover{background:var(--redh);color:#fff}
+@media(min-width:1024px){.hd .hbuy{font-size:18px;min-height:44px;padding:10px 16px}}
+@media(max-width:1023px){.hd .buy.hbuy{display:none}}
+
+/* INVERTED TIME: chrome and midnight purple pulled from Ty’s original artwork. */
+.ty-skip{position:absolute;top:-100px;left:1rem;z-index:40}.ty-skip:focus{top:1rem;padding:.65rem;background:#0a0a0a}
+.ty-profile{--ty-purple:#c18afa;--ty-muted:#d5c9df;--ty-serif:Georgia,"Times New Roman",serif;--ty-chrome:linear-gradient(174deg,#fff 8%,#d5c9e3 32%,#81738c 51%,#ede7f4 71%,#b5a4c8 94%);background:#08060c;color:#f4edf8}
+.ty-wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(17px,5vw,60px)}
+.ty-hero{position:relative;isolation:isolate;overflow:hidden;padding:20px 0 clamp(42px,7vw,84px);background:radial-gradient(ellipse at 81% 51%,#29103f 0%,#12091d 34%,#060508 76%)}
+.ty-hero-clock{position:absolute;z-index:-1;pointer-events:none;left:71%;top:51%;width:min(85vw,930px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-11deg);background:url("/podcast/inverted-clock.svg") center/contain no-repeat;opacity:.34;mask-image:linear-gradient(120deg,transparent 3%,#000 45%,#000 82%,transparent)}
+.ty-topline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;padding-bottom:14px;border-bottom:1px solid #9f73bd46;font:600 .72rem/1.45 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#d9c3e7}
+.ty-topline a{display:inline-flex;align-items:center;min-height:44px;color:var(--ty-purple)}
+.ty-hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.89fr);gap:clamp(26px,6vw,88px);align-items:center;padding-top:clamp(24px,5vw,56px)}
+.ty-tag,.ty-portrait-tag,.ty-showplate>span,.ty-credits article>span{font:650 clamp(.67rem,1.2vw,.8rem)/1.35 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ty-purple)}
+.ty-tag{margin:0 0 16px}.ty-tag>span{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:#dbaaff;box-shadow:0 0 12px #ba5aff;vertical-align:1px}
+.ty-profile h1,.ty-profile h2{margin:0;font-family:var(--ty-serif);letter-spacing:-.048em;line-height:.94}
+.ty-profile h1{font-size:clamp(60px,9.3vw,131px);font-weight:800;text-transform:uppercase;max-width:7ch}
+.ty-profile h1 span{display:block}
+.ty-bio h2{font-size:clamp(40px,6vw,76px);font-weight:700}
+@supports(background-clip:text){.ty-profile h1,.ty-bio h2{background:var(--ty-chrome);background-clip:text;color:transparent}}
+.ty-role{font:650 clamp(.76rem,1.4vw,1rem)/1.45 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e5cefa;margin:20px 0 0}.ty-role span{color:var(--ty-purple)}
+.ty-lede{color:var(--ty-muted);font-size:clamp(16px,1.55vw,20px);max-width:37ch;margin:17px 0 25px}.ty-lede strong{color:#f0e2ff}
+.ty-actions{display:flex;align-items:center;gap:12px 21px;flex-wrap:wrap}
+.ty-primary,.ty-contact{display:inline-flex;align-items:center;min-height:48px}
+.ty-primary{gap:.75rem;padding:10px 15px;background:linear-gradient(170deg,#eedaff,#c285ff);border:1px solid #f1deff;border-radius:2px;color:#160a21;font:700 19px/1.2 var(--osw);letter-spacing:.055em;text-transform:uppercase;box-shadow:0 0 25px #bf73ff49}
+.ty-primary:hover{background:#f4e4ff;color:#160a21}.ty-contact{color:#e0b6ff;text-decoration:underline;text-underline-offset:.24em}.ty-profile a:focus-visible{outline:2px solid #e8ccff;outline-offset:4px}
+.ty-portrait{margin:0;position:relative;padding:8px 8px 0;border:2px solid transparent;background:linear-gradient(#0e0a13,#09070d) padding-box,var(--ty-chrome) border-box;box-shadow:0 0 0 5px #0c0713,0 0 0 6px #84639490,0 11px 52px #8752c67f}
+.ty-portrait>img{display:block;width:100%;height:auto;border:1px solid #665277}
+.ty-portrait figcaption{display:flex;align-items:center;gap:9px;padding:10px 0;font:600 clamp(.58rem,1vw,.71rem)/1.25 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase;color:#ddd0e3}
+.ty-portrait figcaption img{width:31px;height:auto;flex:none}.ty-portrait figcaption strong{display:block;margin-top:3px;color:#edcbff;font-size:1.27em}.ty-portrait-tag{margin-left:auto;text-align:right;letter-spacing:.08em}
+.ty-divider{height:12px;background:linear-gradient(90deg,#3c284b,#e5d1f5 35%,#9a75ba 58%,#2d1c39);mask:url("/assets/hlr-missing-years/torn.webp") center/1200px 22px repeat-x}
+.ty-bio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;padding-block:clamp(35px,6vw,76px)}
+.ty-bio-content>p:not(.ty-tag){max-width:58ch;color:var(--ty-muted)}
+.ty-showplate{display:grid;justify-items:center;gap:8px;padding:clamp(14px,3vw,28px);border:1px solid #9c7bb7;background:radial-gradient(ellipse at 50% 30%,#241137,#0b0810 68%);box-shadow:inset 0 0 26px #9961bd20;text-align:center}
+.ty-plate-clock{width:min(52%,155px);height:auto}.ty-art-title{display:block;width:100%;height:auto;mix-blend-mode:lighten;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.ty-credits{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ty-credits article{background:linear-gradient(148deg,#1a1024,#0d0a12);border:1px solid #604571;border-top-color:#c59ae9;padding:clamp(15px,2.3vw,24px)}
+.ty-credits h3{margin:8px 0 5px;font:700 clamp(22px,3vw,34px)/1.1 var(--ty-serif);color:#f5ebfa}.ty-credits p{margin:0;color:#d6c8df;font-size:.94rem}
+@media(max-width:760px){.ty-hero-layout,.ty-bio,.ty-credits{grid-template-columns:minmax(0,1fr)}.ty-hero-clock{left:69%;top:59%;width:125vw}.ty-portrait{width:min(100%,440px);margin-inline:auto}.ty-showplate{max-width:440px}.ty-profile h1{font-size:clamp(52px,13vw,82px)}}
+@media(forced-colors:active){.ty-profile h1,.ty-bio h2{background:none;color:CanvasText}.ty-hero-clock{display:none}}
+
+/* Horizontal violet lens flare, like the streaks through the original portrait. */
+.ty-profile{--ty-beam:linear-gradient(90deg,transparent 0%,#55238580 12%,#9b4df7 38%,#f9e9ff 50%,#9b4df7 62%,#55238580 88%,transparent 100%)}
+.ty-divider,.ty-topline{position:relative}
+.ty-divider{height:16px;background:none;mask:none}
+.ty-topline{border-bottom:0}
+.ty-divider::before,.ty-topline::after{
+  content:"";position:absolute;pointer-events:none;left:0;right:0;height:1px;
+  background:var(--ty-beam);box-shadow:0 0 7px #bb61f9c0,0 0 13px #8d49f0a0;
+}
+.ty-topline::after{bottom:0;opacity:.66}
+.ty-divider::before{top:50%}
+.ty-divider::after{
+  content:"";position:absolute;pointer-events:none;inset:0;
+  background:radial-gradient(ellipse 68px 6px at 50% 50%,#fcf5ff 0%,#d193ff 15%,#9d4afb80 42%,transparent 100%),
+    radial-gradient(ellipse 32px 3px at 28% 50%,#ccb0f5bb,transparent 100%),
+    radial-gradient(ellipse 46px 5px at 73% 50%,#b977f8a8,transparent 100%);
+}
+.ty-divider--outro{height:12px;opacity:.75}
+@media(forced-colors:active){.ty-divider::before,.ty-topline::after{background:CanvasText;box-shadow:none}.ty-divider::after{display:none}}
+
+/* Keep the full stage name in one face, one weight, and one chrome treatment. */
+@font-face{font-family:"HLR Ty Display";src:url("/assets/hlr-missing-years/ty-chrome-title.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+.ty-intro{container-type:inline-size}
+.ty-profile h1.ty-nameplate{
+  max-width:none;width:100%;margin:0;position:relative;
+  font-family:"HLR Ty Display",Georgia,serif;font-weight:700;
+  font-size:clamp(28px,5.6vw,76px);font-size:clamp(26px,12.8cqi,76px);
+  line-height:1.08;letter-spacing:.005em;text-transform:uppercase;color:#f5effa;
+}
+@supports(background-clip:text){
+  .ty-profile h1.ty-nameplate{
+    background:linear-gradient(177deg,#fbf9ff 10%,#e6dced 26%,#afa0bb 40%,#655771 48%,#beaecd 54%,#ede5f3 64%,#8d7b9f 77%,#f9f0ff 91%);
+    background-clip:text;color:transparent;-webkit-text-stroke:.008em #f2e7fa;filter:drop-shadow(0 2px 4px #000) drop-shadow(0 0 13px #a456f077);
+  }
+}
+@media(forced-colors:active){.ty-profile h1.ty-nameplate{background:none;color:CanvasText;-webkit-text-stroke:0;filter:none}}
+
+/* Editorial hierarchy: name, show promise, then a useful path for guests. */
+.ty-hook{margin:.38rem 0 0;color:#f2e5fa;font:700 clamp(24px,3.5vw,44px)/1.06 var(--ty-serif);letter-spacing:-.025em}
+.ty-role{margin-top:0;margin-bottom:14px;color:#d3b0ed}
+.ty-lede{max-width:42ch;line-height:1.58}
+.ty-bio{align-items:start}
+.ty-bio-content>p:not(.ty-tag){line-height:1.7}
+.ty-showplate{align-self:stretch;align-content:center;border-color:#77548e;background:radial-gradient(ellipse at 50% 30%,#21132b,#0b0810 72%)}
+.ty-credits{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.6vw,28px)}
+.ty-credits article{padding:clamp(19px,3vw,30px);border-color:#5b416d;border-top-color:#c59ae9}
+.ty-credits p{max-width:48ch;line-height:1.6}
+.ty-guest{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:15px 24px;flex-wrap:wrap;
+  border-top:1px solid #9f73bd62;padding-top:clamp(20px,3.3vw,37px);
+}
+.ty-guest h3{margin:0;color:#f1e6fa;font:700 clamp(26px,4vw,45px)/1.1 var(--ty-serif)}
+.ty-guest p{margin:.5rem 0 0;max-width:55ch;color:var(--ty-muted)}
+.ty-guest a{display:inline-flex;align-items:center;min-height:48px;color:#e0b6ff;text-decoration:underline;text-underline-offset:.25em;font-weight:700}
+.ty-guest a:hover{color:#fff}
+@media(max-width:760px){.ty-credits{grid-template-columns:minmax(0,1fr)}.ty-guest{gap:7px}}
+
+.ty-business-email{display:grid;gap:3px;min-width:0;max-width:100%}
+.ty-business-email span{color:#d3b0ed;font:650 .69rem/1.35 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+.ty-business-email .ty-contact{display:block;min-height:0;padding:3px 0;font-size:.91rem;overflow-wrap:anywhere}
+@media(max-width:760px){.ty-business-email{flex-basis:100%}.ty-business-email .ty-contact{padding-block:6px}}
+
+/* A static violet atmosphere behind the clock and the original portrait. */
+.ty-hero > .ty-wrap{position:relative;z-index:1}
+.ty-hero::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url("/assets/hlr-missing-years/ty-violet-smoke.svg?v=2") center bottom / min(1120px,100%) auto no-repeat;
+  opacity:.94;
+}
+@media(max-width:760px){.ty-hero::after{background-position:70% bottom;background-size:auto 68%;opacity:.70}}
+@media(forced-colors:active){.ty-hero::after{display:none}}
+
+/* HLR approval: the original label mark, faintly stamped into Ty’s bio. */
+.ty-bio{position:relative;isolation:isolate;overflow:hidden}
+.ty-bio::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:clamp(220px,40vw,460px);aspect-ratio:316/364;
+  top:38%;left:40%;transform:translate(-50%,-50%) rotate(-13deg);
+  background:url("/assets/hlr-missing-years/logo.webp") center / contain no-repeat;
+  opacity:.14;
+}
+@media(max-width:760px){.ty-bio::before{width:min(82%,325px);top:18%;left:61%;opacity:.11}}
+@media(forced-colors:active){.ty-bio::before{display:none}}
+
+/* Dress only the bio watermark in the INVERTED TIME palette. */
+.ty-bio::before{
+  background:linear-gradient(153deg,#e0b9ff 1%,#ad68ec 38%,#754293 72%,#c08bff 100%);
+  mask:url("/assets/hlr-missing-years/logo.webp") center / contain no-repeat;
+  opacity:.22;
+}
+.ty-bio::after{
+  content:"";position:absolute;z-index:-2;pointer-events:none;
+  left:36%;top:38%;width:min(860px,108%);aspect-ratio:1200/630;
+  transform:translate(-57%,-44%) rotate(-8deg);
+  background:url("/assets/hlr-missing-years/ty-violet-smoke.svg?v=2") center / contain no-repeat;
+  opacity:.53;
+}
+@media(max-width:760px){
+  .ty-bio::before{opacity:.17}
+  .ty-bio::after{left:54%;top:17%;width:124%;opacity:.38}
+}
+@media(forced-colors:active){.ty-bio::after{display:none}}
+
+/* An optional page-opening effect. Content is never gated by the intro. */
+.ty-entry{display:none;pointer-events:none}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .ty-entry{
+    display:block;position:fixed;inset:0;z-index:45;overflow:hidden;isolation:isolate;
+    background:radial-gradient(ellipse at 52% 48%,#51247db8,#09050fe0 73%);
+    animation:ty-entry-clear 1.2s linear both;
+  }
+  .ty-entry::before,.ty-entry::after{
+    content:"";position:absolute;inset:-22%;
+    background:url("/assets/hlr-missing-years/ty-violet-smoke.svg?v=2") center / clamp(900px,135vw,2100px) auto no-repeat;
+    filter:brightness(1.36);
+  }
+  .ty-entry::before{animation:ty-entry-low 1.2s cubic-bezier(.22,.65,.25,1) both}
+  .ty-entry::after{animation:ty-entry-high 1.2s cubic-bezier(.22,.65,.25,1) both}
+  body:focus-within .ty-entry{display:none}
+  @keyframes ty-entry-clear{
+    0%{opacity:.94}
+    29%{opacity:.88}
+    68%{opacity:.39}
+    100%{opacity:0;visibility:hidden}
+  }
+  @keyframes ty-entry-low{
+    0%{transform:translate(-32%,13%) scale(1.02);opacity:0}
+    21%{opacity:1}
+    52%{transform:translate(-11%,3%) scale(1.1);opacity:.93}
+    100%{transform:translate(11%,-12%) scale(1.22);opacity:0}
+  }
+  @keyframes ty-entry-high{
+    0%{transform:translate(18%,-20%) rotate(180deg) scale(1.06);opacity:0}
+    25%{opacity:.81}
+    52%{transform:translate(3%,-14%) rotate(180deg) scale(1.12);opacity:.74}
+    100%{transform:translate(-16%,-27%) rotate(180deg) scale(1.25);opacity:0}
+  }
+}
+
+
+/* Soft smoke curls outside the panels; their opaque interiors sit above it. */
+.ty-bio>.ty-motion-switch{grid-column:1/-1;display:none}
+.ty-motion-switch input{width:1rem;height:1rem;margin:0;accent-color:#bd84fa}
+.ty-bio :is(.ty-showplate,.ty-credits article){position:relative;box-shadow:none}
+.ty-bio :is(.ty-showplate,.ty-credits article)::after{
+  content:"";position:absolute;pointer-events:none;z-index:-1;inset:-19% -8%;
+  padding:0;mask:none;transform:none;filter:none;
+  background:url("/assets/hlr-missing-years/ty-frame-wisps.svg") center / 100% 100% no-repeat;
+  opacity:.84;
+}
+.ty-bio .ty-showplate::after{background-position:center}
+.ty-bio .ty-credits article:nth-child(2)::after{transform:scaleX(-1)}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .ty-bio>.ty-motion-switch{
+    display:inline-flex;justify-self:end;align-items:center;gap:8px;color:#ded0e9;
+    font:600 .82rem/1.4 system-ui,sans-serif;min-height:32px;cursor:pointer;margin-top:-12px;
+  }
+  .ty-bio :is(.ty-showplate,.ty-credits article)::after{
+    animation:ty-wisp-drift 11s ease-in-out infinite alternate;
+  }
+  .ty-bio .ty-credits article:nth-child(1)::after{animation-duration:14s;animation-delay:-4s}
+  .ty-bio .ty-credits article:nth-child(2)::after{animation-name:ty-wisp-drift-reverse;animation-duration:13s;animation-delay:-6s}
+  .ty-bio:has(.ty-motion-switch input:checked) :is(.ty-showplate,.ty-credits article)::after{animation-play-state:paused}
+}
+@keyframes ty-wisp-drift{
+  from{transform:translate(-5px,2px) scale(.988);opacity:.58}
+  to{transform:translate(5px,-5px) scale(1.033);opacity:.93}
+}
+@keyframes ty-wisp-drift-reverse{
+  from{transform:translate(5px,-2px) scaleX(-1) scale(.991);opacity:.57}
+  to{transform:translate(-5px,5px) scaleX(-1) scale(1.035);opacity:.91}
+}
+@media(forced-colors:active){.ty-bio :is(.ty-showplate,.ty-credits article)::after{display:none}}

@@ -1,0 +1,248 @@
+.hd{position:sticky;top:0;z-index:20;background:var(--bk);border-bottom:1px solid var(--r2)}
+.hd .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:10px}
+.hd .logo img{display:block;height:76px;width:auto}
+.nv{display:none;gap:24px;font:600 19px/1 var(--osw);letter-spacing:1px;text-transform:uppercase}
+.nv a{padding:8px 0;border-bottom:4px solid transparent}.nv a:hover{border-color:var(--red);color:var(--iv)}.nv a[aria-current]{border-color:var(--red)}
+.rg{display:flex;justify-content:flex-end;align-items:center;gap:20px}
+.ico{display:flex;width:44px;height:44px;align-items:center;justify-content:center}
+.soc{display:none}.hbuy{display:none}
+.menu{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--iv);padding:0;cursor:pointer}
+.js .menu{display:flex}.menu{display:none}
+#site-menu{border-top:1px solid var(--r2);padding:8px 24px 24px;display:flex;flex-direction:column;font:600 26px/1 var(--osw);text-transform:uppercase;letter-spacing:1px}
+#site-menu a{padding:14px 0;border-bottom:1px solid var(--r1)}#site-menu .buy{margin-top:20px;border:0;font-size:22px}
+#site-menu[hidden]{display:none}
+@media (min-width:1024px){.hd .logo img{height:88px}.nv{display:flex}.hbuy{display:inline-flex;font-size:18px;min-height:44px;padding:10px 16px}.js .menu,.menu{display:none}#site-menu{display:none!important}.mig{display:none}}
+@media (min-width:1280px){.hd .logo img{height:104px}.nv{gap:48px;font-size:22px}.rg{gap:40px}.soc{display:flex}.mig{display:flex}}
+
+:root{color-scheme:dark;--bk:#0a0a0a;--iv:#f1e9da;--red:#d7141e;--redh:#b00f18;--bred:#ff333d;--r1:#2e2e2e;--r2:#3a3a3a;--osw:Oswald,Impact,"Arial Narrow",sans-serif;--green:#87ff8e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bk);color:var(--iv);font:17px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--bred)}:focus-visible{outline:2px solid #fff2d8;outline-offset:4px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left))}
+.hd .buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--red);color:#fff;font:600 clamp(18px,5.6vw,22px)/1.1 var(--osw);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;padding:12px 14px}
+.hd .buy:hover{background:var(--redh);color:#fff}
+@media(min-width:1024px){.hd .hbuy{font-size:18px;min-height:44px;padding:10px 16px}}
+@media(max-width:1023px){.hd .buy.hbuy{display:none}}
+
+/* Danie's late-night booth. Color and texture stay around the original portrait. */
+@font-face{font-family:DanieMarker;src:url("/assets/hlr-missing-years/producer-caveat-bold.woff") format("woff");font-weight:700;font-display:swap}
+.danie{--pink:#ff80c8;--hot:#ff46a7;--ink:#fff5fa;--soft:#e3cbd9;--edge:#76415c;--display:"Arial Black",Inter,system-ui,sans-serif;background:#110a10;color:var(--ink);overflow:clip}
+.danie-skip{position:fixed;top:10px;left:10px;z-index:100;padding:10px 16px;background:#fff;color:#140a13;transform:translateY(-200%)}
+.danie-skip:focus{transform:none}
+.danie-wrap{width:min(100% - 3rem,1200px);margin-inline:auto}
+.danie-hero{isolation:isolate;position:relative;border-bottom:1px solid var(--edge);background:radial-gradient(ellipse at 78% 43%,#592040 0%,transparent 58%),linear-gradient(145deg,#1f0a19,#0d090d 61%)}
+.danie-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.24;background:repeating-linear-gradient(90deg,transparent 0 10px,#0009 12px 15px);mask-image:linear-gradient(270deg,#000 20%,transparent 82%)}
+.danie-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;border-bottom:1px solid #ae6b8c50;color:#f4cfe4;font:600 .7rem/1.35 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+.danie-top a:hover,.danie-link:hover{color:white}
+.danie-hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:clamp(2rem,7vw,6.5rem);align-items:center;padding:clamp(2.8rem,5.6vw,5rem) 0}
+.danie-kicker{margin:0;color:var(--pink);font:700 .78rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em}
+.danie h1{margin:.6rem 0 1.15rem;line-height:.9}
+.danie-title-given{display:block;color:#fff8fc;font:800 clamp(1.45rem,3.1vw,2.65rem)/1.02 var(--display);letter-spacing:.045em;text-transform:uppercase}
+.danie-signature{display:block;width:max-content;max-width:100%;padding:.06em .13em .11em 0;color:#fff6fb;font:700 clamp(5rem,12.5vw,10rem)/.79 DanieMarker,cursive;letter-spacing:-.04em;text-shadow:0 0 3px #fff,0 0 8px #ff83cb,0 0 20px #ff238f,0 0 32px #ff238f80;transform:rotate(-6deg);transform-origin:left 60%}
+.danie p:not(.danie-kicker){max-width:54ch;color:var(--soft);line-height:1.63}
+.danie p.danie-hook{font:800 clamp(2.1rem,4.6vw,4.3rem)/.99 var(--display);letter-spacing:-.06em;margin:.3rem 0 1.15rem;color:var(--ink)}
+.danie-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1.25rem;margin-top:1.4rem}
+.danie-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.55rem 1rem;background:#ff84ce;color:#230c1b;border:1px solid #ffc9ea;border-radius:3px;font-weight:800;font-size:.92rem;box-shadow:0 0 24px #ff46a735}
+.danie-btn:hover{background:#ffd3eb;color:#230c1b}
+.danie-link{display:inline-flex;align-items:center;gap:.35em;min-height:44px;color:#fface0;text-decoration:underline;text-underline-offset:4px;font-weight:700;font-size:.92rem}
+.danie-portrait{margin:0;padding:9px;border:1px solid #b27e9a;border-radius:14px;background:linear-gradient(145deg,#5e4253,#1e1019 46%,#6d4e62);box-shadow:0 0 0 5px #0c070e,0 0 52px #ff409a38,0 28px 47px #0009}
+.danie-photo{position:relative;border:2px solid #ff91d6;border-radius:8px;box-shadow:0 0 14px #ff4eadb0,inset 0 0 7px #ff4ead}
+.danie-photo img{display:block;width:100%;height:auto;border-radius:6px}
+.danie-portrait figcaption{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.75rem .5rem .18rem;font:700 .67rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:#ffe2f4}
+.danie-portrait i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff78c5;box-shadow:0 0 8px #ff7dc4;margin-right:.3rem}
+.danie-divider{display:grid;grid-template-columns:1fr 14px 38px;gap:8px;height:2px;margin-bottom:clamp(2rem,5vw,4rem)}
+.danie-divider span{background:linear-gradient(90deg,#ff62bb,#ffb0de55)}
+.danie-divider span:nth-child(2){background:#ffc9ed}
+.danie-divider span:nth-child(3){background:#ab6d90}
+.danie-studio,.danie-credits,.danie-merch{padding-block:clamp(2.7rem,6vw,5rem) 0}
+.danie-studio-grid{display:grid;grid-template-columns:1fr .95fr;gap:clamp(2rem,7vw,6rem);align-items:center}
+.danie h2{margin:.35rem 0 .7rem;color:var(--ink);font:850 clamp(2rem,5vw,3.8rem)/1 var(--display);letter-spacing:-.055em}
+.danie-console{padding:clamp(1.2rem,3vw,2.1rem);border:1px solid #94637d;border-radius:12px;background:radial-gradient(ellipse at right top,#55213b,transparent 67%),linear-gradient(130deg,#251820,#130e15);box-shadow:inset 0 1px #ffe6f354,0 18px 32px #0006}
+.danie-console-top{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin:0 0 1.25rem;color:#ffd0ea;font:700 .71rem/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.danie-sign{flex:none;padding:.5rem .65rem;border:1px solid #ff76c5;border-radius:4px;background:#3b1128;color:#fff1f9;letter-spacing:.18em;box-shadow:0 0 14px #ff438d6e,inset 0 0 13px #ff438d54;text-shadow:0 0 9px #ff44a7}
+.danie-meter{display:flex;gap:4px;max-width:350px;height:17px;margin:1.15rem 0 .75rem}
+.danie-meter i{flex:1;border-radius:2px;background:#a2376d}
+.danie-meter i:nth-child(-n+8){background:#ff8bd0}.danie-meter i:nth-child(n+15){background:#553446}
+.danie-staff{display:inline-flex;align-items:center;min-height:44px;margin-left:1.15rem;color:#f1d4e4;font-size:.79rem;text-decoration:underline;text-underline-offset:3px}
+.danie-staff:hover{color:white}
+.danie-records{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.5vw,2rem);margin-top:1.5rem}
+.danie-record{display:grid;grid-template-columns:minmax(105px,.65fr) 1fr;gap:clamp(.8rem,2.4vw,1.9rem);align-items:center;padding:clamp(.9rem,2vw,1.45rem);border:1px solid var(--edge);border-radius:7px;background:#1b111a}
+.danie-sleeve{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:12px;overflow:hidden;border:1px solid #f4a0d1;box-shadow:4px 5px #0a070b;background:repeating-radial-gradient(circle at 114% 106%,transparent 0 4px,#fec2e527 5px 6px),linear-gradient(146deg,#693054,#2c1226 56%,#160d18);color:#fff0f8;font:700 clamp(.52rem,1.1vw,.68rem)/1.1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}
+.danie-sleeve b{font:900 clamp(2.7rem,6vw,5.15rem)/.78 var(--display);letter-spacing:-.07em;color:#ffd0ec}
+.danie-record--alt .danie-sleeve{background:repeating-radial-gradient(circle at 114% 106%,transparent 0 4px,#fec2e527 5px 6px),linear-gradient(146deg,#57385a,#25162c 56%,#100b1a)}
+.danie-record h3{font:850 clamp(1.3rem,2.5vw,2.05rem)/1.03 var(--display);letter-spacing:-.04em;margin:.45rem 0 0}
+.danie-record p:not(.danie-kicker){font-size:.88rem;margin:.6rem 0 .12rem}
+.danie-merch{padding-bottom:clamp(3rem,7vw,6rem)}
+.danie-merch-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem}
+.danie-merch-links{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem}
+@media(max-width:800px){.danie-hero-grid{grid-template-columns:1fr .82fr;gap:2rem}.danie-studio-grid{gap:1.55rem}.danie-records{grid-template-columns:1fr}.danie-sleeve{max-width:150px}.danie-record{grid-template-columns:minmax(100px,150px) 1fr}.danie-merch-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:610px){.danie-wrap{width:calc(100% - 2rem)}.danie-hero-grid,.danie-studio-grid{grid-template-columns:1fr}.danie-portrait{margin-inline:auto;width:min(100% - .5rem,440px)}.danie-top{letter-spacing:.055em}.danie-top span{text-align:right}.danie-hero-grid{gap:1.75rem}.danie-signature{font-size:clamp(5.5rem,19vw,7rem)}.danie-record{grid-template-columns:100px 1fr}.danie-record h3{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){.danie-photo,.danie-btn,.danie-sign{transition:box-shadow .25s ease,background-color .25s ease}.danie-photo:hover{box-shadow:0 0 24px #ff77cdd0}.danie-console:hover .danie-sign{box-shadow:0 0 25px #ff438da5,inset 0 0 15px #ff438d65}}
+@media(forced-colors:active){.danie-signature{text-shadow:none}.danie-console,.danie-record,.danie-portrait{border:1px solid CanvasText}.danie-btn{border:1px solid ButtonText}}
+
+/* After midnight: red ink and torn halftone, with a hot-pink portrait untouched. */
+.danie{--pink:#ff99ce;--soft:#ead3db;--edge:#8d3a54;background:#10080d}
+.danie-hero{background:radial-gradient(ellipse at 70% 40%,#5e0f2b 0%,transparent 52%),linear-gradient(135deg,#240713,#0b080c 64%)}
+.danie-hero::before{opacity:.48;background-image:radial-gradient(circle,#ff609080 1px,transparent 1.4px),repeating-conic-gradient(from 45deg,#950df600 0 25%,#ff416224 0 50%);background-size:7px 7px,88px 88px;mask-image:linear-gradient(270deg,#000 10%,#0007 41%,transparent 71%)}
+.danie-portrait{position:relative;background:linear-gradient(135deg,#916373,#241119 55%,#53253b);box-shadow:0 0 0 5px #0c070e,0 0 56px #ff20573d,0 30px 42px #000b}
+.danie-portrait::after{content:"AFTER HOURS  ◇";position:absolute;z-index:1;right:-5px;top:12px;transform:rotate(5deg);padding:.4rem .8rem .46rem;color:#ffecf2;background:#98243e;border-block:1px solid #ff8eaa;font:900 .68rem/1 ui-monospace,monospace;letter-spacing:.12em;box-shadow:2px 3px #18050c}
+.danie .danie-hook em{font-style:normal;color:#ff99b5;text-shadow:2px 2px #7d1539}
+.danie-divider{height:4px;grid-template-columns:1fr 14px 38px}
+.danie-divider span{background:linear-gradient(90deg,#ff5177,#ff92bc 45%,#653649)}
+.danie-divider span:nth-child(2){background:#ffbfd6;transform:skew(-26deg)}
+.danie-divider span:nth-child(3){background:#af2c56;transform:skew(-26deg)}
+.danie-record{border-left:3px solid #dc536e;background:linear-gradient(125deg,#27111d,#140a13)}
+.danie-sleeve{background:repeating-conic-gradient(from 45deg at 110% 85%,#ff9ab22c 0 12.5%,transparent 0 25%),linear-gradient(145deg,#821b3e,#2e0e25 58%,#130914)}
+.danie-record--alt .danie-sleeve{background:radial-gradient(circle,#ffbad045 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(145deg,#583354,#281426)}
+.danie-console{border-color:#944659;background:radial-gradient(ellipse at 50% 0,#5f1022,transparent 64%),linear-gradient(130deg,#261219,#120b13)}
+.danie-console-top{margin-bottom:.8rem;flex-wrap:wrap}
+.danie-pause{display:none;align-items:center;gap:.35rem;min-height:34px;color:#ffdbdf;letter-spacing:0;text-transform:none}
+.danie-pause input{accent-color:#ff536c}
+.danie-neon-box{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.3rem;margin:0 0 1.15rem;padding:clamp(.6rem,2vw,1.2rem);border:1px solid #ae535c;border-radius:8px;background:radial-gradient(ellipse at center,#580817,#140708 73%);box-shadow:0 0 24px #ff253d65,inset 0 0 21px #ff253d51}
+.danie-neon-screw{flex:none;width:7px;height:7px;border-radius:50%;border:1px solid #d49ba1;background:linear-gradient(35deg,#79494c 43%,#210c12 44% 56%,#79494c 57%)}
+.danie-neon-box .danie-sign{display:block;padding:.02em 0 .07em;border:0;border-radius:0;background:none;box-shadow:none;color:#ffd2d0;font:950 clamp(2.25rem,7.4vw,5.1rem)/1 var(--display);letter-spacing:.025em;white-space:nowrap;text-shadow:0 0 3px #fff1ef,0 0 8px #ff473c,0 0 17px #ff210f,0 0 30px #ff1b23}
+.danie-meter i:nth-child(-n+8){background:#ff7f8c}
+@keyframes danie-neon-voltage{0%,88%,100%{text-shadow:0 0 3px #fff1ef,0 0 8px #ff473c,0 0 17px #ff210f,0 0 30px #ff1b23}91%{text-shadow:0 0 2px #ffe3de,0 0 6px #ff574c,0 0 11px #ff3923,0 0 17px #cc1920}95%{text-shadow:0 0 3px #fff1ef,0 0 9px #ff5145,0 0 21px #ff210f,0 0 34px #ff1b23}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .danie-pause{display:inline-flex}
+  .danie-neon-box .danie-sign{animation:danie-neon-voltage 5.4s linear infinite}
+  .danie-console:has(.danie-pause input:checked) .danie-neon-box .danie-sign{animation:none}
+}
+@media(forced-colors:active){.danie-neon-box,.danie-portrait::after{border:1px solid CanvasText}.danie-neon-box .danie-sign,.danie .danie-hook em{text-shadow:none}}
+
+/* Velvet and barbed wire: a jewelry-box palette with sharp engraved details. */
+.danie{--ink:#fff0e5;--soft:#ead2d7;--pink:#ffc0d0;--edge:#80475c;background:#12090f}
+.danie-hero{background:radial-gradient(ellipse at 72% 38%,#58273e88,transparent 56%),radial-gradient(ellipse at 25% 76%,#4e132b73,transparent 58%),linear-gradient(132deg,#230e1a,#120910 70%)}
+.danie-hero::before{opacity:.21;background-image:radial-gradient(circle,#ffb5c57a .7px,transparent 1.25px),repeating-linear-gradient(108deg,#0000 0 18px,#e1a4be42 19px,#0000 21px 40px);background-size:6px 6px,auto;mask-image:linear-gradient(270deg,#000 17%,#0009 48%,transparent 90%)}
+.danie-ornament-defs{position:absolute;left:0;top:0;pointer-events:none}
+.danie p.danie-hook{margin:.35rem 0 1.12rem;color:#fff2e4;font:500 clamp(2.85rem,6.6vw,6rem)/.88 Georgia,"Times New Roman",serif;letter-spacing:-.075em}
+.danie .danie-hook span{font-size:.62em;font-style:italic;color:#eb9db5}
+.danie .danie-hook em{font-weight:400;font-style:italic;color:#fbcbcc;text-shadow:1px 3px #7e2244aa}
+.danie-portrait{border:1px solid #c89a99;box-shadow:0 0 0 5px #130a13,0 0 0 6px #653e50,0 0 65px #d4528b38,0 30px 42px #000b}
+.danie-portrait::after{right:7px;top:-11px;background:#e9bdd0;color:#3d1729;border-block-color:#ffe6e1;transform:rotate(3deg)}
+.danie-cameo{position:absolute;bottom:-29px;right:-17px;width:clamp(62px,9vw,106px);height:auto;transform:rotate(13deg);z-index:2;pointer-events:none;filter:drop-shadow(3px 5px 6px #0d040dea)}
+.danie-signal{display:block;pointer-events:none;overflow:hidden}
+.danie-signal--frame{position:absolute;left:0;bottom:-21px;opacity:1}
+.danie-portrait figcaption{padding-right:clamp(2.6rem,7vw,5.1rem)}
+.danie-divider{display:flex;justify-content:center;height:32px;opacity:.86;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);margin-bottom:clamp(1.6rem,4vw,2.9rem)}
+.danie-studio h2,.danie-credits h2,.danie-merch h2{font:500 clamp(2.15rem,4.75vw,3.8rem)/1 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+.danie-record{border-color:#8a5270;border-left-color:#f1abb4}
+.danie-sleeve{border-color:#ecabb6;background:repeating-conic-gradient(from 45deg at 110% 85%,#ff9ab221 0 12.5%,transparent 0 25%),linear-gradient(145deg,#72334b,#2e1327 58%,#130914)}
+@media(max-width:610px){.danie-portrait::after{right:8px}.danie-cameo{right:-9px;bottom:-23px}.danie p.danie-hook{font-size:clamp(2.9rem,12.5vw,4.4rem)}}
+
+/* Outlaw-comic print: torn stock and misregistered ink, not a costume edit. */
+.danie{--pink:#ff9acb;--blue:#96e9ff;--soft:#efdae9;--edge:#744863}
+.danie-hero{background:radial-gradient(ellipse at 77% 23%,#1357708c,transparent 43%),radial-gradient(ellipse at 26% 61%,#820c4873,transparent 60%),linear-gradient(135deg,#251023,#0d0a17 64%,#220a24)}
+.danie-hero::before{opacity:.48;background-image:radial-gradient(circle,#ff66bb95 1px,transparent 1.55px),radial-gradient(circle,#65e3ff8c 1px,transparent 1.45px);background-size:8px 8px,11px 11px;background-position:0 0,3px 5px;mask-image:linear-gradient(269deg,#000,#000a 53%,#0002 95%)}
+.danie-hero-grid{position:relative}
+.danie-top{position:relative;z-index:2;border-color:#e388c958}
+.danie-top span{background:#cbeeff;color:#252233;padding:.38rem .6rem;box-shadow:2px 2px #f44ca5;transform:rotate(-1deg)}
+.danie-comic-burst{position:absolute;inset:19% -6% 3% 45%;pointer-events:none;opacity:.71;background:linear-gradient(153deg,#68e6fd 6%,#233564 32%,#e93eaa 72%,#ff80ca);clip-path:polygon(0 53%,21% 41%,9% 22%,30% 28%,23% 4%,46% 21%,63% 0,65% 24%,87% 7%,83% 32%,100% 35%,85% 47%,100% 66%,78% 67%,95% 96%,68% 77%,64% 96%,51% 80%,33% 99%,39% 74%,12% 91%,22% 67%,0 74%,14% 58%)}
+.danie .danie-hook{max-width:none}
+.danie p.danie-hook{font:950 clamp(2.25rem,5.35vw,5.1rem)/1.06 var(--display);letter-spacing:-.065em;margin:.4rem 0 1.35rem}
+.danie .danie-hook .danie-poster-line{display:inline-block;color:#220c25;background:#ff8bc4;padding:.025em .24em .08em .17em;font-size:1em;font-style:normal;font-weight:950;text-shadow:none;transform:rotate(-4deg);clip-path:polygon(2% 4%,98% 0,100% 89%,79% 96%,52% 91%,29% 100%,0 91%)}
+.danie .danie-hook em.danie-poster-line{color:#1b1428;background:#bcf3ff;transform:rotate(2deg) translateX(.04em);clip-path:polygon(0 8%,20% 1%,61% 6%,98% 0,100% 94%,67% 92%,39% 100%,1% 92%)}
+.danie-portrait{isolation:isolate;background:linear-gradient(147deg,#a8edfe,#290e23 22%,#190c25 70%,#f079bc);box-shadow:0 0 0 5px #100711,7px 7px #d23d98,-4px -4px #70e1f5,0 23px 37px #05030b}
+.danie-portrait::after{display:none}
+.danie-comic-sticker{position:absolute;right:12px;top:-26px;z-index:3;display:flex;align-items:center;gap:.46rem;padding:.48rem .72rem;color:#261325;background:#ffe46f;border:2px solid #201223;box-shadow:3px 4px #e32d86;transform:rotate(8deg);text-shadow:none}
+.danie-comic-sticker b{font:950 1.23rem/1 var(--display);letter-spacing:-.11em}
+.danie-comic-sticker span{font:900 .62rem/.93 ui-monospace,monospace;letter-spacing:.03em}
+.danie-cameo{filter:drop-shadow(2px 3px 0 #e74692) drop-shadow(-2px -1px 0 #69c5ee)}
+.danie .danie-btn{background:#ffc1e4;color:#281029;box-shadow:3px 3px #ae296b}
+.danie .danie-btn:hover{background:#ffdbed;color:#281029}
+.danie-console{border-radius:3px;border-color:#c478a3;box-shadow:4px 4px #4c8cac,inset 0 1px #ffe6f354,0 18px 32px #0006}
+.danie-studio h2,.danie-credits h2,.danie-merch h2{font:920 clamp(2.02rem,4.35vw,3.55rem)/.97 var(--display);letter-spacing:-.065em;text-shadow:2px 2px #963667}
+.danie-record{border-radius:2px;background:linear-gradient(140deg,#34182b,#140b1c);border-left-color:#ff8ec4;box-shadow:3px 3px #48243d}
+.danie-record--alt{border-left-color:#a4eafb}
+.danie-record--alt .danie-sleeve{border-color:#7bd3e6;background:radial-gradient(circle,#67ddec60 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(145deg,#285371,#261633)}
+@media(max-width:610px){.danie-comic-burst{inset:47% -38% -2% 9%;opacity:.56}.danie .danie-portrait{margin-top:15px}.danie-comic-sticker{top:-22px;right:10px}.danie p.danie-hook{font-size:clamp(2.5rem,11.5vw,4rem)}}
+@media(forced-colors:active){.danie-comic-burst{display:none}.danie-top span,.danie .danie-hook .danie-poster-line,.danie-comic-sticker{color:CanvasText;background:Canvas;border:1px solid CanvasText;clip-path:none}}
+
+/* Exhibition type for the headlines, clean studio copy, Barb!3 in neon script. */
+@font-face{font-family:"Danie Barlow";src:url("/assets/hlr-missing-years/danie-barlow-bold.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Danie Barlow";src:url("/assets/hlr-missing-years/danie-barlow-italic.woff") format("woff");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:"Danie Inter";src:url("/assets/hlr-missing-years/danie-inter-regular.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Danie Inter";src:url("/assets/hlr-missing-years/danie-inter-bold.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+.danie{--display:"Danie Barlow",Impact,"Arial Narrow",sans-serif;font:400 clamp(.98rem,1.42vw,1.08rem)/1.6 "Danie Inter",Inter,system-ui,sans-serif}
+.danie-title-given{font:700 clamp(1.65rem,3.4vw,3.05rem)/.97 var(--display);letter-spacing:.085em}
+.danie p.danie-hook{font:700 clamp(2.8rem,7.4vw,6.1rem)/.92 var(--display);letter-spacing:-.028em;text-transform:uppercase}
+.danie .danie-hook .danie-poster-line{font-weight:700;padding:.04em .19em .14em}
+.danie .danie-hook em.danie-poster-line{font-style:italic}
+.danie-kicker,.danie-console-top{font:700 clamp(.82rem,1.35vw,1rem)/1.2 var(--display);letter-spacing:.15em}
+.danie-kicker{color:#ffadd8}
+.danie-studio h2,.danie-credits h2,.danie-merch h2{font:700 clamp(2.45rem,5.5vw,4.8rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.018em;margin:.44rem 0 1rem}
+.danie-console h2{color:#ffe0ea}
+.danie-record h3{font:700 clamp(1.65rem,3.55vw,2.9rem)/.94 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.danie-record .danie-link{line-height:1.3}
+.danie-record p:not(.danie-kicker){line-height:1.46}
+.danie-neon-box .danie-sign{font-weight:700;letter-spacing:.08em}
+@media(max-width:610px){.danie p.danie-hook{font-size:clamp(2.65rem,12.3vw,4.2rem)}.danie-title-given{font-size:clamp(1.65rem,8vw,2.55rem)}}
+
+
+/* Split-color radio trace replaces the wire on the portrait and every divider. */
+.danie-signal{filter:drop-shadow(0 0 3px #f9429c7a)}
+.danie-signal--frame{bottom:-20px;left:5px;width:calc(100% - 10px)}
+.danie-divider{mask-image:linear-gradient(90deg,transparent,#000 5% 94%,transparent)}
+.danie-bio{position:relative;padding:clamp(1rem,2.6vw,2rem);border:1px solid #a75c8b;border-left:4px solid #f78dc4;background:radial-gradient(ellipse at 100% 0%,#55254c9c,transparent 70%),#1d1021;box-shadow:4px 4px #488ea2}
+.danie .danie-bio p.danie-bio-tag{display:block;width:fit-content;max-width:100%;padding:.25rem .6rem .33rem;margin:1.1rem 0 .25rem;background:#ff8fc8;color:#250f26;font:italic 700 clamp(1.3rem,3.2vw,1.95rem)/1.05 var(--display);transform:rotate(-2deg)}
+@media(forced-colors:active){.danie .danie-bio p.danie-bio-tag{background:Canvas;color:CanvasText;border:1px solid CanvasText;transform:none}.danie-signal{filter:none}}
+
+/* Lower pages pick up the same comic printing, with local accents for each panel. */
+.danie-panel{position:relative;isolation:isolate}
+.danie-studio::before,.danie-credits::before,.danie-merch::before{
+  content:"";position:absolute;z-index:-2;inset:8% min(-2rem,-3vw) -10%;pointer-events:none
+}
+.danie-studio::before{background:radial-gradient(ellipse at 12% 53%,#e4469745,transparent 59%),radial-gradient(ellipse at 88% 42%,#3399c94b,transparent 57%),radial-gradient(circle,#bf72a560 1px,transparent 1.4px) 0 0/8px 8px;mask-image:linear-gradient(180deg,transparent,#000 22% 76%,transparent)}
+.danie-studio-grid{align-items:stretch}
+.danie-bio{isolation:isolate}
+.danie-bio::before{content:"";position:absolute;z-index:-1;inset:auto 0 0 auto;width:48%;height:52%;background:repeating-linear-gradient(134deg,#fb73c248 0 1px,transparent 2px 8px);mask-image:linear-gradient(135deg,transparent 12%,#0007 60%,#000);pointer-events:none}
+.danie-panel-sticker{display:block;width:fit-content;padding:.38rem .68rem;font:700 .77rem/.97 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#2a1029;background:#f9de76;border:1px solid #190b20;box-shadow:3px 3px #e24793}
+.danie-panel-sticker--bio{position:absolute;top:-1rem;right:clamp(.7rem,2vw,1.7rem);transform:rotate(6deg)}
+.danie-console{position:relative;isolation:isolate}
+.danie-console::after{content:"";position:absolute;z-index:-1;inset:12px;border:1px solid #eeb8cb22;border-radius:inherit;pointer-events:none}
+.danie-meter{max-width:none;padding:5px;height:26px;margin:1.3rem 0 .9rem;border:1px solid #704c6c;border-radius:3px;background:#100914}
+.danie-meter i:nth-child(-n+6){background:#9deeff}
+.danie-meter i:nth-child(n+7):nth-child(-n+12){background:#fb91cd}
+.danie-meter i:nth-child(n+13):nth-child(-n+16){background:#d34177}
+.danie-meter i:nth-child(n+17){background:#432339}
+.danie-credits::before{inset:5% min(-2rem,-3vw) -5%;background:radial-gradient(circle,#a785cb45 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(127deg,transparent 31%,#89355148 31% 51%,transparent 51% 61%,#306b9b35 61% 73%,transparent 73%);mask-image:linear-gradient(180deg,transparent,#000 28% 81%,transparent)}
+.danie-credits-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.danie-panel-sticker--credits{transform:rotate(-5deg);background:#c1f0ff;box-shadow:3px 3px #a24a81}
+.danie-record{position:relative;isolation:isolate;overflow:hidden}
+.danie-record::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(117deg,transparent 15%,#a6417a23 15% 24%,transparent 24% 29%,#d166a11a 29% 35%,transparent 35%);pointer-events:none}
+.danie-record--alt::before{background:linear-gradient(117deg,transparent 15%,#42abdb29 15% 24%,transparent 24% 29%,#66badd22 29% 35%,transparent 35%)}
+.danie-sleeve{position:relative;overflow:hidden}
+.danie-sleeve::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff3 49%,#fff2 52%,transparent 65%);transform:translateX(-120%)}
+.danie-merch::before{inset:0 min(-2rem,-3vw) 0;background:radial-gradient(ellipse at 90% 65%,#9c286b59,transparent 62%),radial-gradient(circle,#f674bd60 1px,transparent 1.4px) 0 0/8px 8px;mask-image:linear-gradient(180deg,transparent,#000 43% 65%,transparent)}
+.danie-merch-inner{position:relative;isolation:isolate;align-items:center;padding:clamp(1.2rem,4vw,3.15rem);border:1px solid #c876a5;border-inline-start:5px solid #f789c3;background:linear-gradient(112deg,#431839,#241227 61%,#132940);box-shadow:4px 4px #6da3bc}
+.danie-merch-inner::before{content:"";position:absolute;inset:0 0 0 auto;width:44%;background:radial-gradient(circle,#fd92d27f 1px,transparent 1.5px) 0 0/8px 8px;mask-image:linear-gradient(90deg,transparent,#0009);z-index:-1;pointer-events:none}
+.danie-drop-emblem{position:absolute;height:92%;width:auto;max-width:57%;right:12%;top:4%;transform:rotate(13deg);opacity:.16;z-index:-1;pointer-events:none}
+.danie-merch-links{align-self:center}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes danie-meter-feint{0%,100%{opacity:1;transform:scaleY(1)}35%{opacity:.62;transform:scaleY(.73)}67%{opacity:.95;transform:scaleY(.93)}}
+  .danie-console:hover .danie-meter i:nth-child(3n+2),.danie-console:focus-within .danie-meter i:nth-child(3n+2){animation:danie-meter-feint 1.1s ease-in-out 2}
+  .danie-console:has(.danie-pause input:checked) .danie-meter i:nth-child(3n+2){animation:none}
+  @keyframes danie-sleeve-shine{to{transform:translateX(120%)}}
+  .danie-record:hover .danie-sleeve::after,.danie-record:focus-within .danie-sleeve::after{animation:danie-sleeve-shine .72s ease-out 1}
+}
+@media(max-width:610px){.danie-panel-sticker--bio{right:.65rem;top:-.65rem}.danie-merch-links{align-self:flex-start}.danie-drop-emblem{right:7%}}
+@media(forced-colors:active){.danie-panel::before,.danie-bio::before,.danie-merch-inner::before,.danie-sleeve::after,.danie-drop-emblem,.danie-console::after{display:none}.danie-panel-sticker{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
+
+/* Pink/cyan misregistered approval stamp. The official crown and lettering are unmodified. */
+.danie-hlr-stamp{position:absolute;z-index:-1;display:grid;justify-items:center;align-content:center;gap:6px;
+  top:50%;right:clamp(.45rem,2vw,1.4rem);width:clamp(136px,21vw,243px);aspect-ratio:.91;
+  transform:translateY(-50%) rotate(-12deg);pointer-events:none;opacity:.54;
+  border:2px solid #d66ca488;outline:1px dashed #81def38a;outline-offset:5px;border-radius:48% 48% 44% 44%;
+  background:radial-gradient(ellipse at 65% 43%,#cf3a7e26,transparent 74%),radial-gradient(circle,#ffd6ee38 .75px,transparent 1.3px) 0 0/6px 6px;
+  mask-image:linear-gradient(90deg,#0003,#000 61%)}
+.danie-hlr-stamp-type{font:700 clamp(.66rem,1.35vw,.95rem)/1.1 var(--display);color:#ffaccd;letter-spacing:.22em;text-transform:uppercase;text-shadow:1px 1px #281326}
+.danie-hlr-stamp-mark{position:relative;display:block;width:63%;aspect-ratio:316/364}
+.danie-hlr-stamp-mark::before,.danie-hlr-stamp-mark::after{content:"";position:absolute;inset:0;mask:url("/assets/hlr-missing-years/logo.webp") center/contain no-repeat}
+.danie-hlr-stamp-mark::before{background:#6bddf5;transform:translate(4px,2px);opacity:.94}
+.danie-hlr-stamp-mark::after{background:linear-gradient(126deg,#ffe0eb 1%,#fa65a8 43%,#b92f7b 79%,#fa91c0)}
+@media(max-width:610px){.danie-hlr-stamp{top:auto;bottom:11%;right:.55rem;transform:rotate(-12deg);opacity:.44}}
+@media(forced-colors:active){.danie-hlr-stamp{display:none}}
+
+.danie-email{display:grid;justify-items:start;max-width:100%;gap:.1rem;padding-block:.25rem}
+.danie-email .danie-kicker{font-size:.71rem}
+.danie-email .danie-link{display:block;min-height:0;padding:.25rem 0 .34rem;line-height:1.35;overflow-wrap:anywhere}

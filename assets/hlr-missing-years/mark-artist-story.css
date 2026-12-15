@@ -1,0 +1,236 @@
+.case-artists-mark-allen .ma-hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;margin-top:1.05rem}
+.case-artists-mark-allen .ma-hero-links a{display:inline-flex;align-items:center;gap:.4em;min-height:44px;font:700 .88rem/1.2 Inter,system-ui,sans-serif}
+.case-artists-mark-allen .ma-hero-links a:first-child{padding:.55rem .85rem;border:1px solid #ff9c94;background:#791f24;color:#ffede1;text-decoration:none;box-shadow:3px 3px #2d0d13}
+.case-artists-mark-allen .ma-hero-links a:last-child{color:#f3dfc4;text-decoration:underline;text-underline-offset:4px}
+.case-artists-mark-allen .ma-hero-links a:hover{color:#fff}
+.case-artists-mark-allen .ma-story{--ma-red:#e78077;--ma-paper:#fff0dc;--ma-text:#e5d4c7;isolation:isolate;width:100%;margin:8px auto 0;padding:clamp(1rem,4.25vw,3.65rem);color:var(--ma-paper);background:radial-gradient(ellipse at 88% 9%,#391819,transparent 54%),#111011;border-block:1px solid #57303b;scroll-margin-top:95px}
+.ma-story a{display:inline-flex;align-items:center;min-height:44px;color:#ffa6a0;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.ma-story a:hover{color:white}
+.ma-story-top{display:flex;justify-content:space-between;align-items:center;gap:.55rem 1.2rem;padding-bottom:1rem;margin-bottom:1.55rem;color:#edcebb;border-bottom:1px solid #8b514c75;font:700 .67rem/1.4 "Courier Prime",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em}
+.ma-story-top span:last-child{text-align:right}
+.ma-story .ma-kicker{margin:0;color:#ff9a91;font:700 .8rem/1.3 "Courier Prime",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+.ma-story .ma-story-title{padding:0;margin:0;min-height:0;background:none;border:0;text-align:left}
+.ma-story h2,.ma-story h3{margin:.38rem 0 .7rem;color:var(--ma-paper);font:700 clamp(2rem,4.55vw,3.85rem)/.98 Oswald,Impact,"Arial Narrow",sans-serif;letter-spacing:-.015em;text-transform:uppercase}
+.ma-story h2{font-size:clamp(2.6rem,7vw,5.45rem)}
+.ma-story p:not(.ma-kicker){color:var(--ma-text);font:400 clamp(.94rem,1.8vw,1.06rem)/1.64 Inter,system-ui,sans-serif}
+.ma-story-title>p:last-child{max-width:62ch}
+.ma-objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin:1.6rem 0 2.4rem}
+.ma-object{min-width:0;isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(140deg,#271e21,#160f13 75%);border:1px solid #6d4143;border-top:2px solid #b65e51;padding:1rem 1rem 1.05rem}
+.ma-object h3{font-size:clamp(1.38rem,2.65vw,2.1rem);letter-spacing:.005em}
+.ma-object p:last-child{font-size:.89rem;margin:0}
+.ma-bridge{position:absolute;z-index:-1;left:4%;bottom:-6%;width:99%;height:auto;color:#eb9c81;opacity:.25;pointer-events:none}
+.ma-chapters{display:grid;gap:1.05rem}
+.ma-chapter{display:grid;grid-template-columns:minmax(130px,.51fr) minmax(0,1fr);align-items:center;gap:clamp(1.15rem,4vw,3rem);padding:clamp(1rem,3.1vw,2.35rem);background:linear-gradient(135deg,#262124,#161215);border:1px solid #684140;box-shadow:3px 3px #090709}
+.ma-chapter figure{width:min(100%,223px);padding:6px;margin:0 auto;background:#eddfcf;box-shadow:0 9px 24px #0009;transform:rotate(-2deg)}
+.ma-chapter--return figure{transform:rotate(2deg)}
+.ma-chapter figure img{display:block;width:100%;height:auto}
+.ma-chapter figcaption{padding:.5rem .1rem .2rem;color:#552227;font:700 .68rem/1.3 "Courier Prime",ui-monospace,monospace;text-transform:uppercase}
+.ma-chapter p:last-child,.ma-founder p:last-child{margin-bottom:0}
+.ma-founder{position:relative;isolation:isolate;overflow:hidden;margin-top:2rem;padding:clamp(1.05rem,3.3vw,2.5rem);border:1px solid #925251;border-left:3px solid #b84342;background:radial-gradient(ellipse at 80% 39%,#442428b0,transparent 66%),#181219}
+.ma-founder>div:last-child{max-width:66ch}
+.ma-founder-seal{position:absolute;z-index:-1;pointer-events:none;inset:12% 2% 6% auto;aspect-ratio:316/364;transform:rotate(-12deg);background:linear-gradient(150deg,#e98e77,#9b3d47);mask:url("/assets/hlr-missing-years/logo.webp") center/contain no-repeat;opacity:.2}
+@media(max-width:660px){.ma-objects{grid-template-columns:1fr}.ma-chapter{grid-template-columns:minmax(0,1fr)}.ma-chapter figure{margin-left:0;width:min(65%,205px)}.ma-story-top{letter-spacing:.075em}.ma-bridge{width:75%;left:auto;right:0;bottom:-21%}}
+@media(forced-colors:active){.ma-bridge,.ma-founder-seal{display:none}.ma-story,.ma-object,.ma-chapter,.ma-founder{border:1px solid CanvasText}}
+
+/* Letterforms are drawn as open, irregular pen strokes rather than fading in type. */
+.case-artists-mark-allen .ma-ink-heading{margin:.45rem 0 .74rem!important;padding:0!important;position:relative;line-height:0!important}
+.ma-ink-readable{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ma-name-strokes{display:block;width:min(100%,445px);height:auto;overflow:visible}
+.ma-name-strokes path{fill:none;stroke:#f6e7d1;stroke-width:6.25;stroke-linecap:round;stroke-linejoin:round}
+.ma-name-strokes path.ma-name-underline{stroke:#f06865;stroke-width:3.8}
+.case-artists-mark-allen .ma-written-wall{inset:-10% -9%;opacity:.13;transform:rotate(-7deg);color:#f2b3a4}
+.ma-written-wall svg{display:block;width:100%;height:100%}
+.ma-written-wall path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ma-ink-write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .ma-name-strokes path,.ma-written-wall path{stroke-dasharray:1 1;animation:ma-ink-write .33s linear var(--ma-pen-delay) both}
+ .ma-name-strokes path{animation-duration:.37s}
+ .case-artists-mark-allen .pcover{animation-delay:.81s}
+ .case-artists-mark-allen .pcover i:first-child,.case-artists-mark-allen .pcover i:last-child{animation-duration:.42s;animation-delay:.31s}
+ .case-artists-mark-allen .pcover span{animation-duration:.22s;animation-delay:.05s}
+ .case-artists-mark-allen .case-stamp{animation-delay:.56s}
+}
+@media(max-width:600px){.case-artists-mark-allen .ma-written-wall{opacity:.095;inset:-4% -20%}.ma-name-strokes{width:min(100%,360px)}}
+@media(forced-colors:active){.ma-written-wall{display:none}.ma-name-strokes path,.ma-name-strokes path.ma-name-underline{stroke:CanvasText}}
+
+/* Pinboard treatment extends beyond the opening and keeps threads between the notes. */
+@font-face{font-family:"Mark Board Hand";src:url("/assets/hlr-missing-years/producer-caveat-bold.woff") format("woff");font-weight:700;font-display:swap}
+.case-artists-mark-allen .ma-story{position:relative;background:
+ radial-gradient(ellipse at 92% 8%,#45232878,transparent 44%),
+ linear-gradient(113deg,#181416,#101013 61%,#201418);padding-top:clamp(1.65rem,4vw,3.65rem)}
+.ma-story::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url("/assets/hlr-missing-years/grain.webp") repeat;opacity:.24;mix-blend-mode:screen}
+.ma-story-title{position:relative;isolation:isolate}
+.ma-board-margin,.ma-late-note{display:block;pointer-events:none;color:#ffc99b;font:700 clamp(1.1rem,2.45vw,1.58rem)/1 "Mark Board Hand",cursive;transform:rotate(-5deg)}
+.ma-board-margin{position:absolute;right:0;top:0;max-width:28%;text-align:right;opacity:.87}
+.ma-objects{align-items:stretch;gap:clamp(.75rem,2.1vw,1.4rem);margin-bottom:.65rem}
+.ma-object{overflow:visible;transform:rotate(-1.5deg);border:1px solid #ab856e;border-top-color:#d4876e;
+ background:linear-gradient(137deg,#322021,#1a1316 78%);box-shadow:3px 5px 12px #0008}
+.ma-object:nth-child(2){transform:rotate(1.6deg) translateY(.25rem)}
+.ma-object:nth-child(3){transform:rotate(-.6deg)}
+.ma-object::before,.ma-tracknote::before,.ma-chapter figure::before{content:"";position:absolute;z-index:2;width:8px;height:8px;top:-3px;left:52%;
+ background:radial-gradient(circle at 38% 34%,#ffb0a2,#a82e29 57%,#5e161d 94%);border-radius:50%;box-shadow:1px 2px 3px #1f0808bd;pointer-events:none}
+.ma-object .ma-bridge{bottom:2%;width:93%;left:4%;opacity:.26}
+.ma-chapter{position:relative;isolation:isolate;border-color:#8d6958;border-left:3px solid #9b4845;box-shadow:3px 3px #090709}
+.ma-chapter figure{position:relative}
+.ma-chapter figure::before{left:49%;top:-5px}
+.ma-chapter--return{border-left-color:#be7e59}
+.ma-chapters{gap:.3rem}
+.ma-thread{position:relative;height:clamp(63px,8vw,93px);width:min(100%,550px);margin:.2rem auto;isolation:isolate}
+.ma-thread svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ma-thread path{fill:none;stroke:#d65d55;stroke-width:1.65;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #e2504980)}
+.ma-thread circle{fill:#ff927f;stroke:#7f211f;stroke-width:.5;vector-effect:non-scaling-stroke}
+.ma-thread span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);display:block;width:max-content;max-width:85%;padding:.21rem .63rem .32rem;
+ background:#190f16;color:#ffd1a8;text-align:center;font:700 clamp(1.03rem,2.8vw,1.55rem)/1.05 "Mark Board Hand",cursive;box-shadow:2px 3px #0705088c}
+.ma-founder{margin-top:0}
+.ma-trackboard{position:relative;padding:clamp(1rem,3vw,2rem);border:1px solid #906854;background:radial-gradient(ellipse at 22% 0%,#3d222789,transparent 70%),#151216;box-shadow:4px 4px #090709}
+.ma-trackboard-head{margin-bottom:1.05rem}
+.ma-tracknotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,2vw,1.35rem)}
+.ma-tracknote{position:relative;isolation:isolate;padding:.85rem .82rem .55rem;box-shadow:3px 5px #080609;background:#e3cfb3;color:#241113;border:1px solid #bb8f79;transform:rotate(-1.75deg)}
+.ma-tracknote::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 22px,#663b3521 23px 24px);opacity:.7}
+.ma-tracknote:nth-child(2){transform:rotate(1.6deg);background:#eddcc0}
+.ma-tracknote:nth-child(3){transform:rotate(-.75deg)}
+.ma-tracknote .ma-kicker{color:#752a24;font-size:.71rem}
+.ma-tracknote h4{margin:.38rem 0 .3rem;font:700 clamp(1.25rem,3vw,1.85rem)/1 Oswald,Impact,sans-serif;text-transform:uppercase;color:#26161c}
+.ma-story .ma-tracknote p:not(.ma-kicker){min-width:0;margin:.15rem 0;font-size:.87rem;line-height:1.47;color:#31222a}
+.ma-story .ma-tracknote a{color:#651d24;font-size:.82rem}
+.ma-story .ma-tracknote a:hover{color:#300811}
+.case-artists-mark-allen .ma-late-evidence{position:relative;isolation:isolate}
+.ma-late-note{position:absolute;z-index:1;top:.25rem;right:clamp(.45rem,3.5vw,1.8rem);padding:.24rem .6rem .35rem;background:#e4cdae;color:#592324;box-shadow:3px 4px #070507a8}
+.case-artists-mark-allen .ma-late-evidence>.wrap{padding-top:clamp(1.6rem,3.5vw,2.4rem)}
+@keyframes ma-thread-write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .ma-thread.ma-can-draw path{stroke-dasharray:1 1;stroke-dashoffset:1}
+ .ma-thread.ma-is-drawn path{animation:ma-thread-write .82s cubic-bezier(.22,.5,.44,1) forwards}
+}
+@media(max-width:660px){.ma-object,.ma-object:nth-child(2),.ma-object:nth-child(3){transform:none}.ma-board-margin{position:static;display:table;max-width:100%;margin:0 0 .75rem auto;transform:rotate(-3deg)}.ma-tracknotes{grid-template-columns:1fr;gap:1rem}.ma-tracknote,.ma-tracknote:nth-child(2){transform:rotate(-.6deg)}}
+@media(forced-colors:active){.ma-thread path{stroke:CanvasText;filter:none}.ma-tracknote,.ma-late-note,.ma-thread span{background:Canvas;color:CanvasText}.ma-tracknote :is(h4,p,a){color:CanvasText!important}}
+/* Keep handwritten captions above the line, so the ink stays visible end to end. */
+.ma-thread span{top:0;left:58%;transform:translateX(-50%) rotate(-3deg);max-width:73%}
+.ma-thread:has(g[transform]) span{left:40%}
+@media(max-width:660px){.ma-thread span{font-size:1.02rem;max-width:71%}}
+
+/* Cut-letter title and visible revisions, not decorative clean script. */
+.ma-etched-name{display:block;width:min(100%,450px);height:auto;overflow:visible;filter:drop-shadow(0 2px 1px #040304db)}
+.ma-cut-letters{transform-origin:left center}
+@keyframes ma-scratch-through{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ma-etch-cut{from{clip-path:inset(0 99% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ma-revision{position:relative;display:grid;justify-items:start;width:fit-content;max-width:100%;padding:.08rem .4rem .16rem;color:#fae0ba;line-height:1;isolation:isolate}
+.ma-revision s,.ma-revision ins{font:700 clamp(1.08rem,2.5vw,1.72rem)/.98 "Mark Board Hand",cursive;text-decoration:none;position:relative;display:block}
+.ma-revision s{grid-row:2;opacity:.8;transform:rotate(-3deg);margin-left:.25em}
+.ma-revision ins{grid-row:1;transform:rotate(-8deg) translateX(.28em);color:#ffd19d}
+.ma-revision s::after{content:"";position:absolute;inset:5% -8% 0 -5%;pointer-events:none;opacity:.92;
+ background:#e87667;clip-path:polygon(1% 67%,24% 38%,56% 28%,94% 3%,100% 11%,69% 43%,36% 57%,7% 79%,4% 66%,36% 50%,76% 51%,98% 73%,96% 83%,70% 68%,40% 66%,4% 87%)}
+.ma-revision i{width:10px;height:13px;position:absolute;left:-4px;top:29%;border-top:1px solid #f99076;border-left:1px solid #f99076;transform:rotate(-30deg) skew(-15deg)}
+.ma-revision-wall{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ma-revision-wall .ma-revision{position:absolute;opacity:.33;white-space:nowrap}
+.ma-revision--one{left:47%;top:15%;transform:rotate(-12deg)}
+.ma-revision--two{left:50%;top:82%;transform:rotate(12deg)}
+.ma-revision--three{left:4%;top:89%;transform:rotate(-8deg)}
+.ma-revision--margin{position:absolute;right:0;top:0;transform:rotate(5deg)}
+.ma-revision--card{margin:.54rem 0 .63rem;transform:rotate(1deg);padding-left:.8rem}
+.ma-revision--card ins{margin-bottom:1px}
+.ma-revision--late{position:absolute;z-index:1;right:clamp(.5rem,3vw,1.65rem);top:.5rem;padding:.18rem .6rem .4rem;transform:rotate(-6deg);background:#332128;box-shadow:2px 4px #0a060ac0}
+.case-artists-mark-allen .ma-late-evidence:last-of-type>.wrap{padding-top:clamp(2.65rem,5vw,4.2rem)}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .ma-cut-letters{animation:ma-etch-cut .83s steps(20,end) .67s both}
+ .ma-revision-wall .ma-revision s::after{transform-origin:left;animation:ma-scratch-through .24s steps(6,end) 1.42s both}
+ .ma-revision-wall .ma-revision ins{animation:ma-etch-cut .44s steps(12,end) 1.67s both}
+}
+@media(max-width:660px){.ma-etched-name{width:min(100%,360px)}.ma-revision--margin{position:relative;top:auto;right:auto;margin:.1rem .45rem .58rem auto}.ma-revision--one{left:62%;top:26%}.ma-revision--two{left:58%;top:90%}.ma-revision--three{left:3%;top:86%}}
+@media(forced-colors:active){.ma-etched-name{display:none}.ma-etched-heading .ma-ink-readable{position:static;display:block;width:auto;height:auto;clip-path:none;line-height:1.02}.ma-revision-wall{display:none}.ma-revision s,.ma-revision ins{color:CanvasText}.ma-revision s{text-decoration:line-through}.ma-revision s::after{display:none}}
+
+.case-artists-mark-allen .ma-business-email{display:grid;justify-items:start;max-width:100%;margin-top:.68rem;gap:.05rem}
+.case-artists-mark-allen .ma-business-email span{color:#f5bdab;font:700 .67rem/1.25 "Courier Prime",ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+.case-artists-mark-allen .ma-business-email a{display:block;min-height:36px;padding:.28rem 0;color:#ffd4c1;font:700 .86rem/1.34 Inter,system-ui,sans-serif;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}
+.case-artists-mark-allen .ma-business-email a:hover{color:#fff}
+
+/* Alias: shallow blood-red scratches below the deeper metal inscription. */
+.case-artists-mark-allen .ma-artist-alias{display:block;position:relative;width:min(82%,344px);margin:-.36rem 0 .4rem .08rem!important;line-height:0}
+.ma-artist-alias svg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-2deg);filter:drop-shadow(0 1px 0 #100508) drop-shadow(0 0 5px #740c29a1)}
+.ma-alias-letters path{fill:none;stroke:url(#ma-alias-blood);stroke-width:2.3;stroke-linecap:square;stroke-linejoin:bevel}
+.ma-alias-trace{fill:none;stroke:#af343c;stroke-width:1.55;stroke-linecap:round;opacity:.77}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .ma-alias-letters path,.ma-alias-trace{stroke-dasharray:1 1;animation:ma-ink-write .23s linear var(--ma-alias-delay,2.55s) both}
+}
+@media(max-width:600px){.case-artists-mark-allen .ma-artist-alias{width:min(87%,310px);margin-top:-.25rem!important}}
+@media(forced-colors:active){.ma-alias-letters path,.ma-alias-trace{stroke:CanvasText}}
+
+/* The alter ego is cut from a different alphabet: hooked points, chipped stems, uneven baselines. */
+.case-artists-mark-allen .ma-artist-alias--ripped{width:min(89%,365px);margin:-.28rem 0 .27rem .07rem!important}
+.ma-artist-alias--ripped svg{transform:rotate(-3deg);filter:drop-shadow(1px 2px 0 #22070e) drop-shadow(0 0 5px #820b2c91)}
+.ma-alias-glyph>path{fill:url(#ma-alias-blood);stroke:#6f1827;stroke-width:1.05;stroke-linejoin:bevel}
+.ma-alias-gouges{fill:url(#ma-alias-gouge-pattern);stroke:none}
+.ma-artist-alias--ripped .ma-alias-trace{stroke-width:1.15;stroke:#a32a36}
+@keyframes ma-alias-rip{from{clip-path:inset(0 0 100% 0);opacity:.55}to{clip-path:inset(0 0 0 0);opacity:1}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){.ma-alias-glyph{animation:ma-alias-rip .27s steps(7,end) var(--ma-alias-delay) both}}
+@media(max-width:600px){.case-artists-mark-allen .ma-artist-alias--ripped{width:min(93%,335px)}}
+@media(forced-colors:active){.ma-alias-glyph>path{fill:CanvasText;stroke:CanvasText}.ma-alias-gouges{display:none}}
+
+/* Two different marks: an engraved silver title plate and a ragged red alias. */
+.ma-record-plate{opacity:.68}
+.ma-etched-name{filter:drop-shadow(0 3px 1px #030204f0) drop-shadow(0 0 14px #eebdb91e)}
+.ma-etched-name .ma-cut-score{stroke:#bc9083}
+.case-artists-mark-allen .ma-artist-alias--shadow{width:min(91%,385px);margin:-.26rem 0 .23rem .4rem!important}
+.ma-artist-alias--shadow svg{transform:rotate(-3.5deg);filter:drop-shadow(1px 3px 0 #290811) drop-shadow(0 0 8px #a1153673)}
+.ma-artist-alias--shadow .ma-alias-glyph>path{stroke:#9a2635;stroke-width:1.22}
+.ma-artist-alias--shadow .ma-alias-trace{stroke:#be3a48;stroke-width:1.42;opacity:.93}
+@media(max-width:600px){.case-artists-mark-allen .ma-artist-alias--shadow{width:min(96%,350px);margin-left:.12rem!important}}
+@media(forced-colors:active){.ma-artist-alias--shadow .ma-alias-glyph>path,.ma-artist-alias--shadow .ma-alias-trace{stroke:CanvasText}}
+
+/* One clean title hit, then blood-red runs grow downward. No looping flash. */
+.case-artists-mark-allen .ma-flash-heading{line-height:.96!important;margin:.43rem 0 .2rem!important}
+.ma-flash-text{display:block;width:fit-content;max-width:100%;color:#faf2e7;font:700 clamp(2.6rem,6.25vw,5.85rem)/.96 Oswald,Impact,"Arial Narrow",sans-serif;letter-spacing:.026em;text-transform:uppercase;text-shadow:0 2px 4px #080508}
+.case-artists-mark-allen .ma-artist-alias--bleed{margin:.15rem 0 -.24rem .14rem!important}
+.ma-artist-alias--bleed svg{transform:none;filter:drop-shadow(0 1px 0 #240811) drop-shadow(0 0 4px #a81d366c)}
+.ma-artist-alias--bleed .ma-alias-glyph{clip-path:none}
+@keyframes ma-title-hit{0%{opacity:0;text-shadow:0 0 15px #fff3e1b3}30%{opacity:1;text-shadow:0 0 12px #fff3e17c}100%{opacity:1;text-shadow:0 2px 4px #080508}}
+@keyframes ma-alias-appear{from{opacity:0}to{opacity:1}}
+@keyframes ma-bead-drop{from{opacity:0;transform:translateY(-8px) scale(.74)}45%{opacity:1}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .ma-flash-text{animation:ma-title-hit .35s ease-out .7s both}
+ .ma-artist-alias--bleed .ma-alias-ripped{animation:ma-alias-appear .29s ease-out 1.12s both}
+ .ma-artist-alias--bleed .ma-alias-glyph{animation:none}
+ .ma-bleeding-cuts path{stroke-dasharray:1 1;animation:ma-ink-write var(--ma-drip-time) cubic-bezier(.5,.05,.73,1) var(--ma-drip-delay) both}
+ .ma-bleed-beads path{transform-box:fill-box;transform-origin:center top;animation:ma-bead-drop .45s ease-in var(--ma-bead-delay) both}
+}
+@media(max-width:600px){.ma-flash-text{font-size:clamp(2.6rem,12vw,4.5rem)}.case-artists-mark-allen .ma-artist-alias--bleed{margin-top:.12rem!important}}
+@media(forced-colors:active){.ma-flash-text{color:CanvasText;text-shadow:none}.ma-bleeding-cuts path{stroke:CanvasText}.ma-bleed-beads{fill:CanvasText}}
+
+.case-artists-mark-allen .case-panel .case-live-copy .ma-hand-descriptor{margin:.35rem 0 0!important;max-width:100%;color:#ffebd5!important;font:700 clamp(1.52rem,3.05vw,2.4rem)/1.03 "Mark Board Hand","Segoe Print",cursive!important;letter-spacing:0!important;text-transform:none!important;text-shadow:0 2px 6px #080508d9}
+.ma-hand-descriptor span{display:block;width:fit-content;max-width:100%;transform:rotate(-1.9deg);transform-origin:left 60%}
+.ma-hand-descriptor span+span{margin:.25em 0 .1em .14em;transform:rotate(1.15deg)}
+.ma-hand-descriptor em{color:#ffd2bc;font-style:normal;text-decoration:underline;text-decoration-color:#d46d65;text-decoration-thickness:.055em;text-underline-offset:.14em}
+@media(max-width:600px){.case-artists-mark-allen .case-panel .case-live-copy .ma-hand-descriptor{font-size:clamp(1.38rem,6vw,1.75rem)!important;line-height:1.08!important}.ma-hand-descriptor span+span{margin-top:.19em}}
+@media(forced-colors:active){.case-artists-mark-allen .case-panel .case-live-copy .ma-hand-descriptor,.ma-hand-descriptor em{color:CanvasText!important;text-shadow:none}}
+
+/* Everything after the hero reads like the working pages of a handwritten notebook. */
+@font-face{font-family:"Mark Board Hand";src:url("/assets/hlr-missing-years/nick-marker-regular.woff") format("woff");font-weight:400;font-display:swap}
+.case-artists-mark-allen :is(.ma-story,.ma-late-evidence) :is(h2,h3,h4){
+ font:700 clamp(2.35rem,5.6vw,4.65rem)/.98 "Mark Board Hand","Segoe Print",cursive!important;
+ letter-spacing:0!important;text-transform:none!important
+}
+.case-artists-mark-allen :is(.ma-story,.ma-late-evidence) h2{color:#fff0d8;margin-bottom:.62em!important}
+.case-artists-mark-allen .ma-story .ma-chapter h3,.case-artists-mark-allen .ma-story .ma-founder h3{font-size:clamp(2rem,4.75vw,3.5rem)!important}
+.case-artists-mark-allen .ma-story .ma-tracknote h4{font-size:clamp(1.65rem,3.3vw,2.55rem)!important;color:#361a20}
+.case-artists-mark-allen .ma-story p:not(.ma-kicker),.case-artists-mark-allen .ma-late-evidence p{
+ font:400 clamp(1.42rem,2.75vw,2.08rem)/1.15 "Mark Board Hand","Segoe Print",cursive!important;
+ letter-spacing:0!important;text-transform:none!important;color:#f5e0ca
+}
+.case-artists-mark-allen .ma-late-evidence p :is(strong,b),.case-artists-mark-allen .ma-story p :is(strong,b){font-weight:700}
+.case-artists-mark-allen .ma-story .ma-tracknote p:not(.ma-kicker){color:#41252a;font-size:clamp(1.28rem,2.42vw,1.62rem)!important}
+.case-artists-mark-allen :is(.ma-story,.ma-late-evidence) :is(.ma-kicker,.eyebrow,figcaption,.ma-story-top){
+ font:700 clamp(1.05rem,2.35vw,1.46rem)/1.1 "Mark Board Hand","Segoe Print",cursive!important;letter-spacing:.015em!important;text-transform:none!important
+}
+.case-artists-mark-allen .ma-story .ma-kicker{color:#f8a095}
+.case-artists-mark-allen .ma-story .ma-tracknote .ma-kicker{color:#752a24}
+.case-artists-mark-allen .ma-story figcaption{color:#59252a;font-size:clamp(1.06rem,2.35vw,1.35rem)!important}
+.case-artists-mark-allen :is(.ma-story,.ma-late-evidence) a{
+ font-family:"Mark Board Hand","Segoe Print",cursive!important;font-size:clamp(1.32rem,2.58vw,1.85rem)!important;
+ font-weight:700!important;line-height:1.04!important;letter-spacing:0!important;text-transform:none!important;overflow-wrap:anywhere
+}
+.case-artists-mark-allen .ma-late-evidence .platforms a{display:grid;place-items:center;min-height:46px;line-height:1.04;padding:.5rem}
+.case-artists-mark-allen .ma-late-evidence .btn{min-height:45px}
+.case-artists-mark-allen .ma-story-title h2,.case-artists-mark-allen .ma-late-evidence h2{width:fit-content;max-width:100%;position:relative}
+.case-artists-mark-allen .ma-story-title h2::after,.case-artists-mark-allen .ma-late-evidence h2::after{content:"";position:absolute;pointer-events:none;left:0;bottom:-.22em;width:min(80%,14rem);height:5px;background:#cf675f;clip-path:polygon(0 76%,25% 38%,60% 9%,100% 27%,97% 64%,68% 52%,28% 71%,1% 100%)}
+.case-artists-mark-allen .ma-late-evidence .bio{background:repeating-linear-gradient(0deg,#0000 0 26px,#d5979820 27px 28px),linear-gradient(145deg,#25191b,#151017);border-radius:5px;border-left:2px solid #a55850}
+@media(max-width:660px){.case-artists-mark-allen :is(.ma-story,.ma-late-evidence) :is(h2,h3,h4){overflow-wrap:anywhere}.case-artists-mark-allen .ma-late-evidence .bio{padding:clamp(.7rem,4vw,1.35rem)}}

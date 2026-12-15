@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="violet" x1="230" y1="560" x2="990" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#241039" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#582596" stop-opacity=".68"/>
+      <stop offset=".61" stop-color="#a452e9"/>
+      <stop offset=".8" stop-color="#7130c3" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#512391" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="255" y1="573" x2="1030" y2="151" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6630ad" stop-opacity="0"/>
+      <stop offset=".44" stop-color="#aa59f3" stop-opacity=".75"/>
+      <stop offset=".66" stop-color="#c59aff" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#9450f5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cloud" x="-18%" y="-30%" width="136%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .021" numOctaves="4" seed="21" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="86" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="wisps" x="-14%" y="-24%" width="128%" height="148%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .032" numOctaves="4" seed="31" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="53" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2.9"/>
+    </filter>
+    <radialGradient id="fade">
+      <stop offset=".35" stop-color="#fff"/><stop offset=".74" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edges"><ellipse cx="735" cy="370" rx="600" ry="323" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#edges)">
+    <g stroke="url(#violet)" stroke-linecap="round" filter="url(#cloud)">
+      <path d="M184 568C332 649 446 521 555 490S721 562 819 468 926 326 1073 312 1120 216 1116 146" stroke-width="67" opacity=".54"/>
+      <path d="M276 592C405 581 452 437 600 397S801 483 875 391 833 258 983 224 1098 124 1081 75" stroke-width="62" opacity=".50"/>
+      <path d="M349 608C422 593 505 554 577 549S752 579 824 547 919 445 1063 418 1118 362 1200 351" stroke-width="43" opacity=".36"/>
+      <path d="M422 583C505 505 484 455 580 427S707 414 718 358 670 309 757 249" stroke-width="56" opacity=".40"/>
+    </g>
+    <g stroke="url(#rim)" stroke-linecap="round" filter="url(#wisps)">
+      <path d="M240 562C372 620 467 517 548 484S720 527 792 468 840 406 905 380 1035 359 1096 298" stroke-width="12" opacity=".49"/>
+      <path d="M308 606C451 583 418 491 527 449S687 431 763 440 888 372 873 323 906 261 961 239 1068 216 1071 179" stroke-width="18" opacity=".39"/>
+      <path d="M382 583C507 558 571 577 649 551S744 528 805 507 902 442 966 437 1074 400 1094 369" stroke-width="8" opacity=".46"/>
+      <path d="M455 583C537 531 491 470 580 444S729 407 713 358 681 320 747 262" stroke-width="10" opacity=".44"/>
+    </g>
+    <g fill="none" stroke="#a45be9" stroke-linecap="round" filter="url(#cloud)">
+      <path d="M382 587C461 542 447 478 529 446S602 391 552 352 499 308 549 259" stroke-width="45" opacity=".65"/>
+      <path d="M951 552C1055 502 1050 459 1009 406S1064 316 1090 284 1083 228 1057 204" stroke-width="58" opacity=".72"/>
+    </g>
+    <g fill="none" stroke="#c68ef7" stroke-linecap="round" filter="url(#wisps)">
+      <path d="M402 582C503 520 463 476 542 440S611 371 558 345 509 290 550 252" stroke-width="15" opacity=".49"/>
+      <path d="M958 550C1031 517 1070 479 1032 424S1050 345 1093 303 1080 244 1061 207" stroke-width="22" opacity=".54"/>
+      <path d="M1007 577C1035 541 1113 501 1119 460S1082 404 1098 369" stroke-width="12" opacity=".45"/>
+    </g>
+  </g>
+</svg>

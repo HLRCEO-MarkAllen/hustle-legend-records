@@ -456,7 +456,7 @@ window.HLR_TRACKS = [
   { n: 20, title: 'S.O.S.',               feat: '',            preview: '/assets/hlr-lyric-home/previews/20-sos.mp3', spotify: 'https://open.spotify.com/track/2qpEZoKQSr2qT85Bou2b0v' } // assets/previews/20-sos.mp3
 ];
 
-// HLR Lyric Book: CD stereo. One preview at a time, hard stop at 30 s, never autoplays on load.
+// HLR Lyric Book: CD stereo. One preview at a time, hard stop at 30 s, then the next track plays; never autoplays on load.
 (function () {
   var tracks = window.HLR_TRACKS || [];
   var root = document.getElementById('stereo');
@@ -553,10 +553,12 @@ window.HLR_TRACKS = [
   }
 
   function stopAtEnd() {
+    if (ended) return; // timeupdate and ended can both arrive for one clip
     audio.pause();
+    if (idx < tracks.length - 1) { load(idx + 1, true); return; } // roll into the next preview
     ended = true;
     render();
-    say('End of the preview. Play it again or pick another track.');
+    say('End of the album previews. Play one again or pick another track.');
   }
 
   function togglePlay() { if (audio.paused) play(); else audio.pause(); }

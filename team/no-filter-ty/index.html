@@ -11,93 +11,6 @@
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://hustlelegendrecords.com/team/no-filter-ty/" />
     <link rel="icon" href="../../HLR%20Logo.png" type="image/png" />
-    <link rel="stylesheet" href="../../site-shell.css" />
-    <style>
-      .profile {
-        display: grid;
-        grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
-        gap: 30px;
-        align-items: start;
-      }
-      .portrait {
-        border: 1px solid #5a4524;
-        border-radius: 24px;
-        overflow: hidden;
-        background: #090909;
-        box-shadow: 0 30px 70px #0008;
-      }
-      .portrait img {
-        width: 100%;
-        aspect-ratio: 4/5;
-        object-fit: contain;
-        object-position: center top;
-      }
-      .role {
-        color: #e7b84e;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        font-size: 0.78rem;
-      }
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin: 24px 0;
-      }
-      .fact {
-        padding: 18px;
-        border: 1px solid #392f22;
-        border-radius: 14px;
-        background: #0d0d0e;
-      }
-      .fact strong {
-        display: block;
-        color: #ffe39a;
-        font-size: 1.2rem;
-      }
-      .fact span {
-        color: #aaa59d;
-      }
-      .milestones {
-        display: grid;
-        gap: 12px;
-        margin-top: 22px;
-      }
-      .milestone {
-        padding: 18px;
-        border-left: 3px solid #e7b84e;
-        background: #0d0c09;
-      }
-      .milestone b {
-        color: #ffe39a;
-      }
-      .social-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 14px 0 22px;
-      }
-      .social-links .btn {
-        text-align: center;
-      }
-      .source-note {
-        color: #8f887d;
-        font-size: 0.84rem;
-        margin-top: 24px;
-      }
-      @media (max-width: 760px) {
-        .profile {
-          grid-template-columns: 1fr;
-        }
-        .portrait {
-          max-width: 520px;
-        }
-        .facts {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -115,75 +28,86 @@
         }
       }
     </script>
-  </head>
-  <body>
-    <div class="top">
-      <div class="wrap nav">
-        <a class="brand" href="../../">HLR</a>
-        <div class="links">
-          <a href="/team/">Team</a><a href="../../tracks/">20 Tracks</a
-          ><a href="../../press/">Press</a
-          ><a href="../../timeline/">Timeline</a>
+  <link rel="stylesheet" href="/assets/hlr-missing-years/public-shell.css?v=footer-2" data-hlr-shell>
+<script src="/assets/hlr-missing-years/public-shell.js" defer data-hlr-shell></script>
+
+<link rel="stylesheet" href="/assets/hlr-missing-years/ty-profile.css?v=drifting-smoke">
+<script src="/assets/hlr-missing-years/artist-home-header.js" defer></script>
+</head>
+<body>
+<div class="ty-entry" aria-hidden="true"></div>
+<header class="hd" id="hd">
+<div class="wrap">
+<div style="display:flex;align-items:center">
+<nav class="nv" aria-label="Main"><a href="/">Home</a><a href="/tracks/">Music</a></nav>
+<button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path id="menuPath" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div>
+<a class="logo" href="/"><img src="/assets/hlr-missing-years/logo.webp" alt="Hustle Legend Records" width="316" height="364" fetchpriority="high"></a>
+<div class="rg">
+<nav class="nv" aria-label="More"><a href="/artists/mark-allen/">Artist</a><details class="hlr-shell-more"><summary>More</summary><div><a href="/radio/">HLR Radio</a><a href="/podcast/">INVERTED TIME</a><a href="/team/">Meet the Team</a><a href="/merch/">Shop</a><a href="/press/">Press</a><a href="/licensing/">Licensing</a><a href="/contact/">Contact</a></div></details></nav>
+<div style="display:flex;gap:12px">
+<a class="ico mig" href="https://www.instagram.com/mark682331" aria-label="Instagram"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+<a class="ico soc" href="https://www.youtube.com/@hustlelegendrecords" aria-label="YouTube"><svg width="32" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="currentColor"/><path d="M14 7v10l9-5z" fill="#0A0A0A"/></svg></a>
+</div>
+<a class="buy hbuy" href="/buy/?utm_source=hlr_ty_profile&amp;utm_medium=referral&amp;utm_campaign=direct_album" data-buy="header">Buy · $9.99</a>
+</div>
+</div>
+<nav id="site-menu" aria-label="Menu" hidden>
+<a href="/">Home</a><a href="/tracks/">Music</a><a href="/artists/mark-allen/">Artist</a><a href="/radio/">HLR Radio</a><a href="/podcast/">INVERTED TIME</a><a href="/team/">Meet the Team</a><a href="/merch/">Shop</a><a href="/press/">Press</a><a href="/licensing/">Licensing</a><a href="/contact/">Contact</a>
+<a class="buy" href="/buy/?utm_source=hlr_ty_profile&amp;utm_medium=referral&amp;utm_campaign=direct_album" data-buy="menu">Buy the album · $9.99 ↗</a>
+</nav>
+</header>
+<a href="#main" class="ty-skip">Skip to main content</a>
+<main id="main" class="ty-profile">
+  <section class="ty-hero" aria-labelledby="ty-name">
+    <div class="ty-hero-clock" aria-hidden="true"></div>
+    <div class="ty-wrap">
+      <div class="ty-topline"><a href="/team/">← Meet the team</a><span>Hustle Legend Records / Media Stations</span></div>
+      <div class="ty-hero-layout">
+        <div class="ty-intro">
+          <p class="ty-tag"><span aria-hidden="true"></span> Host file / INVERTED TIME</p>
+          <h1 id="ty-name" class="ty-nameplate">No Filter Ty</h1>
+          <p class="ty-role">Podcast Manager <span aria-hidden="true">/</span> Host</p>
+          <p class="ty-hook">The record ends. The conversation starts.</p>
+          <p class="ty-lede">Hosted by No Filter Ty, <strong>INVERTED TIME</strong> is the Hustle Legend Records podcast for independent hip-hop. Artist interviews and track reactions bring the music and the people who make it into the same conversation.</p>
+          <div class="ty-actions">
+            <a class="ty-primary" href="/podcast/">Explore INVERTED TIME <span aria-hidden="true">↗</span></a>
+            <div class="ty-business-email"><span>Business email</span><a class="ty-contact" href="mailto:laurence.green@hustlelegendrecords.com">laurence.green@hustlelegendrecords.com</a></div>
+          </div>
         </div>
+        <figure class="ty-portrait">
+          <img src="/podcast/ty-inverted-time-manager.webp" width="800" height="1000" alt="No Filter Ty in the original INVERTED TIME portrait, framed by a purple clock" fetchpriority="high">
+          <figcaption><img src="/assets/hlr-missing-years/logo.webp" width="316" height="364" alt=""><span>Hustle Legend Records<strong>Official host</strong></span><span class="ty-portrait-tag">NFT / HOST FILE</span></figcaption>
+        </figure>
       </div>
     </div>
-    <header class="hero">
-      <div class="wrap">
-        <div class="eyebrow">HUSTLE LEGEND RECORDS · OFFICIAL TEAM PROFILE</div>
-        <h1>NO FILTER TY</h1>
-        <p class="lead">
-          Podcast Manager · Host
-        </p>
-      </div>
-    </header>
-    <main>
-      <section class="section">
-        <div class="wrap profile">
-          <div class="portrait">
-            <img
-              src="/podcast/ty-inverted-time-manager.webp"
-              alt="No Filter Ty, host of INVERTED TIME" width="800" height="1000"
-            />
-          </div>
-          <div>
-            <div class="role">Podcast Manager · Host</div>
-            <h2 class="big">INVERTED TIME</h2>
-            <p class="lead">
-              No Filter Ty, also known as NFT, manages and hosts INVERTED TIME,
-              Hustle Legend Records’ original podcast about independent hip-hop.
-              He chooses guests, plans episodes and sets the creative direction
-              for the show’s artist interviews and music reactions.
-            </p>
-            <a class="btn primary" href="/podcast/">EXPLORE INVERTED TIME</a>
-            <a class="btn" href="/team/#ty-podcast-manager">BACK TO TEAM</a>
-          </div>
-        </div>
-      </section>
-      <section class="section">
-        <div class="wrap">
-          <h2 class="big">Documented contributions</h2>
-          <div class="milestones">
-            <div class="milestone">
-              <b>Official host and podcast manager</b><br />
-              Hustle Legend Records named Ty as the host and manager of
-              INVERTED TIME on the <a href="/podcast/">official show page</a>.
-            </div>
-            <div class="milestone">
-              <b>Show development</b><br />
-              Ty leads development of the first episode. His work includes
-              deciding which artists to invite and shaping the conversations
-              around their music.
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="wrap">
-        Official source: Hustle Legend Records · © 2026 Mark Allen / Hustle
-        Legend Records
-      </div>
-    </footer>
-    <script src="../../site.js"></script>
-  </body>
+  </section>
+  <div class="ty-divider" aria-hidden="true"></div>
+  <section class="ty-bio ty-wrap" aria-labelledby="ty-bio-title">
+    <div class="ty-bio-content">
+      <p class="ty-tag"><span aria-hidden="true"></span> About No Filter Ty</p>
+      <h2 id="ty-bio-title">From the guest list to the mic.</h2>
+      <p>As Podcast Manager and host of <em>INVERTED TIME</em>, No Filter Ty oversees guest selection, episode planning, and interview direction. He builds conversations around the records his guests bring to the show. On the mic, he leads the interviews and music reactions, giving artists room to explain what went into a track and what they want listeners to hear in it.</p>
+      <p>The debut episode is in development. Ty is shaping the guest lineup and the questions that will set the tone for the series.</p>
+    </div>
+    <aside class="ty-showplate" aria-label="INVERTED TIME artwork">
+      <img class="ty-plate-clock" src="/podcast/inverted-clock.svg" width="240" height="240" alt="">
+      <svg class="ty-art-title" viewBox="35 47 730 119" aria-hidden="true" focusable="false"><image href="/podcast/ty-inverted-time-manager.webp" width="800" height="1000"/></svg>
+      <span>Independent hip-hop / HLR podcast</span>
+    </aside>
+    <div class="ty-credits" aria-label="What to expect from INVERTED TIME">
+      <article><span>01 / Artist conversations</span><h3>Meet the people behind the records.</h3><p>The interview gives the artist room to explain what went into a track, and what they wanted listeners to hear in it.</p></article>
+      <article><span>02 / Music reactions</span><h3>Give the record another listen.</h3><p>Ty reacts to the music itself. The track stays at the center of the conversation, not just the reason for the guest to show up.</p></article>
+    </div>
+    <label class="ty-motion-switch"><input type="checkbox"> Pause frame smoke</label>
+    <div class="ty-guest">
+      <div><h3>Bring a story to the mic.</h3><p>Know an independent artist worth hearing? Pitch the guest, the story, and a track that’s a good place to start.</p></div>
+      <a href="mailto:mark.allen@hustlelegendrecords.com?subject=INVERTED%20TIME%20Guest%20Pitch&amp;body=Guest%20name%3A%0D%0ATopic%20or%20story%3A%0D%0AMusic%20or%20work%20links%3A%0D%0APreferred%20contact%3A%0D%0AAvailability%3A">Pitch a guest or story ↗</a>
+    </div>
+  </section>
+  <div class="ty-divider ty-divider--outro" aria-hidden="true"></div>
+</main>
+<footer class="hlr-shell-foot" id="footer" data-hlr-shell><div class="hlr-foot-inner"><nav class="hlr-foot-groups" aria-label="Footer"><section><h2>Music</h2><a href="/tracks/">Born 2 Be A Legend</a></section><section><h2>Media Stations</h2><a href="/radio/">HLR Radio</a><a href="/podcast/">INVERTED TIME</a></section><section><h2>The Label</h2><a href="/team/">Meet the Team</a><a href="/artists/">Artists</a><a href="/press/">Press</a><a href="/licensing/">Licensing</a><a href="/contact/">Contact</a><a href="/merch/">Shop</a></section><section><h2>Connect</h2><a href="https://www.instagram.com/mark682331">Instagram</a><a href="https://www.youtube.com/@hustlelegendrecords">YouTube</a><a href="https://www.tiktok.com/@marka4586">TikTok</a></section><section><h2>More from this page</h2><a href="/artists/mark-allen/">Artist</a></section></nav><div class="hlr-foot-signature"><a href="/"><img src="/assets/hlr-missing-years/logo.webp" alt="Hustle Legend Records" width="316" height="364" loading="lazy" decoding="async"></a><p>Nobody sees the hustle.<br><span>Everybody sees the legend.</span></p></div><div class="hlr-foot-bottom"><p class="hlr-foot-note">℗ &amp; © 2026 Hustle Legend Records</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/hq-v2.html">Staff Login</a></div></div></footer>
+<script src="/site.js"></script>
+</body>
 </html>

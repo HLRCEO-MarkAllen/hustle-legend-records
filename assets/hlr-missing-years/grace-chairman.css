@@ -1,0 +1,153 @@
+/* Grace's executive profile keeps the label's print typography and archive palette. */
+.grace-profile{--grace-ink:#10100f;--grace-paper:#f1e8d4;--grace-gold:#e4bf7a;--grace-pale:#fff2d4;--grace-brass:#694f2b;--grace-red:#a32730;background:var(--grace-ink);color:var(--grace-paper);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+.grace-profile *,.grace-profile *:before,.grace-profile *:after{box-sizing:border-box}
+.grace-frame{width:min(100%,1200px);margin-inline:auto;padding-inline:clamp(18px,5vw,56px)}
+.grace-intro{padding:18px 0 clamp(50px,7vw,104px);background:linear-gradient(133deg,transparent 68%,#c1934a12 68%,#c1934a08 88%,transparent 88%),radial-gradient(ellipse at 84% 28%,#332919,#171411 46%,#100f0e 77%);border-bottom:4px solid var(--grace-red)}
+.grace-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(24px,7vw,86px)}
+.grace-kicker,.grace-record-label{font:700 .77rem/1.45 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--grace-gold);margin:0 0 12px}
+.grace-kicker span{display:inline-block;vertical-align:middle;width:18px;height:2px;background:var(--grace-red);margin-inline-end:8px}
+.grace-profile h1,.grace-profile h2{font-family:Oswald,Impact,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.015em;color:var(--grace-pale);margin:0}
+.grace-profile h1{font-size:clamp(76px,12vw,158px);margin:0 0 16px}
+.grace-profile h2{font-size:clamp(36px,6vw,70px);margin:0 0 12px}
+.grace-role{margin:0;padding-block:9px;border-block:1px solid #95734799;color:var(--grace-gold);font:600 clamp(15px,2.15vw,21px)/1.25 Oswald,Inter,sans-serif;text-transform:uppercase;letter-spacing:.09em}
+.grace-copy .grace-lede{max-width:39ch;margin:21px 0;color:#eee2cc;font-size:clamp(17px,1.6vw,21px);line-height:1.6}
+.grace-profile a{color:#f4cf8a;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.grace-profile a:focus-visible{outline:2px solid #ffd58e;outline-offset:3px}
+.grace-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:clamp(17px,3vw,33px);font-size:.88rem}
+.grace-email{display:inline-flex;min-height:44px;max-width:100%;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;border-left:2px solid var(--grace-red);background:#211b14;font-size:clamp(13px,1.5vw,15px)}
+.grace-email span{font:700 .69rem/1.2 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:#e8ceb0}
+.grace-portrait,.grace-plaque figure{position:relative;margin:0;min-width:0;background:#18140f;border:1px solid #947449;padding:8px;box-shadow:12px 12px 0 #a87a3d15,0 17px 36px #0006}
+.grace-portrait:before{content:"";position:absolute;inset:0;pointer-events:none;outline:1px solid #6b5130;outline-offset:6px}
+.grace-profile img{display:block;width:100%;height:auto}
+.grace-portrait figcaption{display:flex;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;padding:9px 4px 1px;font:600 .77rem/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--grace-gold)}
+.grace-portrait figcaption strong{color:#fff2d4}
+.grace-work{padding-block:clamp(39px,7vw,88px);background:linear-gradient(#f5eddc,#ebe0c8);color:#211a12}
+.grace-work .grace-kicker,.grace-record-label{color:#7e1d24}
+.grace-work h2{color:#1f1a15}
+.grace-work-heading{padding-bottom:14px;border-bottom:1px solid #a49377}
+.grace-records{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grace-records article{padding:clamp(15px,2.1vw,23px);background:#fbf4e6;border:1px solid #b7a888;border-top:3px solid var(--grace-red)}
+.grace-record-label{margin-bottom:9px}
+.grace-records h3{color:#24190f;font-size:1.14rem;line-height:1.3;margin:0 0 8px}
+.grace-records p:last-child{margin:0;color:#3d3326;font-size:.98rem}
+.grace-plaque{padding:clamp(40px,7vw,84px) 0;background:linear-gradient(135deg,#191614,#10100f 72%);border-top:1px solid var(--grace-brass)}
+.grace-plaque .grace-grid{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}
+.grace-plaque p,.grace-plaque figcaption{line-height:1.6;color:#e9dcc5;margin:0}
+.grace-plaque .grace-kicker{color:var(--grace-gold);margin-bottom:12px}
+.grace-plaque figcaption{font-size:.87rem;padding:8px 4px 2px}
+@media(max-width:740px){.grace-grid,.grace-records,.grace-plaque .grace-grid{grid-template-columns:minmax(0,1fr)}.grace-portrait{max-width:490px;margin-inline:6px}.grace-records article{padding:16px}.grace-records{gap:9px}}
+
+.grace-bio{max-width:70ch;margin:18px 0 25px;font-size:clamp(16px,1.6vw,19px);line-height:1.68;color:#31271c}.grace-bio p{margin:0 0 13px}.grace-bio p:last-child{margin-bottom:0}
+/* Use the exact gold script in the original executive portrait as the title. */
+.grace-profile{--grace-red:#b29157;--grace-pale:#f4e8cc;--grace-paper:#e8dec7;--grace-gold:#e5bf78;background:#0c0b09}
+.grace-profile .grace-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.grace-intro{background:linear-gradient(90deg,transparent 0%,#6a4a200d 56%,#996d3614 56.2%,transparent 56.55%),radial-gradient(ellipse at 24% 32%,#322615 0%,#13110c 49%,#090908 77%);border-bottom:1px solid #9c7740}
+.grace-intro .grace-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(26px,6vw,70px)}
+.grace-intro .grace-portrait{grid-column:1;grid-row:1}.grace-intro .grace-copy{grid-column:2;grid-row:1;min-width:0}
+.grace-profile h1.grace-wordmark{display:block;max-width:min(100%,375px);margin:0 0 8px;line-height:0;position:relative}
+.grace-wordmark svg{display:block;width:100%;height:auto;aspect-ratio:407 / 221;mix-blend-mode:lighten;mask-image:linear-gradient(90deg,transparent,#000 1.2%,#000 98.5%,transparent)}
+.grace-role{border-block:1px solid #725431;letter-spacing:.13em;font-size:clamp(14px,1.7vw,20px)}
+.grace-email{background:linear-gradient(115deg,#242017,#110f0d);border-left-color:#b29157}
+.grace-work{background:linear-gradient(180deg,#15120d,#0b0a08);color:#e8dec7;border-bottom:1px solid #594427}
+.grace-work .grace-kicker,.grace-record-label{color:#d6ae6b}
+.grace-work h2{color:#f4e8cc}
+.grace-work-heading{border-color:#6c5333}
+.grace-bio,.grace-records p:last-child{color:#e1d6bf}
+.grace-records article{background:linear-gradient(145deg,#251e14,#15120d 82%);border:1px solid #614a2c;border-top-color:#bd9858}
+.grace-records h3{color:#f0dbaa}
+.grace-plaque{background:radial-gradient(ellipse at 75% 36%,#2b2114,#100e0b 64%);border-top-color:#7d623a}
+@media(max-width:740px){.grace-intro .grace-grid{grid-template-columns:minmax(0,1fr)}.grace-intro .grace-copy,.grace-intro .grace-portrait{grid-column:auto;grid-row:auto}.grace-profile h1.grace-wordmark{max-width:min(90%,340px)}}
+/* Matte black executive treatment with the official HLR mark as an embossed backdrop. */
+.grace-profile,.grace-intro,.grace-work,.grace-plaque{background:#080808}
+.grace-intro{position:relative;isolation:isolate;overflow:hidden;border-bottom-color:#715634}
+.grace-intro::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:url(/assets/hlr-missing-years/logo.webp) no-repeat right clamp(-60px,1.9vw,28px) center / clamp(360px,47vw,650px) auto;filter:grayscale(1);opacity:.125;transform:rotate(-8deg);transform-origin:83% 50%}
+.grace-intro::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:linear-gradient(90deg,#080808 0%,transparent 53%),linear-gradient(0deg,#080808 0%,transparent 22%,transparent 79%,#080808 100%)}
+.grace-records article{background:#121212}
+.grace-portrait,.grace-plaque figure{background:#0d0d0d}
+.grace-email{background:#121212}
+@media(max-width:740px){.grace-intro::before{background-position:right -60px top 45px;background-size:clamp(300px,82vw,470px) auto;opacity:.10;transform:rotate(-8deg)}.grace-intro::after{background:linear-gradient(0deg,#080808 0%,transparent 70%)}}
+/* Editorial type hierarchy: gold credentials, an ivory story, numbered credits. */
+.grace-profile{--grace-ruby:#a7464f;--grace-champagne:#f1cf91}
+.grace-profile .grace-role{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px;row-gap:3px;padding-block:10px;margin-block:3px 0}
+.grace-role strong{font:600 clamp(22px,3vw,36px)/1.1 Oswald,Impact,sans-serif;letter-spacing:.09em;color:var(--grace-champagne)}
+.grace-role span{color:#e2d5bd;font:650 .72rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.16em}
+.grace-profile .grace-lede strong{font-weight:700;color:var(--grace-champagne)}
+.grace-profile .grace-work h2,.grace-profile .grace-plaque h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(43px,6.8vw,83px);line-height:.98;letter-spacing:-.035em;text-transform:none;color:#fff4dc}
+.grace-profile h2 em{font-weight:600;color:var(--grace-champagne)}
+.grace-work-heading{position:relative}
+.grace-work-heading:after{content:"";position:absolute;left:0;bottom:-1px;width:42px;height:2px;background:var(--grace-ruby)}
+.grace-work .grace-kicker span,.grace-plaque .grace-kicker span{background:var(--grace-ruby)}
+.grace-records article{background:linear-gradient(160deg,#191614,#10100f 70%);border-top-color:#bd9858}
+.grace-record-label{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.grace-record-label span{font:600 37px/.85 "Cormorant Garamond",Georgia,serif;letter-spacing:-.045em;color:#d7ad6c;border-right:1px solid #755b39;padding-right:12px}
+.grace-record-label p{margin:0;color:#e2c58f}
+.grace-records h3{font-size:1.17rem;color:#fbf0de}
+.grace-records p:last-child{color:#dcd3c3}
+.grace-records article{--stamp-tint:#be9558;position:relative;isolation:isolate;overflow:hidden;min-height:185px;background:linear-gradient(155deg,#171411 4%,#1b1711 57%,#0a0a09 100%);box-shadow:inset 0 1px 0 #ffe1a921}
+.grace-records article:nth-child(2){--stamp-tint:#e2b975;background:linear-gradient(155deg,#161411 4%,#211912 62%,#0a0a09 100%)}
+.grace-records article:nth-child(3){--stamp-tint:#cd9c72;background:linear-gradient(155deg,#181413 4%,#211714 62%,#0a0a09 100%)}
+.grace-records article:after{content:"";position:absolute;right:11px;bottom:11px;width:16px;height:16px;border-bottom:1px solid var(--stamp-tint);border-right:1px solid var(--stamp-tint);opacity:.76;pointer-events:none}
+.grace-records .grace-card-letter{position:absolute;z-index:-1;right:clamp(-7px,.3vw,5px);bottom:-.17em;transform:rotate(-9deg);font:700 clamp(134px,20vw,222px)/.95 Oswald,Impact,sans-serif;color:var(--stamp-tint);opacity:.2;letter-spacing:-.08em;text-shadow:0 0 20px #e5ba641a;user-select:none;pointer-events:none;mask-image:linear-gradient(119deg,transparent 0%,#000 34%,#000 89%,transparent 100%)}
+.grace-records article h3,.grace-records article p:last-child{text-shadow:0 1px 3px #050505}
+@media(max-width:740px){.grace-records article{min-height:150px}.grace-records .grace-card-letter{font-size:154px}}
+/* Gold foil letter in its own rail: readable branding, no type behind the copy. */
+.grace-records article:nth-child(n){
+  --letter-rail:clamp(66px,8vw,94px);
+  min-height:188px;padding-inline-end:calc(var(--letter-rail) + 13px);
+  background:linear-gradient(90deg,#0c0c0c 0%,#0c0c0c calc(100% - var(--letter-rail)),#171208 calc(100% - var(--letter-rail)),#090806 100%);
+  border-color:#6c502c;border-top-color:#c79c59;
+}
+.grace-records article::before{
+  content:"";position:absolute;top:13px;bottom:13px;right:var(--letter-rail);width:1px;
+  background:linear-gradient(transparent,#ad8246a6 23%,#ad8246a6 77%,transparent);
+  pointer-events:none;
+}
+.grace-records article::after{width:13px;height:13px;right:9px;bottom:9px;opacity:.66}
+.grace-records .grace-card-letter{
+  z-index:0;display:grid;place-items:center;inset:0 0 0 auto;width:var(--letter-rail);
+  font:700 clamp(57px,7vw,94px)/1 Oswald,Impact,sans-serif;letter-spacing:0;
+  color:#e9bb70;opacity:1;mask-image:none;transform:none;text-shadow:none;
+  background:linear-gradient(160deg,#fff1b7 29%,#c68c3d 50%,#f2cc7d 62%,#9a602c 76%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.grace-records .grace-record-label p{color:#f3d198}
+.grace-records h3{color:#fff5e1}
+.grace-records article p:last-child{color:#dfd9cc}
+@media(max-width:740px){.grace-records article:nth-child(n){--letter-rail:78px;min-height:152px}.grace-records .grace-card-letter{font-size:72px}}
+@media(forced-colors:active){.grace-records .grace-card-letter{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}
+
+.grace-intro,.grace-work,.grace-plaque{border-block:0}
+.grace-profile + .hlr-shell-foot{border-top:0}
+.grace-paper-tear{position:relative;height:clamp(10px,1.42vw,18px);background:#080808;overflow:hidden;pointer-events:none}
+.grace-paper-tear svg{display:block;width:100%;height:100%;opacity:.93}
+.grace-paper-tear--reverse svg{transform:scaleX(-1);opacity:.86}
+/* Royal-gold display plaques: CSS only, so the photographs retain their pixels. */
+.grace-profile .grace-portrait,.grace-profile .grace-plaque figure{
+  position:relative;
+  padding:clamp(13px,1.75vw,22px);
+  border:clamp(6px,.8vw,10px) solid transparent;
+  border-radius:3px;
+  background:linear-gradient(143deg,#17130e,#070706 62%,#15100b) padding-box,
+    linear-gradient(132deg,#9e641f 0%,#f7ce77 12%,#fff0b5 19%,#bb8036 27%,#684313 49%,#e6b65e 69%,#fff2c0 83%,#9c621f 100%) border-box;
+  box-shadow:0 0 0 1px #51330d,0 0 0 2px #ae773862,inset 0 0 0 1px #e7bd76ad,inset 0 0 0 4px #0e0b08,0 16px 38px #0009;
+}
+.grace-profile .grace-portrait::before,.grace-profile .grace-plaque figure::before{
+  content:"";position:absolute;inset:7px;outline:none;pointer-events:none;
+  background:radial-gradient(circle,#ffe6a9 1px,#b37f33 1.8px,#5a3814 3px,transparent 3.6px) left top/8px 8px no-repeat,
+  radial-gradient(circle,#ffe6a9 1px,#b37f33 1.8px,#5a3814 3px,transparent 3.6px) right top/8px 8px no-repeat,
+  radial-gradient(circle,#ffe6a9 1px,#b37f33 1.8px,#5a3814 3px,transparent 3.6px) left bottom/8px 8px no-repeat,
+  radial-gradient(circle,#ffe6a9 1px,#b37f33 1.8px,#5a3814 3px,transparent 3.6px) right bottom/8px 8px no-repeat;
+}
+.grace-profile .grace-portrait img,.grace-profile .grace-plaque figure img{outline:1px solid #ab7f48;outline-offset:2px}
+.grace-profile .grace-portrait figcaption,.grace-profile .grace-plaque figcaption{
+  margin:14px auto 0;
+  padding:7px clamp(8px,1.2vw,14px);
+  max-width:100%;
+  width:max-content;
+  display:flex;align-items:center;justify-content:center;gap:4px 13px;flex-wrap:wrap;
+  border:1px solid #ba8e4e;border-radius:2px;
+  background:linear-gradient(145deg,#4a3015,#2a1a0d 65%,#513713);
+  box-shadow:0 2px 3px #0009,inset 0 1px 0 #ffe2a366;
+  color:#ffe8b7;text-align:center;font-size:.83rem;line-height:1.35;
+}
+.grace-profile .grace-portrait figcaption strong{color:#ffefc8}

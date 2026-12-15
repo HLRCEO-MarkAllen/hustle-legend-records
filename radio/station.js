@@ -177,7 +177,7 @@
         sourceBadge.textContent = 'SPOTIFY FALLBACK';
         sourceBadge.classList.remove('ready');
       }
-      if (sourceNote) sourceNote.textContent = state.config?.sourceNote || 'Distributed catalog playback is active while the HLR direct feed is staged.';
+      if (sourceNote) sourceNote.textContent = 'The HLR direct feed is unavailable right now, so the album is playing from Spotify.';
       if (spotifyFallback) spotifyFallback.hidden = false;
     }
   }
@@ -199,6 +199,7 @@
       if (nowTitle) nowTitle.textContent = 'HLR Radio';
       if (nowNote) nowNote.textContent = 'The station manifest could not load. Refresh the page to retry.';
       if (sourceBadge) sourceBadge.textContent = 'SOURCE ERROR';
+      if (sourceNote) sourceNote.textContent = 'Playback source unavailable. Refresh the page to retry.';
       console.error(error);
     }
   }
@@ -226,7 +227,10 @@
       state.directPlaying = false;
       if (playDirect) playDirect.textContent = 'PLAY HLR FEED';
     });
-    directPlayer.addEventListener('ended', () => setTrack(state.currentIndex + 1, true));
+    directPlayer.addEventListener('ended', () => {
+      state.directPlaying = true; // 'pause' fires just before 'ended' and clears this
+      setTrack(state.currentIndex + 1, true);
+    });
   }
 
   if (copyLink) copyLink.addEventListener('click', async () => {

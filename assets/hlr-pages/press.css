@@ -1,0 +1,774 @@
+/* Isolated page styles. Color, display and button tokens come from archive.css. */
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-regular.woff) format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(../hlr-missing-years/danie-inter-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url(../hlr-missing-years/producer-caveat-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(../hlr-missing-years/danie-barlow-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-block: 20px 78px;
+}
+body {
+  --poster: Anton, Impact, Oswald, Barlow, sans-serif;
+  --pen: "Nothing You Could Do", var(--hand);
+  --paper: url(../hlr-missing-years/paper.webp);
+  --grain: url(../hlr-missing-years/grain.webp);
+  --pad: clamp(18px, 5vw, 64px);
+  --width: min(1180px, 100% - var(--pad) * 2);
+  --accent: #ff4852;
+  --rule: 1px solid #f1e9da47;
+  --rip: polygon(
+    0 6%,
+    8% 2%,
+    9% 8%,
+    18% 0,
+    33% 7%,
+    41% 2%,
+    43% 9%,
+    59% 0,
+    71% 6%,
+    74% 1%,
+    97% 4%,
+    100% 1%,
+    98% 22%,
+    100% 40%,
+    97% 61%,
+    100% 94%,
+    93% 98%,
+    71% 93%,
+    68% 100%,
+    45% 95%,
+    22% 99%,
+    16% 91%,
+    1% 100%,
+    3% 76%,
+    0 58%,
+    2% 44%
+  );
+  margin: 0;
+  background: #141211 var(--grain);
+  background-blend-mode: overlay;
+  color: var(--iv);
+  font:
+    400 16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+}
+.jump {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  padding: 12px 18px;
+  background: var(--bk);
+  z-index: 99;
+}
+.jump:focus {
+  top: 1rem;
+}
+.hlr-shell-more > div {
+  max-height: 75svh;
+  overflow: auto;
+}
+main {
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+main :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+main :is(h2, h3) {
+  font: 600 clamp(24px, 3vw, 38px)/1.12 var(--osw);
+  text-wrap: balance;
+}
+main :is(p, li) {
+  text-wrap: pretty;
+}
+main p + p {
+  margin-top: 1em;
+}
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+main a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+main a:hover {
+  text-decoration-thickness: 2px;
+}
+main :is(a, button, summary, input, textarea, select):focus-visible,
+.jump:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #8d1420 !important;
+}
+main :is(summary, button) {
+  cursor: pointer;
+}
+main .btn {
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  touch-action: manipulation;
+}
+main [hidden] {
+  display: none !important;
+}
+/* Dock the existing Passport beside the logo so it cannot cover reading or playback. */
+#hlr-passport {
+  position: absolute !important;
+  inset: 11px auto auto max(82px, 50% - 534px) !important;
+  align-items: center;
+  min-height: 44px;
+  border-color: #a63b41 !important;
+  color: #f1e9da !important;
+  border-radius: 2px !important;
+  font: 600 16px var(--osw) !important;
+}
+@media (max-width: 700px) {
+  #hlr-passport span {
+    display: none;
+  }
+  #hlr-passport {
+    inset: 8px auto auto 66px !important;
+    padding: 6px !important;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 349px) {
+  .hlr-shell-nav {
+    font-size: 15px;
+    column-gap: 9px;
+  }
+}
+@media (max-width: 318px) {
+  #hlr-passport {
+    position: static !important;
+    margin: 14px auto;
+  }
+}
+.wrap,
+.spread {
+  width: var(--width);
+  margin-inline: auto;
+}
+.mast {
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 80% 66%, #781017aa, transparent 57%),
+    linear-gradient(105deg, #0b0908 30%, #1b1110 83%), var(--grain);
+  background-blend-mode: normal, overlay, normal;
+}
+.mast:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grain);
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+.mast:after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 -18px;
+  height: 36px;
+  background: url(../hlr-missing-years/torn.webp) center/1540px 36px repeat-x;
+  pointer-events: none;
+}
+.spread {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(38px, 6vw, 84px);
+  gap: 24px;
+}
+.slug,
+.eyebrow,
+.label,
+.tag,
+.role,
+.tagline,
+.folder-label span {
+  font: 700 14px/1.35 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+.slug {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-wrap: balance;
+  color: var(--iv);
+}
+.slug:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.intro {
+  min-width: 0;
+}
+.intro h1 {
+  font: 400 clamp(68px, 19vw, 122px)/1 var(--poster);
+  text-transform: uppercase;
+  letter-spacing: -0.018em;
+  margin: 24px 0 34px;
+  width: fit-content;
+  text-shadow: 1px 3px #0005;
+}
+.intro h1 em {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: var(--accent);
+  font: 700 1.07em/0.84 var(--hand);
+  letter-spacing: -0.065em;
+  text-transform: none;
+  transform: rotate(-5deg);
+  margin: -0.08em 0 0 0.21em;
+  text-shadow: 1px 2px 0 #3e090d;
+}
+.scrawl {
+  position: absolute;
+  bottom: -0.14em;
+  left: -3%;
+  width: 108%;
+  height: 0.16em;
+  fill: currentColor;
+}
+.curl {
+  width: 3em;
+  height: auto;
+}
+main .intro .lead {
+  max-width: 48ch;
+  font-size: clamp(16px, 1.3vw, 18px) !important;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.arrange {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 505px);
+  margin: auto;
+  aspect-ratio: 1.25;
+  container-type: inline-size;
+}
+.section {
+  padding-block: clamp(44px, 6.25vw, 86px);
+}
+.section + .section {
+  border-top: var(--rule);
+}
+.big,
+.folder-label h2 {
+  font: 400 clamp(36px, 4.7vw, 66px)/1.1 var(--poster);
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin: 12px 0 24px;
+}
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.grid > * {
+  min-width: 0;
+}
+@media (min-width: 740px) {
+  .spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+  }
+  .arrange {
+    width: 100%;
+    max-width: 590px;
+  }
+  .intro h1 {
+    font-size: clamp(82px, 10.2vw, 149px);
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrawl {
+    animation: ink-in 0.55s ease-out 0.12s backwards;
+  }
+  @keyframes ink-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .btn {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      translate 0.16s;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+/* Ensure display text and gestures remain usable when motion or custom fonts are unavailable. */
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *::before,
+  main *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The board pairs a documented press release with a separate editorial clipping. */
+.arrange {
+  aspect-ratio: 1.1;
+}
+.newsprint,
+.cutting,
+.print {
+  position: absolute;
+  background: #f0e6cf var(--paper);
+  background-blend-mode: multiply;
+  color: #211e19;
+  box-shadow: 0 10px 20px #0009;
+}
+.newsprint {
+  left: 4%;
+  top: 7%;
+  width: 54%;
+  padding: 4cqw 3cqw;
+  rotate: -10deg;
+}
+.newsprint small,
+.cutting span {
+  display: block;
+  font: 700 2.7cqw/1.1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+.newsprint b {
+  display: block;
+  font:
+    900 6cqw/0.99 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+  padding: 2cqw 0;
+  margin: 1.3cqw 0;
+  border-block: 1px solid;
+}
+.newsprint div {
+  height: 18cqw;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 30%,
+      #ebdec7 30% 34%,
+      transparent 34% 67%,
+      #ebdec7 67% 70%,
+      transparent 70%
+    ),
+    repeating-linear-gradient(#3e2c1e70 0 0.5cqw, transparent 0.5cqw 1.1cqw);
+}
+.newsprint span {
+  display: inline-block;
+  font: 700 2.9cqw var(--mono);
+  color: #95111e;
+  border: 0.55cqw double;
+  margin-top: 2cqw;
+  padding: 1.2cqw;
+  rotate: -5deg;
+  text-transform: uppercase;
+}
+.print {
+  right: 5%;
+  width: 46%;
+  rotate: 9deg;
+  top: 6%;
+  padding: 1.8cqw;
+}
+.print img {
+  width: 100%;
+  height: auto;
+}
+.print figcaption {
+  font: 700 5cqw/1.4 var(--hand);
+  text-align: center;
+}
+.print:after,
+.newsprint:before,
+.cutting:before,
+.pinboard .section:before {
+  content: "";
+  clip-path: var(--rip);
+  position: absolute;
+  top: -3cqw;
+  left: 25%;
+  width: 50%;
+  height: 6cqw;
+  background: #d6c6a2bb;
+  rotate: -6deg;
+}
+.newsprint:before {
+  left: 8%;
+  width: 44%;
+  rotate: 3deg;
+}
+.negative {
+  display: flex;
+  gap: 1cqw;
+  padding: 2.8cqw 1cqw;
+  position: absolute;
+  bottom: 9%;
+  left: 10%;
+  width: 81%;
+  rotate: 5deg;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 1cqw, #b8aa93 1cqw 2.7cqw, transparent 2.7cqw 4cqw) center
+      top 0.5cqw/100% 1.2cqw no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 1cqw, #b8aa93 1cqw 2.7cqw, transparent 2.7cqw 4cqw) center
+      bottom 0.5cqw/100% 1.2cqw no-repeat,
+    #131210;
+  box-shadow: 0 5px 12px #000a;
+}
+.negative img {
+  width: 32.5%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  object-position: 50% 35%;
+  filter: grayscale(1) sepia(0.28);
+}
+.cutting {
+  bottom: 3%;
+  right: 12%;
+  rotate: -5deg;
+  padding: 2.5cqw 4cqw;
+}
+.cutting b {
+  font:
+    italic 700 4.6cqw Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.cutting span {
+  color: #861d24;
+}
+.cutting:before {
+  top: -1.8cqw;
+  left: auto;
+  right: -4%;
+  width: 25%;
+  height: 4cqw;
+  rotate: 20deg;
+}
+.directory {
+  width: var(--width);
+  margin: auto;
+  padding-block: 28px 14px;
+  display: flex;
+  gap: 0 24px;
+  flex-wrap: wrap;
+  border-bottom: var(--rule);
+}
+main .directory a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffc1b3;
+  text-decoration: none;
+  font: 600 clamp(15px, 1.3vw, 19px)/1.2 var(--osw);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+main .directory a:hover {
+  color: white;
+  text-decoration: underline;
+}
+.big {
+  font-size: clamp(33px, 3.7vw, 52px);
+  max-width: 28ch;
+}
+.section .lead {
+  max-width: 76ch;
+  font-size: 17px !important;
+}
+.hlr-vendor-badge {
+  display: grid;
+  gap: 18px;
+  align-items: center;
+  margin: 28px 0;
+  padding: 22px 0;
+  border-block: var(--rule);
+}
+.hlr-vendor-badge img {
+  width: min(100%, 410px);
+  margin: auto;
+}
+.hlr-vendor-badge figcaption,
+.tiny,
+.hlr-press-note {
+  font-size: 14px;
+  color: var(--wg);
+}
+#verified-online-press-placements .wrap > h3,
+summary {
+  font: 600 clamp(21px, 2vw, 27px)/1.3 var(--osw);
+}
+.hlr-verified-press-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 8px;
+}
+main .hlr-verified-press-list a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  height: 100%;
+  padding: 12px;
+  color: #271e15;
+  text-decoration: none;
+  background: #ebdfbe var(--paper);
+  background-blend-mode: multiply;
+  font: 700 15px/1.3 var(--mono);
+  box-shadow: 0 3px 4px #0005;
+}
+.hlr-verified-press-list a:after {
+  content: "↗";
+  margin-left: auto;
+}
+.hlr-verified-press-list a:hover {
+  background-color: #fff7e3;
+  text-decoration: underline;
+}
+.hlr-press-network {
+  color: #7b1d22;
+  font-size: 14px;
+}
+details:not(.hlr-shell-more) {
+  border-top: var(--rule);
+}
+main summary {
+  padding: 16px 0;
+}
+details:not(.hlr-shell-more) summary::marker {
+  color: var(--accent);
+}
+.hlr-press-note {
+  margin-top: 18px;
+}
+.grid {
+  gap: 18px;
+  margin-block: 28px;
+}
+.card {
+  border-top: 2px solid #8f272c;
+  padding-top: 20px;
+}
+.card h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+}
+.card .eyebrow {
+  margin-bottom: 10px;
+}
+.card p {
+  margin: 14px 0;
+}
+.card a:not(.btn) {
+  color: var(--accent);
+  font-weight: 700;
+}
+.section .btn {
+  margin: 8px 8px 0 0;
+}
+#hlr-oct-2026-syndication {
+  background: #681217 var(--grain);
+  background-blend-mode: overlay;
+  --accent: #ffcfad;
+  --wg: #f3e9dc;
+}
+#hlr-oct-2026-syndication .card {
+  border-color: #ecb78c;
+}
+.pinboard {
+  display: grid;
+  width: var(--width);
+  margin: 0 auto;
+  padding: 72px 0;
+  gap: 40px 28px;
+}
+.pinboard .section {
+  --iv: #211b14;
+  --accent: #851520;
+  --wg: #342723;
+  color: var(--iv);
+  background: #f7ecd5 var(--paper);
+  background-blend-mode: multiply;
+  padding: 32px clamp(20px, 3vw, 42px);
+  position: relative;
+  box-shadow: 0 9px 18px #0007;
+}
+.pinboard .section:before {
+  height: 30px;
+  width: 34%;
+  top: -12px;
+  left: 33%;
+}
+.pinboard .section:nth-child(even):before {
+  rotate: 4deg;
+}
+.pinboard .wrap {
+  width: auto;
+}
+.pinboard h2 {
+  font:
+    900 clamp(30px, 3.2vw, 48px)/1.06 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  text-transform: none;
+}
+.pinboard .card {
+  border-top: 3px double;
+  padding-top: 18px;
+}
+.pinboard h3 {
+  font-size: 24px;
+}
+.usa-news-badge {
+  display: block;
+  width: min(80%, 240px);
+  margin: 20px 0;
+  background: #201915;
+  padding: 8px;
+}
+#community-promotion {
+  border-top: var(--rule);
+}
+#facts,
+#album-milestone {
+  background: #201c19 var(--grain);
+  background-blend-mode: overlay;
+}
+#facts .grid,
+#spotify-oct-2026 .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+}
+#spotify-oct-2026 .grid h3,
+#album-milestone .grid h3,
+#snapshot .grid h3 {
+  font: 400 46px var(--poster);
+}
+#story-angles .big,
+#press-assets .big {
+  font: 700 clamp(42px, 5vw, 68px)/1 var(--hand);
+  text-transform: none;
+}
+#press-assets {
+  background: #3e0d10 var(--grain);
+  background-blend-mode: overlay;
+}
+#press-assets .lead {
+  margin-bottom: 20px !important;
+}
+@media (min-width: 740px) {
+  .pinboard {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hlr-vendor-badge {
+    grid-template-columns: 2fr 3fr;
+    gap: 40px;
+  }
+}
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #hlr-oct-2026-syndication .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .hlr-vendor-badge img {
+    animation: badge-in 0.5s ease-out;
+  }
+  @keyframes badge-in {
+    from {
+      opacity: 0.5;
+      translate: 0 12px;
+    }
+  }
+}
+/* Historical figures remain dated and separate from the October artist report. */
+#album-milestone,
+#snapshot {
+  padding-block: 20px;
+}
+details.past-report {
+  border: 0;
+}
+.past-report summary {
+  font: 700 17px/1.45 var(--mono);
+  padding: 18px 0;
+}
+.past-report[open] summary {
+  margin-bottom: 12px;
+}
+#spotify-oct-2026 .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(214px, 100%), 1fr));
+}
+@media (max-width: 570px) {
+  #spotify-oct-2026 .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #spotify-oct-2026 .card .eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.03em;
+  }
+  #spotify-oct-2026 h3 {
+    font-size: 38px;
+  }
+  #spotify-oct-2026 .card p {
+    font-size: 15px;
+  }
+}

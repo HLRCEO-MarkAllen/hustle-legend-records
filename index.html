@@ -88,41 +88,49 @@ a:focus-visible,button:focus-visible{outline:2px solid #F2EBDD;outline-offset:3p
 [hidden]{display:none !important}
 .skip{position:absolute;left:-9999px;top:0;background:#F2EBDD;color:#121110;padding:10px 16px;z-index:50}.skip:focus{left:16px}
 
-.hlr-deck-section{position:relative;background:#121110}
-.hlr-deck-wrap{max-width:1240px;margin:0 auto;padding:48px 24px 56px}
-.hlr-deck-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;margin:0 0 15px}
-.hlr-deck-label h2{margin:0;color:#f2ebdd;line-height:1;font:400 clamp(32px,4vw,48px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
-.hlr-deck-label>span{font:400 19px/1.2 "Nothing You Could Do",cursive;color:#f0565b}
+/* The listening exhibit: polished pocket player, not a decorative mockup. */
+.hlr-deck-section{position:relative;isolation:isolate;background-color:#141212}
+.hlr-deck-section:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 59% 48%,#67302e66,transparent 64%);pointer-events:none}
+.hlr-deck-wrap{max-width:990px;margin:0 auto;padding:clamp(38px,7vw,86px) clamp(13px,5vw,45px);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;justify-items:center;gap:clamp(18px,5vw,64px)}
+.hlr-deck-label{width:min(100%,390px);color:#f2ebdd}
+.hlr-deck-label h2{margin:9px 0 15px;font:400 clamp(36px,7vw,78px)/.96 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.hlr-deck-label .pod-tag{color:#ffb0a6;font:700 11px/1.4 "Courier Prime",monospace;text-transform:uppercase;letter-spacing:.18em}
+.hlr-deck-label .pod-note{color:#f4938d;font:400 clamp(16px,2.8vw,22px)/1.4 "Nothing You Could Do",cursive}
+.pod-notice{font-size:14px;color:#d4c7bb;min-height:1.3em;margin:.75em 0 0}
 .hlr-deck,.hlr-deck *{box-sizing:border-box}
-.hlr-deck{position:relative;width:100%;max-width:560px;padding:11px 14px 12px;border:1px solid #5a5651;border-radius:9px;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,#00000010 1px 3px),linear-gradient(160deg,#323131,#151515 52%,#232121);box-shadow:0 12px 25px #0009,inset 0 1px 1px #ffffff28;color:#e8e3d7;font-family:Inter,system-ui,sans-serif}
-.hlr-deck:before,.hlr-deck:after{content:"";position:absolute;top:9px;width:5px;height:5px;border-radius:50%;background:linear-gradient(145deg,#b8aea1,#232220);box-shadow:0 1px 1px #000}
-.hlr-deck:before{left:6px}.hlr-deck:after{right:6px}
-.hlr-deck-brand{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 7px 8px;font:600 9px/1.2 Inter,sans-serif;letter-spacing:.17em;color:#d2cabe}
-.hlr-deck-brand i{display:inline-block;width:6px;height:6px;background:#ed7649;border-radius:50%;box-shadow:0 0 7px #ff6c30;margin-right:4px}
-.hlr-deck-face{display:grid;grid-template-columns:minmax(72px,.64fr) minmax(0,1.36fr);gap:12px}
-.hlr-deck-tray{min-width:0;display:grid;place-items:center;align-content:center;gap:7px;padding:8px 4px;border:1px solid #060606;border-radius:6px;background:linear-gradient(150deg,#101010,#070707 65%,#191919);box-shadow:inset 0 2px 6px #000,0 1px 0 #fff2}
-.hlr-deck-tray span{font:600 8px/1 Inter,sans-serif;letter-spacing:.12em;color:#aca6a0;text-align:center}
-.hlr-deck-disc{width:clamp(43px,11vw,79px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#101011 0 7%,#868382 8% 11%,#252526 12% 15%,transparent 16%),repeating-radial-gradient(circle,transparent 0 1px,#ffffff13 2px 3px),conic-gradient(from 12deg,#b3a4a4,#484b60,#d2c0a7,#5c6868,#b3a4a4);box-shadow:0 0 0 1px #8d857e,2px 3px 8px #000}
-.hlr-deck.is-playing .hlr-deck-disc{animation:hlr-disc 2.4s linear infinite}@keyframes hlr-disc{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.hlr-deck.is-playing .hlr-deck-disc{animation:none}}
-.hlr-deck-panel{min-width:0}
-.hlr-deck-display{background:#180e07;border:1px solid #080605;border-radius:4px;padding:6px 8px 7px;box-shadow:inset 0 1px 6px #000;color:#ffbe75;font:600 10px/1.22 ui-monospace,Consolas,monospace}
-.hlr-deck-readout{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
-.hlr-deck #st-title{font-size:clamp(15px,4vw,21px);line-height:1.15;overflow-wrap:anywhere;margin:2px 0}
-.hlr-deck #st-bar{height:2px;background:#55351b;margin-top:5px}.hlr-deck #st-fill{display:block;width:0;height:100%;background:#ffab52}
-.hlr-deck-controls{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:5px;margin-top:5px}
-.hlr-deck .st-btn{display:grid;place-items:center;min-height:44px;padding:0;border:1px solid #070707;border-radius:4px;background:linear-gradient(#484642,#262524);box-shadow:inset 0 1px 0 #fff3,0 2px 1px #0008;color:#f5efdf;cursor:pointer}
-.hlr-deck .st-main{background:linear-gradient(#6e3829,#3c241a);color:#ffd8ae}
-.hlr-deck .st-btn:active{box-shadow:inset 0 2px 4px #0008;transform:translateY(1px)}
-.hlr-deck .st-btn:disabled{opacity:.45;cursor:default}
-.hlr-deck .st-btn svg{width:19px;height:19px}.hlr-deck .ic-pause,.hlr-deck.is-playing .ic-play{display:none}.hlr-deck.is-playing .ic-pause{display:block}
-.hlr-deck-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 9px;margin-top:8px;font-size:12px}
-.hlr-deck-bottom label{display:flex;align-items:center;gap:6px;min-width:0}
-.hlr-deck select{min-height:44px;max-width: min(188px,47vw);border:1px solid #69625d;border-radius:4px;background:#181716;color:#f2ebdd;padding:0 5px;font:inherit}
-.hlr-deck-bottom a{color:#ffbe75;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
-.hlr-deck :focus-visible{outline:2px solid #ffbe75;outline-offset:2px}
-.hlr-deck [hidden]{display:none!important}
-.hlr-deck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:420px){.hlr-deck-wrap{padding:38px 16px 46px}.hlr-deck{padding:10px}.hlr-deck-face{gap:7px}.hlr-deck-readout{font-size:9px}.hlr-deck-bottom{margin-top:5px}}
+.hlr-deck{position:relative;width:min(100%,304px);border-radius:30px;padding:17px clamp(11px,4vw,20px) 24px;border:1px solid #ede9e2;background:linear-gradient(155deg,#fffdf6 0,#eeece6 37%,#d2d0cc 100%);box-shadow:inset 0 0 0 3px #ffffff8f,inset -4px -4px 12px #2a272746,1px 3px 0 #98918d,5px 7px 0 #5b5551,6px 8px 0 #26201e,12px 16px 22px #000a,0 36px 46px #0009;color:#2f2b29;font-family:Inter,system-ui,sans-serif}
+.hlr-deck:before{content:"";position:absolute;top:-3px;left:21%;width:34px;height:4px;border-radius:3px 3px 0 0;background:#d8d3ce;box-shadow:inset 0 2px 0 #a29b96}
+.pod-mark{display:flex;justify-content:space-between;padding:0 6px 8px;line-height:1.2;font-size:9px;letter-spacing:.17em;font-weight:800;color:#575052}
+.pod-lcd{position:relative;border:6px solid #141418;border-radius:11px;padding:8px 9px 9px;box-shadow:0 0 0 1px #807773,0 2px 2px #fff9,inset 0 1px 8px #0004;background:linear-gradient(156deg,#f6fbff,#d8e2e8 57%,#bfd1df);color:#202d39;min-height:117px}
+.pod-lcd:after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(160deg,#fff8,transparent 39%);pointer-events:none}
+.pod-lcd-top,.pod-lcd-bottom{display:flex;justify-content:space-between;gap:6px;align-items:center;position:relative;z-index:1;font:700 9px/1.3 Inter,sans-serif;letter-spacing:.05em}
+.pod-lcd-top{border-bottom:1px solid #72839180;padding-bottom:5px;margin-bottom:8px}
+.pod-battery{display:inline-block;width:15px;height:7px;margin-left:3px;border:1px solid #435665;border-radius:1px;background:linear-gradient(90deg,#466077 80%,transparent 80%);vertical-align:middle}
+.pod-now{position:relative;z-index:1;display:grid;grid-template-columns:41px minmax(0,1fr);align-items:center;gap:7px;margin-bottom:7px}
+.pod-now img{display:block;width:41px;aspect-ratio:1;object-fit:cover;border-radius:2px;box-shadow:0 1px 3px #18212b80}
+.hlr-deck #st-title{overflow-wrap:anywhere;font-size:clamp(13px,4vw,16px);line-height:1.14;font-weight:800}
+.pod-credit{font-size:9px;line-height:1.4;margin-top:2px;color:#394957}
+.hlr-deck #st-bar{background:#93a6b5;height:5px;border-radius:4px;overflow:hidden;position:relative;z-index:1;margin-bottom:5px}
+.hlr-deck #st-fill{display:block;width:0;height:100%;background:#315a77}
+.pod-wheel{width:min(100%,189px);aspect-ratio:1;margin:19px auto 14px;position:relative;border-radius:50%;background:linear-gradient(145deg,#eeede9,#fffdfa 45%,#eae8e4);border:1px solid #9c9894;box-shadow:inset 0 2px 6px #34303338,0 1px 0 #fff9}
+.pod-wheel button{position:absolute;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#55505a;padding:0;font:800 10px/1 Inter,sans-serif;letter-spacing:.03em;border-radius:50%;cursor:pointer}
+.pod-wheel button:hover{background:#00000009}
+.pod-wheel button:active{background:#00000018}
+.pod-wheel button:focus-visible,.pod-select select:focus-visible{outline:2px solid #8f201f;outline-offset:1px}
+.pod-wheel svg{width:19px;height:19px}
+.pod-wheel .pod-menu{top:0;left:50%;transform:translateX(-50%)}
+.pod-wheel .pod-prev{top:50%;left:1px;transform:translateY(-50%)}
+.pod-wheel .pod-next{top:50%;right:1px;transform:translateY(-50%)}
+.pod-wheel .pod-play{bottom:0;left:50%;transform:translateX(-50%)}
+.pod-wheel .pod-center{width:35%;height:35%;inset:32.5%;border:1px solid #9c9996;background:linear-gradient(155deg,#f6f5f0,#d7d4d0);box-shadow:inset 0 1px 2px #fff9,0 2px 4px #0003}
+.pod-center:after{content:"";width:6px;height:6px;border-radius:50%;background:#908b87;box-shadow:0 1px 0 #fff9}
+.pod-wheel .ic-pause,.hlr-deck.is-playing .ic-play{display:none}.hlr-deck.is-playing .ic-pause{display:block}
+.pod-select{display:grid;gap:6px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pod-select select{display:block;width:100%;min-height:39px;padding:5px 7px;color:#352e2c;background:#fdfbf6;border:1px solid #a9a29d;border-radius:6px;font:600 13px Inter,sans-serif}
+.pod-stream{display:block;margin:10px 0 0;text-align:center;font:600 12px Inter,sans-serif;color:#702421;text-decoration:underline;text-underline-offset:3px}
+.hlr-deck-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){.hlr-deck-wrap{grid-template-columns:1fr;gap:20px}.hlr-deck-label{text-align:center}.hlr-deck-label h2{margin-bottom:9px}.pod-notice{margin:5px 0 0}.hlr-deck{width:min(100%,285px)}}
+
 </style>
 <style>
 :root{--osw:Oswald,Impact,sans-serif;--mono:"Courier Prime",monospace;--wg:#cfc7b8;--r2:#3a3a3a}
@@ -258,34 +266,34 @@ html{scroll-padding-block:88px}
 </section>
 <div class="torn" aria-hidden="true"></div>
 
-<!-- TRACKLIST REPLACEMENT: compact CD deck -->
-<section class="grain hlr-deck-section" aria-label="Album previews">
+<!-- LISTENING EXHIBIT: click-wheel pocket player -->
+<section class="grain hlr-deck-section" aria-labelledby="pod-heading">
  <div class="hlr-deck-wrap">
-  <div class="hlr-deck-label"><h2>Tracklist</h2><span>20 tracks · 30-second previews</span></div>
-  <div id="stereo" class="hlr-deck" role="region" aria-label="HLR compact disc player">
-   <div class="hlr-deck-brand"><span><i aria-hidden="true"></i> HLR AUDIO</span><span>CD PLAYER</span></div>
-   <div class="hlr-deck-face">
-    <div class="hlr-deck-tray" aria-hidden="true"><div class="hlr-deck-disc"></div><span>COMPACT DISC</span></div>
-    <div class="hlr-deck-panel">
-     <div class="hlr-deck-display">
-      <div class="hlr-deck-readout"><span>TRACK <b id="st-num">08</b></span><span id="st-time">0:00 / 0:30</span></div>
-      <div id="st-title">Deja Vu</div>
-      <div class="hlr-deck-readout"><span id="st-state">READY</span><span id="st-feat"></span><span id="st-badge" hidden>FEATURED</span></div>
-      <div id="st-bar" role="progressbar" aria-label="Preview progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="st-fill"></span></div>
-     </div>
-     <div class="hlr-deck-controls">
-<button type="button" class="st-btn" id="st-prev" aria-label="Previous track"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-<button type="button" class="st-btn st-main" id="st-play" aria-label="Play 30-second preview" aria-pressed="false"><svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
-<button type="button" class="st-btn" id="st-next" aria-label="Next track"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-</div>
-    </div>
+  <div class="hlr-deck-label">
+   <div class="pod-tag">Evidence 03 · HLR Audio</div>
+   <h2 id="pod-heading">Pocket player</h2>
+   <div class="pod-note">20 tracks. 30 seconds each.</div>
+   <p class="pod-notice">Pick a track, then press play.</p>
+  </div>
+  <div id="stereo" class="hlr-deck" role="region" aria-label="HLR click-wheel music player" data-player-version="click-wheel-1">
+   <div class="pod-mark"><span>HLR AUDIO</span><span>VOL. 01</span></div>
+   <div class="pod-lcd" aria-label="Now playing">
+    <div class="pod-lcd-top"><span>Now Playing</span><span>TRACK <b id="st-num">08</b> <i class="pod-battery" aria-hidden="true"></i></span></div>
+    <div class="pod-now"><img src="/assets/hlr-missing-years/cover-thumb.webp" alt="" width="41" height="41"><div><div id="st-title">Deja Vu</div><div class="pod-credit">Mark Allen <span id="st-feat"></span></div></div></div>
+    <div id="st-bar" role="progressbar" aria-label="Preview progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="st-fill"></span></div>
+    <div class="pod-lcd-bottom"><span id="st-state">READY</span><span id="st-badge" hidden>FEATURED</span><span id="st-time">0:00 / 0:30</span></div>
    </div>
-   <div class="hlr-deck-bottom">
-    <label for="st-select">Track <select id="st-select"></select></label>
-    <a id="st-full" href="https://open.spotify.com/track/1a3CdT9SyRj6fyKlawj6BE">Full song on Spotify ↗</a>
-    <span id="st-full-na" hidden></span>
+   <div class="pod-wheel" aria-label="Click wheel">
+    <button type="button" class="pod-menu" id="st-menu" aria-label="Choose a track">MENU</button>
+    <button type="button" class="pod-prev" id="st-prev" aria-label="Previous track"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button type="button" class="pod-next" id="st-next" aria-label="Next track"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <button type="button" class="pod-center" id="st-center" aria-label="Play or pause"></button>
+    <button type="button" class="pod-play" id="st-play" aria-label="Play 30-second preview" aria-pressed="false"><svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
    </div>
+   <label class="pod-select" for="st-select">Track list <select id="st-select"></select></label>
+   <a class="pod-stream" id="st-full" href="https://open.spotify.com/track/1a3CdT9SyRj6fyKlawj6BE">Full song on Spotify ↗</a>
    <span id="st-msg" class="hlr-deck-sr" role="status"></span>
+   <noscript><a class="pod-stream" href="/start/">Listen to the album</a></noscript>
   </div>
  </div>
 </section>
@@ -422,7 +430,7 @@ window.HLR_TRACKS = [
   var el = {
     num: $('st-num'), state: $('st-state'), time: $('st-time'), title: $('st-title'), feat: $('st-feat'),
     badge: $('st-badge'), bar: $('st-bar'), fill: $('st-fill'), play: $('st-play'), prev: $('st-prev'),
-    next: $('st-next'), select: $('st-select'), msg: $('st-msg'), full: $('st-full'), na: $('st-full-na')
+    next: $('st-next'), select: $('st-select'), msg: $('st-msg'), full: $('st-full'), menu: $('st-menu'), center: $('st-center')
   };
   var audio = document.createElement('audio');
   audio.preload = 'metadata'; // reads length only; never autoplays
@@ -433,6 +441,9 @@ window.HLR_TRACKS = [
   var idx = featured < 0 ? 0 : featured;
   var broken = {};   // index -> true when the file failed to load
   var ended = false;
+  var notice = root.parentElement.querySelector('.pod-notice');
+  var albumLink = 'https://open.spotify.com/album/117U2xbXj8zQxjXgxv13WI';
+  function clipUrl(track, retry) { return track.preview + '?v=wheel1' + (retry ? '&retry=' + Date.now() : ''); }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function clock(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + pad(s % 60); }
@@ -456,18 +467,21 @@ window.HLR_TRACKS = [
     el.title.textContent = t.title;
     el.feat.textContent = t.feat ? 'feat. ' + t.feat : '';
     el.badge.hidden = t.n !== window.HLR_FEATURED;
-    el.state.textContent = !ok ? (broken[idx] ? 'FILE MISSING' : 'NO PREVIEW YET') : playing ? 'PLAYING' : ended ? 'END' : pos > 0 ? 'PAUSED' : 'READY';
+    el.state.textContent = !ok ? (broken[idx] ? 'TAP TO RETRY' : 'NO PREVIEW YET') : playing ? 'PLAYING' : ended ? 'END' : pos > 0 ? 'PAUSED' : 'READY';
     el.time.textContent = clock(pos) + ' / ' + clock(cap());
     el.fill.style.width = (pos / cap() * 100) + '%';
     el.bar.setAttribute('aria-valuemax', String(Math.round(cap())));
     el.bar.setAttribute('aria-valuenow', String(Math.round(pos)));
     el.bar.setAttribute('aria-valuetext', Math.round(pos) + ' of ' + Math.round(cap()) + ' seconds');
-    el.play.disabled = !ok;
-    el.play.setAttribute('aria-label', !ok ? 'No preview available for ' + t.title : (playing ? 'Pause preview' : 'Play 30-second preview of ' + t.title));
+    el.play.disabled = !t.preview;
+    el.center.disabled = !t.preview;
+    el.play.setAttribute('aria-label', !ok ? (broken[idx] ? 'Retry ' + t.title : 'No preview available for ' + t.title) : (playing ? 'Pause preview' : 'Play 30-second preview of ' + t.title));
     el.play.setAttribute('aria-pressed', playing ? 'true' : 'false');
     el.select.value = String(idx);
-    if (t.spotify) { el.full.href = t.spotify; el.full.setAttribute('aria-label', 'Listen to the full track, ' + t.title + ', on Spotify'); el.full.hidden = false; el.na.hidden = true; }
-    else { el.full.hidden = true; el.na.hidden = false; }
+    el.full.href = t.spotify || albumLink;
+    el.full.textContent = t.spotify ? 'Full song on Spotify ↗' : 'Full album on Spotify ↗';
+    el.full.setAttribute('aria-label', t.spotify ? 'Listen to the full track, ' + t.title + ', on Spotify' : 'Listen to the full album on Spotify');
+    notice.textContent = broken[idx] ? 'Could not load the clip. Press play to retry.' : 'Pick a track, then press play.';
   }
 
   function load(i, autoplay) {
@@ -475,17 +489,28 @@ window.HLR_TRACKS = [
     ended = false;
     idx = (i + tracks.length) % tracks.length;
     var t = tracks[idx];
-    if (hasPreview(idx)) { audio.src = t.preview; } else { audio.removeAttribute('src'); audio.load(); }
+    delete broken[idx];
+    if (t.preview) { audio.src = clipUrl(t, false); } else { audio.removeAttribute('src'); audio.load(); }
     render();
     say('Track ' + pad(t.n) + ', ' + t.title.replace(/\.$/, '') + '.' + (hasPreview(idx) ? '' : ' Preview not available yet.'));
     if (autoplay && hasPreview(idx)) play();
   }
 
   function play() {
-    if (!hasPreview(idx)) return;
+    var track = tracks[idx];
+    if (!track.preview) return;
+    if (broken[idx] || audio.error) {
+      delete broken[idx];
+      audio.src = clipUrl(track, true);
+    }
     if (ended || audio.currentTime >= cap()) { try { audio.currentTime = 0; } catch (e) {} ended = false; }
     var p = audio.play();
-    if (p && p.catch) p.catch(function () { if (!broken[idx]) say('This preview could not start. Tap play to try again.'); render(); });
+    if (p && p.catch) p.catch(function (err) {
+      if (tracks[idx] !== track || err.name === 'AbortError') return;
+      say('This preview could not start. Press play to try again.');
+      render();
+      notice.textContent = 'Could not start playback. Press play to retry.';
+    });
   }
 
   function stopAtEnd() {
@@ -495,7 +520,16 @@ window.HLR_TRACKS = [
     say('End of the preview. Play it again or pick another track.');
   }
 
-  el.play.addEventListener('click', function () { if (audio.paused) play(); else audio.pause(); });
+  function togglePlay() { if (audio.paused) play(); else audio.pause(); }
+  el.play.addEventListener('click', togglePlay);
+  el.center.addEventListener('click', togglePlay);
+  el.menu.addEventListener('click', function () {
+    var select = el.select;
+    select.focus();
+    if (typeof select.showPicker === 'function') {
+      try { select.showPicker(); } catch (_) { /* keyboard-focus fallback */ }
+    }
+  });
   el.prev.addEventListener('click', function () { load(idx - 1, !audio.paused); });
   el.next.addEventListener('click', function () { load(idx + 1, !audio.paused); });
   el.select.addEventListener('change', function () { load(parseInt(el.select.value, 10), !audio.paused); });

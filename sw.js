@@ -36,8 +36,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Keep album previews out of the installed app cache. Audio may make
+  // Range requests; replying with a cached full file or cached 404 can break playback.
+  if (url.pathname.startsWith('/assets/hlr-lyric-home/') && url.pathname.endsWith('.mp3')) return;
+
   if (request.mode === 'navigate') {
+    const home = url.pathname === '/' || url.pathname === '/index.html';
     event.respondWith(
+      home ? fetch(request, {cache: 'reload'})
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('/app/'))) :
       fetch(request)
         .then((response) => {
           const copy = response.clone();

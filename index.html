@@ -151,26 +151,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #F2EBDD;outline-offset:3p
 #stereo,#pod-heading{scroll-margin-top:clamp(90px,12vw,135px)}
 @media(max-width:650px){.hlr-deck-wrap{padding-inline:clamp(20px,5.75vw,32px);gap:17px}.hlr-deck-label h2{margin:14px 0 16px}.hlr-deck-label h2 span{margin:auto}.hlr-deck-label .pod-note{margin-inline:auto}.pod-ink-arrow{display:none}.pod-sleeve{padding:18px 8px 21px}.pod-sleeve:before{inset:4px 4px;transform:rotate(1.6deg)}}
 
-/* Behind the cover: typeset clippings, not altered album art. */
-.hero-press-board{min-width:0;width:min(100%,510px);margin:0;justify-self:center;scroll-margin-top:120px;position:relative}
-.hero-press-stamp{display:inline-flex;min-height:44px;align-items:center;gap:6px;padding:3px 10px;position:relative;z-index:2;margin:0 0 7px 2%;transform:rotate(-4deg);background:#241919;color:#ffc5b6;border:2px solid #c06960;font:700 14px/1.1 'Courier Prime',monospace;letter-spacing:.13em;text-transform:uppercase;text-decoration:none}
-.hero-press-stamp:hover,.hero-press-stamp:focus-visible{background:#512421;color:#fff7e4}
-.hero-clipping-stage{position:relative;isolation:isolate;display:grid;place-items:center;padding:clamp(63px,6.2vw,87px) clamp(18px,3.5vw,50px) clamp(58px,6vw,84px)}
-.hero-clipping-pile{position:absolute;inset:0;margin:0;padding:0;list-style:none;z-index:-1;pointer-events:none}
-.hero-clipping{position:absolute;isolation:isolate;width:55%;height:67%;padding:clamp(8px,1.3vw,14px) clamp(9px,1.7vw,18px);color:#272019;display:flex;flex-direction:column;gap:3px;text-align:left;background:repeating-linear-gradient(0deg,#533a1b22 0 1px,transparent 1px 6px) center 58%/86% 36% no-repeat,linear-gradient(145deg,#f9e9c1,#cdb98e);border:1px solid #b49b76;box-shadow:0 7px 15px #0009,inset 0 0 15px #71533539;clip-path:polygon(0 1%,98% 0,99% 5%,98% 23%,100% 30%,99% 47%,100% 60%,99% 78%,100% 98%,86% 100%,73% 98%,57% 100%,41% 99%,26% 100%,16% 99%,1% 100%,0 75%,1% 50%,0 25%)}
-.hero-clipping b{font:800 clamp(16px,2.1vw,30px)/1.04 Georgia,serif;white-space:nowrap;letter-spacing:-.055em}
-.hero-clipping span{font:700 clamp(7px,1.45vw,9px)/1.25 'Courier Prime',monospace;color:#5d342a;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-.hero-clipping b:after{content:"";height:3px;display:block;border-block:1px solid currentColor;margin:4px 0 0;opacity:.55}
-.hero-clipping.clip-a{top:1%;left:1%;transform:rotate(-6deg);background-color:#f5e0bb}
-.hero-clipping.clip-b{right:1%;top:0;transform:rotate(6deg);text-align:right}
-.hero-clipping.clip-c{bottom:0;left:3%;transform:rotate(4deg);justify-content:flex-end;z-index:-1}
-.hero-clipping.clip-d{right:2%;bottom:0;transform:rotate(-5deg);text-align:right;justify-content:flex-end;z-index:-1}
-.hero-press-cover{position:relative;width:100%;max-width:460px}
-.hero-press-cover .tape{z-index:1}
-.hero-press-caption{color:#dfc9b4;margin:9px 0 0;text-align:center;font:600 12px/1.45 Inter,system-ui,sans-serif}
-.hero-press-caption a{color:#ffe5d1;text-underline-offset:3px}.hero-press-caption a:hover{color:#fff}
-@media(max-width:650px){.hero-press-board{width:min(100%,390px)}.hero-clipping-stage{padding:62px 25px 59px}.hero-clipping.clip-a{transform:rotate(-5deg)}.hero-clipping.clip-b{transform:rotate(5deg)}.hero-clipping.clip-c{transform:rotate(3deg)}.hero-clipping.clip-d{transform:rotate(-4deg)}}
-
+/* Original distributor artwork, printed on one paper behind the cover. */
+.hero-press-board{margin:0;position:relative;width:min(100%,510px);justify-self:center;scroll-margin-top:120px}
+.hero-press-sheet{position:absolute;inset:4% 0 33px;z-index:-1;transform:rotate(-5deg);border:1px solid #b59b72;clip-path:polygon(0 1%,99% 0,98% 18%,100% 29%,99% 61%,100% 94%,97% 99%,87% 98%,76% 100%,65% 99%,48% 100%,34% 98%,17% 100%,0 99%,1% 70%,0 46%,1% 22%);background:repeating-linear-gradient(0deg,#624e2835 0 1px,transparent 1px 6px) center/90% 90% no-repeat,linear-gradient(135deg,#ecddba,#bca47f)}
+.hero-press-stage{position:relative;isolation:isolate;display:grid;justify-items:center;padding:13px clamp(10px,3vw,30px) 0}
+.hero-press-cover{width:89%;max-width:420px;position:relative;z-index:1}
+.hero-press-cover .tape{z-index:2}
+.hero-pr-plate{position:relative;z-index:2;display:block;width:min(100%,430px);margin:11px auto 0;padding:8px;background:#161519;border:1px solid #9e8763;border-radius:3px;box-shadow:0 10px 16px #0006}
+.hero-pr-plate img{display:block;width:100%;height:auto}
+.hero-pr-plate:focus-visible{outline:2px solid #ffddb4;outline-offset:5px}
+.hero-press-caption{max-width:51ch;margin:10px auto 0;text-align:center;color:#ead9c8;font:600 12px/1.45 Inter,sans-serif}
+.hero-press-caption a{color:#ffe5c8;text-underline-offset:3px}
 </style>
 <style>
 :root{--osw:Oswald,Impact,sans-serif;--mono:"Courier Prime",monospace;--wg:#cfc7b8;--r2:#3a3a3a}
@@ -237,17 +228,12 @@ html{scroll-padding-block:88px}
 </div>
 </div>
 <figure class="hero-press-board" id="as-seen-on">
-<a class="hero-press-stamp" href="/press/#verified-online-press-placements">As Seen On <span aria-hidden="true">↗</span></a>
-<div class="hero-clipping-stage">
- <ul class="hero-clipping-pile" aria-label="Websites that published the HLR press release">
-  <li class="hero-clipping clip-a"><span>Website press release</span><b>FOX 54</b></li>
-  <li class="hero-clipping clip-b"><span>Website press release</span><b>KTBS 3</b></li>
-  <li class="hero-clipping clip-c"><b>WBOC</b><span>Website press release</span></li>
-  <li class="hero-clipping clip-d"><b>KWWL</b><span>Website press release</span></li>
- </ul>
- <div class="hero-press-cover"><span class="tape" aria-hidden="true" style="top: -12px; left: 38%; transform: rotate(-4deg)"></span><img src="/assets/hlr-lyric-home/notebook-7e9c8392b21e.jpg" alt="Born 2 Be A Legend album cover by Mark Allen" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transform: rotate(2deg); box-shadow: 0 28px 56px rgba(0,0,0,0.65)"></div>
-</div>
-<figcaption class="hero-press-caption">October 2026 press release · <a href="/press/#verified-online-press-placements">See the online placements</a></figcaption>
+ <div class="hero-press-stage">
+  <div class="hero-press-sheet" aria-hidden="true"></div>
+  <div class="hero-press-cover"><span class="tape" aria-hidden="true" style="top:-12px;left:38%;transform:rotate(-4deg)"></span><img src="/assets/hlr-lyric-home/notebook-7e9c8392b21e.jpg" alt="Born 2 Be A Legend album cover by Mark Allen" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transform: rotate(2deg); box-shadow: 0 28px 56px rgba(0,0,0,0.65)"></div>
+  <a class="hero-pr-plate" href="/press/#verified-online-press-placements" aria-describedby="pr-badge-note"><img src="/assets/buzzblast-as-seen-on-badge.png" width="937" height="309" alt="Original BuzzBlastPR As Seen On badge; see documented website placements"></a>
+ </div>
+ <figcaption class="hero-press-caption" id="pr-badge-note">Badge supplied by BuzzBlastPR. <a href="/press/#verified-online-press-placements">See the online press-release placements</a>. Not TV coverage or endorsement.</figcaption>
 </figure>
 </div>
 </section>

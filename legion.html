@@ -47,7 +47,23 @@ async function load(){
  if(!user||!staff)return;const version=++epoch,uid=user.id,owner=staff.role==='owner';$('refresh').disabled=true;$('fresh').textContent='Refreshing HQ records…';
  const task=db.from('hq_tasks').select('title,description,assignee_name,department,status,priority,due_at,approval_required').order('created_at',{ascending:false}).limit(100);
  const queries={tasks:owner?task:task.eq('assignee_user_id',uid),alerts:db.from('hq_alerts').select('title,body,priority,status,created_at').eq('recipient_user_id',uid).order('created_at',{ascending:false}).limit(30),metrics:db.from('hq_kpis').select('metric,value,period,snapshot_date,notes').eq('source','HLR LEGION').order('snapshot_date',{ascending:false}).limit(50),directory:db.from('legion_directory').select('id,department,role_name').order('id'),requests:db.from('legion_requests').select('id,requester_id,agent_id,brief,status,created_at').order('created_at',{ascending:false}).limit(100),opportunities:db.from('hq_opportunities').select('title,opportunity_type,stage,deadline,next_action,source').order('updated_at',{ascending:false}).limit(50),projects:db.from('hq_projects').select('title,description,department,status,progress_percent,due_date').order('updated_at',{ascending:false}).limit(50)};
- queries.rights=db.from('hq_rights').select('id,title,artist,isrc,iswc,upc,track_number,recording_version,duration_seconds,duration_source,copyright_status,ascap_status,mlc_status,soundexchange_status,clearance_flag,one_stop_status,master_owner,publisher,writers,master_split,publishing_split,master_split_source,lyrics_text,lyrics_source,notes,updated_at').order('title').limit(1000);
+ queries.rights=(async()=>{
+   const rows=[],seen=new Set();
+   let total=null;
+   do {
+     const page=await db.from('hq_rights').select('id,title,artist,isrc,iswc,upc,track_number,recording_version,duration_seconds,duration_source,copyright_status,ascap_status,mlc_status,soundexchange_status,clearance_flag,one_stop_status,master_owner,publisher,writers,master_split,publishing_split,master_split_source,lyrics_text,lyrics_source,notes,updated_at',{count:'exact'})
+       .order('title').order('id').range(rows.length,rows.length+499);
+     if(version!==epoch||page.error)return {error:true};
+     if(total===null)total=page.count;
+     if(!Number.isInteger(total)||total!==page.count||(!page.data?.length&&rows.length<total))return {error:true};
+     for(const record of page.data){
+       if(seen.has(record.id))return {error:true};
+       seen.add(record.id);
+       rows.push(record);
+     }
+   }while(rows.length<total);
+   return {data:rows};
+ })();
  try{const entries=await Promise.all(Object.entries(queries).map(async ([k,q])=>[k,await q]));if(version!==epoch)return;cache={};let errors=[];for(const [k,v] of entries){cache[k]=arr(v.data);if(v.error)errors.push(k+' unavailable');} $('errors').textContent=errors.join(' · ');$('fresh').textContent='Refreshed '+new Date().toLocaleTimeString();render();}
  catch(e){if(version===epoch)$('errors').textContent='Refresh failed. Try again; no records were changed.'}finally{if(version===epoch)$('refresh').disabled=false}
 }
@@ -241,7 +257,7 @@ let socialEpoch=0;
 async function loadSocialDesk(){const token=++socialEpoch,uid=user?.id;$('socialList').replaceChildren();if(!user||staff?.role!=='owner'){$('socialStatus').textContent='CEO authorization required.';return}
  $('socialStatus').textContent='Loading proposed and approved content…';const result=await db.from('legion_social_queue').select('id,platform,account_ref,publish_at,caption,rationale,state,approved_at,receipt').order('publish_at',{ascending:true}).limit(100);if(!user||user.id!==uid||token!==socialEpoch)return;if(result.error){$('socialStatus').textContent='Social queue unavailable.';return}
  const rows=arr(result.data);$('socialStatus').textContent=rows.filter(r=>r.state==='proposed').length+' proposals awaiting approval. '+rows.filter(r=>r.state==='approved').length+' approved and awaiting operator.';
- list('socialList',rows,(p,r)=>{const box=card(p,r.platform+' · '+new Date(r.publish_at).toLocaleString('en-US',{timeZone:'America/Chicago'})+' CT',r.caption,[r.state,'Text only']);box.append(el('p','Destination: '+r.account_ref+' · '+r.rationale,'muted'));if(r.receipt)box.append(el('p',r.receipt));if(r.state==='proposed'||r.state==='approved'){const bar=el('div',undefined,'bar');for(const [name,state] of (r.state==='proposed'?[['Approve exact post and time','approved'],['Reject proposal','rejected']]:[['Withdraw approval','rejected']])){const b=el('button',name,state==='approved'?'primary':undefined);b.onclick=async()=>{if(!user||user.id!==uid||token!==socialEpoch||staff?.role!=='owner')return;if(state==='approved'&&!(Date.parse(r.publish_at)>Date.now())){$('socialStatus').textContent='A future publishing time is required.';return}
+ list('socialList',rows,(p,r)=>{const box=card(p,r.platform+' · '+new Date(r.publish_at).toLocaleString('en-US',{timeZone:'America/Chicago'})+' CT',r.caption,[r.state,'Text only']);box.append(el('p','Destination: '+r.account_ref+' · '+r.rationale,'muted'));if(r.receipt)box.append(el('p',r.receipt));if(r.state==='proposed'||r.state==='approved'){const bar=el('div',undefined,'bar');for(const [name,state] of (r.state==='proposed'?[['Approve exact post and time','approved'],['Reject proposal','rejected']]:[['Withdraw approval','rejected']])){const b=el('button',name,state==='approved'?'primary':undefined);b.onclick=async()=>{if(!user||user.id!==uid||token!==socialEpoch||staff?.role!=='owner')return;if(state==='approved'&&!(Date.parse(r.publish_at)>Date.now()+7200000)){$('socialStatus').textContent='Schedule more than two hours ahead for approval.';return}
  b.disabled=true;
  let decision=db.from('legion_social_queue').update({state}).eq('id',r.id).eq('state',r.state);
  if(state==='approved'){

@@ -11,14 +11,14 @@ const createClient=()=>({
  from(table){
  const data={
  staff_profiles:{active:true,role:window.role,display_name:'Private name'},
- hq_rights:[{id:1,title:'Café 春',duration_seconds:127}],
+ hq_rights:Array.from({length:1005},(_,i)=>({id:i,title:i===1004?'Café 春':'Fixture '+i,duration_seconds:127})),
  legion_runtime_control:{outbound_paused:true},
  legion_social_queue:[{id:2,platform:'Facebook',account_ref:'example',caption:'Test',publish_at:'2099-01-01T12:00:00Z',state:'proposed'}]
  }[table]??[];
- let write=false;
+ let write=false,rows=data;
  const chain=new Proxy({}, {get(_,key){
- if(key==='then')return resolve=>resolve({data:write?null:data});
- return (...args)=>{if(key==='update')write=true;if(write&&key==='eq')window.filters.push(args[0]);return chain}
+ if(key==='then')return resolve=>resolve({data:write?null:rows,count:data.length});
+ return (...args)=>{if(key==='range')rows=data.slice(args[0],args[1]+1);if(key==='update')write=true;if(write&&key==='eq')window.filters.push(args[0]);return chain}
  }});
  return chain;
  }});

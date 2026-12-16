@@ -1,6 +1,6 @@
 # LEGION v15 staging handoff
 
-The review branch is based on 7581638. No deployment, merge, PR, production write, live post or external worker run. The existing HQ and LEGION HTML still target production. Do not use those pages for staging writes.
+The review branch is based on 7581638. The only approved production change was the SQL migration below. No app deployment, merge, PR, live post or external worker run. The existing HQ and LEGION HTML still target production. Do not use those pages for staging writes.
 
 ## Isolated Supabase project
 
@@ -16,7 +16,11 @@ Project legion-v15-staging (wfuxbxidjmfwrkmifwwo), us-east-2. Supabase quoted $0
 
 Hosted staging and local SQL checks passed for staff mission creation, six assignments, draft resume, second staff isolation, owner review, memory approval, dispatch, duplicate rejection, short lead rejection, owner approval, paused claim rejection, immutable content and audit protection. After rollback the hosted project retained 1,005 recordings, zero missions, zero dispatches, zero social decisions and a paused runtime. Local-only claim, duplicate and receipt tests passed. Mocked owner, producer and guest browser checks passed, including finding the final recording across three pages. The vault now loads ordered batches of 500 with count and duplicate checks. It still holds all lyrics in browser memory. Move search and detail retrieval server-side if volume grows.
 
-## Production social queue migration (not applied)
+## Production social queue migration applied 2026-12-16 UTC
+
+Applied the complete sql/legion_social_queue_guards.sql from 1af2aa7 once to frkzkgmmcfexudikcdef. Supabase reported success without forwarding NOTICE text. No matching notices appeared in the available PostgreSQL logs. Preflight found zero blank open destinations and no approved rows. The first-run DROP TRIGGER IF EXISTS can emit a benign missing-trigger notice because legion_social_check was absent beforehand.
+
+Read-only verification returned legion_social_check, legion_social_guard and legion_social_pause in that order. Counts remained two proposed and one rejected. No posts were changed or tested in production. No rollback was needed.
 
 sql/legion_social_queue_guards.sql brings the staging-only queue checks to production, without the staging pause constraint. The production schema export showed these were missing there:
 
@@ -29,11 +33,11 @@ The trigger is named legion_social_check so it runs before legion_social_guard s
 
 To test it, load staging/schema.sql and staging/seed.sql without staging/guard.sql into a disposable PostgreSQL. Create the anon, authenticated and service_role roles and the auth stubs from tests/legion_local.sh first. Then run psql -f tests/legion_social_guards.sql from the tests folder. It passed on PostgreSQL 16. Without the migration it fails at its first check. staging/check.sql and the claim simulation in tests/legion_local.sh also pass with this migration in place of guard.sql.
 
-Before applying it to production, confirm with the worker source that the operator only changes state (and the receipt when leaving "claimed"), and only inserts plain proposals. Otherwise the operator's writes will be refused. Apply through the normal release process, never as part of this review.
+Future operators must insert only plain proposals and change only state, with a receipt when leaving claimed. All eight scheduled jobs were reviewed and none writes the social queue.
 
 ## Still open for Claude
 
-1. Obtain the actual Ollama worker source and model configuration. Verify local generation, timeouts, restart, duplicate handling and returned draft persistence with no real provider access. No worker was present in the checkout.
+1. Build the drafting-only worker in legion-worker against staging. Respect pause, keep credentials in a local ignored .env and leave posting disabled pending separate approval.
 2. Prepare a staging-only frontend using the staging URL and publishable key for both HQ and LEGION. Create temporary sign-in accounts through an approved secure channel. Test HQ session sharing, account switching during pending requests, inactive staff and direct links. Database role checks do not cover Auth or PostgREST. The subset covers LEGION, not every HQ module.
 3. Test concurrent operator claims and receipt reconciliation in an isolated provider simulator. Keep hosted staging locked. Do not promote the staging-only pause constraint to production.
 4. Remove or replace the rejected Supabase token in the hustle-legend-records Codex environment settings. The connected Supabase integration worked independently. No token was required in the repository.

@@ -16,6 +16,21 @@ Project legion-v15-staging (wfuxbxidjmfwrkmifwwo), us-east-2. Supabase quoted $0
 
 Hosted staging and local SQL checks passed for staff mission creation, six assignments, draft resume, second staff isolation, owner review, memory approval, dispatch, duplicate rejection, short lead rejection, owner approval, paused claim rejection, immutable content and audit protection. After rollback the hosted project retained 1,005 recordings, zero missions, zero dispatches, zero social decisions and a paused runtime. Local-only claim, duplicate and receipt tests passed. Mocked owner, producer and guest browser checks passed, including finding the final recording across three pages. The vault now loads ordered batches of 500 with count and duplicate checks. It still holds all lyrics in browser memory. Move search and detail retrieval server-side if volume grows.
 
+## Production social queue migration (not applied)
+
+sql/legion_social_queue_guards.sql brings the staging-only queue checks to production, without the staging pause constraint. The production schema export showed these were missing there:
+
+- Inserts from any role, the service role included, must be fresh proposals with a destination.
+- approved_by, approved_at, claimed_at, id and created_at cannot be written directly. A receipt can only be written while a post leaves "claimed".
+- A claim fails if the approver is no longer an active owner.
+- Approval and claim need a destination. Rejection does not, so legacy blank rows can still be cleared.
+
+The trigger is named legion_social_check so it runs before legion_social_guard stamps the approval fields. The migration reports stuck rows as notices before it changes anything, and it can be re-run.
+
+To test it, load staging/schema.sql and staging/seed.sql without staging/guard.sql into a disposable PostgreSQL. Create the anon, authenticated and service_role roles and the auth stubs from tests/legion_local.sh first. Then run psql -f tests/legion_social_guards.sql from the tests folder. It passed on PostgreSQL 16. Without the migration it fails at its first check. staging/check.sql and the claim simulation in tests/legion_local.sh also pass with this migration in place of guard.sql.
+
+Before applying it to production, confirm with the worker source that the operator only changes state (and the receipt when leaving "claimed"), and only inserts plain proposals. Otherwise the operator's writes will be refused. Apply through the normal release process, never as part of this review.
+
 ## Still open for Claude
 
 1. Obtain the actual Ollama worker source and model configuration. Verify local generation, timeouts, restart, duplicate handling and returned draft persistence with no real provider access. No worker was present in the checkout.

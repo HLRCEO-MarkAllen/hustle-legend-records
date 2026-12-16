@@ -35,9 +35,15 @@ To test it, load staging/schema.sql and staging/seed.sql without staging/guard.s
 
 Future operators must insert only plain proposals and change only state, with a receipt when leaving claimed. All eight scheduled jobs were reviewed and none writes the social queue.
 
+## Drafting worker staging test
+
+2026-12-16 UTC · legion-worker 4ba5a50 · staging wfuxbxidjmfwrkmifwwo only. All 18 tests passed with explicit discovery against disposable PostgreSQL 17. Default discovery ran zero. Role SQL and password setup succeeded. Grants and approved-only policies were verified from catalog metadata. SQL editor role switching failed with 42501. Session pooler connections closed before authentication on port 5432. Hosted dry run, save, repeat and target refusal remain unverified. NOLOGIN was confirmed and LOGIN restored, but the connection failure was identical in both modes. Both synthetic jobs remain unchanged with null drafts, approved fd4828e0-b969-41d4-aaf4-5264f3391c01 and proposed fd4828e0-b969-41d4-aaf4-5264f3391c02.
+
+A separate disposable local staging replica with Ollama llama3.2:3b passed dry run, approved-only save, repeat, target refusal and NOLOGIN recovery. The saved memo reported the correct 60-stream increase but omitted 25% growth and wrongly claimed listener counts were needed for saves per stream (5% then 4%). Require human review. No worker code or hosted social records changed.
+
 ## Still open for Claude
 
-1. Build the drafting-only worker in legion-worker against staging. Respect pause, keep credentials in a local ignored .env and leave posting disabled pending separate approval.
+1. Verify the Session pooler hostname in staging and rerun from a host with PostgreSQL access on port 5432. Keep the worker drafting-only and credentials local.
 2. Prepare a staging-only frontend using the staging URL and publishable key for both HQ and LEGION. Create temporary sign-in accounts through an approved secure channel. Test HQ session sharing, account switching during pending requests, inactive staff and direct links. Database role checks do not cover Auth or PostgREST. The subset covers LEGION, not every HQ module.
 3. Test concurrent operator claims and receipt reconciliation in an isolated provider simulator. Keep hosted staging locked. Do not promote the staging-only pause constraint to production.
 4. Remove or replace the rejected Supabase token in the hustle-legend-records Codex environment settings. The connected Supabase integration worked independently. No token was required in the repository.

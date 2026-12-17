@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="hlr-staff" data-staff="hq">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -149,13 +149,13 @@ th{color:#8d8da0;font-weight:700}
  .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 </style>
-<style>.rvbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}.rvbar label{flex:1;min-width:200px}.rvbar input{display:block;width:100%;box-sizing:border-box;margin-top:6px}.rvmuted{font-size:13px;color:var(--muted,#a4a8b5)}.rvmatches{display:grid;gap:8px}.rvmatch{width:100%;text-align:left;padding:12px;border:1px solid #7775;border-radius:8px;color:inherit;background:transparent;cursor:pointer}.rvmatch[aria-pressed=true]{border-color:#c9a567}.rvdetail{padding:18px;margin-top:16px;border:1px solid #7775;border-radius:12px}.rvdetail[hidden]{display:none!important}.rvhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.rvhead h2{margin:0}.rvtime{font-size:28px;font-weight:700;color:#c9a567}.rvgroup{margin:18px 0}.rvgroup h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em}.rvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.rvfield{padding:10px;border:1px solid #7774;border-radius:7px;min-width:0;overflow-wrap:anywhere}.rvfield small{display:block;color:var(--muted,#a4a8b5);margin-bottom:5px}.rvfield div{white-space:pre-wrap}</style></head>
+<style>.rvbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}.rvbar label{flex:1;min-width:200px}.rvbar input{display:block;width:100%;box-sizing:border-box;margin-top:6px}.rvmuted{font-size:13px;color:var(--muted,#a4a8b5)}.rvmatches{display:grid;gap:8px}.rvmatch{width:100%;text-align:left;padding:12px;border:1px solid #7775;border-radius:8px;color:inherit;background:transparent;cursor:pointer}.rvmatch[aria-pressed=true]{border-color:#c9a567}.rvdetail{padding:18px;margin-top:16px;border:1px solid #7775;border-radius:12px}.rvdetail[hidden]{display:none!important}.rvhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.rvhead h2{margin:0}.rvtime{font-size:28px;font-weight:700;color:#c9a567}.rvgroup{margin:18px 0}.rvgroup h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em}.rvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.rvfield{padding:10px;border:1px solid #7774;border-radius:7px;min-width:0;overflow-wrap:anywhere}.rvfield small{display:block;color:var(--muted,#a4a8b5);margin-bottom:5px}.rvfield div{white-space:pre-wrap}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Courier+Prime:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/hlr-staff/staff-theme.css?v=1"></head>
 <body>
 <div id="authView" class="loginwrap">
   <div class="card login">
     <div class="brand" style="margin-bottom:18px"><div class="logo">HLR</div><div><span>HUSTLE LEGEND RECORDS</span><small>HQ COMMAND CENTER</small></div></div>
     <h1>HLR HQ</h1>
-    <p>Private operations hub for the Hustle Legend Records team.</p><p><a class="btn" href="/team/workspace/">Open shared team workspace</a></p>
+    <p>Private operations hub for the Hustle Legend Records team. Signing in opens LEGION, the HLR command center.</p><p><a class="btn" href="/team/workspace/">Open shared team workspace</a></p>
     <div id="loginControls" class="stack">
       <input id="email" type="email" placeholder="Email" autocomplete="email"/>
       <input id="password" type="password" placeholder="Password" autocomplete="current-password"/>
@@ -210,7 +210,7 @@ th{color:#8d8da0;font-weight:700}
   <div class="topbar">
     <div class="brand"><div class="logo">HLR</div><div><span>HLR HQ</span><small>HUSTLE LEGEND RECORDS</small></div></div>
     <div class="top-actions">
-      <span class="pill" id="rolePill">Staff</span>
+      <a class="iconbtn" href="/legion.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px" title="LEGION is the HLR command center">◇ Open LEGION</a> <span class="pill" id="rolePill">Staff</span>
       <button class="iconbtn" id="refreshBtn">↻</button>
       <button class="iconbtn" id="signOutBtn">Sign out</button>
     </div>
@@ -430,7 +430,7 @@ async function signIn(){
   });
   if(error) return setStatus('#authStatus',error.message);
   if(!data?.session) return setStatus('#authStatus','Sign-in succeeded but no session was returned. Try again.');
-  setStatus('#authStatus','Signed in. Opening HQ…',true);
+  setStatus('#authStatus','Signed in. Opening LEGION…',true);
   window.location.replace('/hq-v2.html?login=ok&t='+Date.now());
 }
 async function signUp(){
@@ -531,6 +531,12 @@ async function handleSession(s){
     return;
   }
   staff=sp;
+  // LEGION is the HLR command center. Approved staff open it after sign-in; the classic HQ
+  // tools stay available at /hq-v2.html?view=hq (linked from LEGION as "HQ tools").
+  if(new URLSearchParams(window.location.search).get('view')!=='hq'){
+    window.location.replace('/legion.html'+(window.location.hash||''));
+    return;
+  }
   $('#authView').classList.add('hidden');$('#pendingView').classList.add('hidden');$('#appView').classList.remove('hidden');
   $('#rolePill').textContent=(sp.role||'staff').replaceAll('_',' ').toUpperCase();
   $('#welcome').textContent='Welcome back, '+(sp.display_name||'HLR Staff')+'.';
@@ -553,9 +559,8 @@ supabase.auth.onAuthStateChange(async(event,s)=>{
   }
 });
 
-const {data:{session:initial}}=await supabase.auth.getSession();
-if(recoveryMode && initial) showRecovery(initial);
-else await handleSession(initial);
+// The initial session check runs at the end of this script (see "Start-up"), after every
+// function, constant and handler below exists. Awaiting it here stopped the script early.
 
 function nav(page){
   $$('.page').forEach(x=>x.classList.add('hidden')); $('#page-'+page)?.classList.remove('hidden');
@@ -1046,6 +1051,11 @@ window.saveComp=async fd=>{
   closeModal();loadAll();
 };
 window.saveKpi=fd=>{const d=fdObj(fd);d.value=Number(d.value);if(d.previous_value!==undefined)d.previous_value=Number(d.previous_value);save('hq_kpis',d,'kpi_created')};
+
+// Start-up: check the existing session once everything above is defined.
+const {data:{session:initial}}=await supabase.auth.getSession();
+if(recoveryMode && initial) showRecovery(initial);
+else await handleSession(initial);
 </script>
 </body>
 </html>

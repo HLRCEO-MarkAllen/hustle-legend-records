@@ -2,6 +2,12 @@
   'use strict';
   const SUPABASE_URL='https://frkzkgmmcfexudikcdef.supabase.co';
   const SUPABASE_KEY='sb_publishable_UlEz_-eBThXUgesLl036RQ_J_-Edto9';
+  if(!window.supabase?.createClient){
+    // The sign-in library comes from a CDN. If it was blocked or failed to load, say so instead of failing silently.
+    const el=document.getElementById('authStatus');
+    if(el){el.textContent='The sign-in service could not load. Check your connection or turn off content blockers for this page, then reload.';el.className='status bad';}
+    return;
+  }
   const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const $=id=>document.getElementById(id);
   let user=null,profile=null;

@@ -1,0 +1,157 @@
+/* HLR staff pages (LEGION, classic HQ, AI Operations) in the website's design:
+   the site's logo and header bar, black with film grain, ivory and red, Anton headlines,
+   Oswald navigation and buttons, Courier Prime labels, square edges. Colours and fonts are
+   the website's own (archive.css, public-shell.css). Only styles change here: no behaviour.
+   Each page opts in with <html class="hlr-staff" data-staff="…">. */
+html.hlr-staff{
+  --iv:#F1E9DA;--wg:#CFC7B8;--mu:#9A9284;--bk:#0A0A0A;--p0:#0f0d0c;--p1:#141211;--p2:#1c1917;
+  --ln:#34302c;--ln2:#2a2522;--hred:#D7141E;--hredh:#B00F18;--bred:#FF333D;--accent:#ff4852;--rule:#8f272c;--headline:#a3161d;
+  --poster:Anton,Impact,Oswald,'Arial Narrow',sans-serif;--osw:Oswald,'Arial Narrow','Roboto Condensed',sans-serif;
+  --mono:'Courier Prime','Courier New',monospace;--grain:url(/assets/hlr-missing-years/grain.webp);
+  background:#141211;scrollbar-color:#3a3330 #0f0d0c;
+}
+html.hlr-staff body{background:#141211 var(--grain);background-blend-mode:overlay;color:var(--iv);font-family:Inter,system-ui,-apple-system,sans-serif}
+html.hlr-staff ::selection{background:var(--hredh);color:#fff}
+
+/* ============================== LEGION ============================== */
+html[data-staff=legion]{--bg:#141211;--surface:#0f0d0c;--panel:#141211;--raised:#1c1917;--line:#34302c;--gold:#ff4852;
+  --text:#F1E9DA;--muted:#CFC7B8;--subtle:#9A9284;--green:#4cc38a;--red:#ff8a8f;--radius:0px}
+html[data-staff=legion] header{background:#0A0A0Af5;border-bottom:1px solid var(--headline);height:68px}
+html[data-staff=legion] .brand-mark{width:42px;height:48px;border:0;border-radius:0;background:url(/assets/hlr-missing-years/logo.webp) center/contain no-repeat;color:transparent;font-size:0;overflow:hidden}
+html[data-staff=legion] .brand-name{font:700 20px/1 var(--osw);letter-spacing:.12em;text-transform:uppercase;color:var(--iv)}
+html[data-staff=legion] .brand-sub{font:700 10px/1.5 var(--mono);letter-spacing:.14em;color:var(--mu)}
+html[data-staff=legion] a{color:var(--accent)}
+html[data-staff=legion] button{border:1px solid #F1E9DA59;border-radius:0;background:transparent;color:var(--iv);font:600 13px/1.2 var(--osw);letter-spacing:.06em;text-transform:uppercase}
+html[data-staff=legion] button:hover{background:#1c1917;border-color:var(--bred)}
+html[data-staff=legion] button.primary{background:var(--hred);border-color:var(--hred);color:#fff}
+html[data-staff=legion] button.primary:hover{background:var(--hredh);border-color:var(--hredh)}
+html[data-staff=legion] :is(button,a,input,select,textarea):focus-visible{outline:2px solid #fff;outline-offset:3px}
+html[data-staff=legion] .top-actions a{color:var(--wg);font:600 13px/1.2 var(--osw);letter-spacing:.06em;text-transform:uppercase}
+html[data-staff=legion] .top-actions a:hover{color:var(--iv);text-decoration:none}
+html[data-staff=legion] .rail{background:#0f0d0cf2;border-right-color:var(--ln)}
+html[data-staff=legion] .rail-caption{font:700 11px/1.3 var(--mono);letter-spacing:.12em;color:var(--accent)}
+html[data-staff=legion] .tabs button{border:0;border-radius:0;background:transparent;color:var(--wg);font:500 15px/1.2 var(--osw);letter-spacing:.05em;text-transform:uppercase;min-height:44px}
+html[data-staff=legion] .tabs button:hover{background:#1c1917;color:var(--iv)}
+html[data-staff=legion] .tabs button[aria-selected=true]{background:linear-gradient(90deg,#2a1214,#141211 85%);color:var(--iv);box-shadow:inset 3px 0 0 var(--hred);font-weight:600}
+html[data-staff=legion] .tabs button[aria-selected=true] svg{color:var(--accent)}
+html[data-staff=legion] .rail-note{border-top-color:var(--ln);color:var(--mu);font:400 11px/1.6 var(--mono)}
+html[data-staff=legion] .rail-note strong{font:600 13px/1.3 var(--osw);letter-spacing:.05em;text-transform:uppercase;color:var(--iv)}
+html[data-staff=legion] .eyebrow{font:700 12px/1.35 var(--mono);letter-spacing:.1em;color:var(--accent)}
+html[data-staff=legion] .page-intro h1{font:400 clamp(40px,5.2vw,76px)/1 var(--poster);text-transform:uppercase;letter-spacing:0;margin:8px 0 6px;color:var(--iv)}
+html[data-staff=legion] .page-intro p{color:var(--wg)}
+html[data-staff=legion] .session-chip{border-radius:0;background:#0f0d0c;border-color:var(--ln);font-family:var(--mono);color:var(--mu)}
+html[data-staff=legion] .session-chip strong{font:600 15px/1.2 var(--osw);letter-spacing:.04em;text-transform:uppercase;color:var(--iv)}
+html[data-staff=legion] .status-strip{background:#121010;border:1px solid var(--ln);border-left:3px solid var(--hred);border-radius:0;color:var(--wg)}
+html[data-staff=legion] .status-strip svg{color:var(--accent)}
+html[data-staff=legion] .metric{background:linear-gradient(180deg,#151212,#0f0d0d);border:1px solid var(--ln2);border-top:2px solid var(--rule);border-radius:0}
+html[data-staff=legion] .metric strong{font:400 46px/1.05 var(--poster);letter-spacing:0;color:var(--iv)}
+html[data-staff=legion] .metric small:first-child{font:700 11px/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+html[data-staff=legion] .metric small:last-child{color:var(--mu)}
+html[data-staff=legion] :is(.section-heading h2,.panel h2){font:600 22px/1.15 var(--osw);letter-spacing:.03em;text-transform:uppercase;color:var(--iv)}
+html[data-staff=legion] .section-heading small{font-family:var(--mono);color:var(--mu)}
+html[data-staff=legion] .panel{background:linear-gradient(180deg,#151212,#0f0d0d);border:1px solid var(--ln2);border-top:2px solid var(--rule);border-radius:0}
+html[data-staff=legion] .panel-head{border-bottom-color:var(--ln)}
+html[data-staff=legion] .panel-head p{color:var(--mu)}
+html[data-staff=legion] .item{border-bottom-color:var(--ln)}
+html[data-staff=legion] .item h3{font:600 15px/1.35 Inter,system-ui,sans-serif;color:var(--iv)}
+html[data-staff=legion] .item p{color:var(--wg)}
+html[data-staff=legion] .tag{font:700 10px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:0;color:var(--wg);background:#1c1917;border-color:#3a3330}
+html[data-staff=legion] .tag[data-tone=review]{color:#ffd0d2;background:#2a1214;border-color:var(--rule)}
+html[data-staff=legion] .tag[data-tone=done]{color:#7fe0b0;background:#11231a;border-color:#2b674e}
+html[data-staff=legion] .tag[data-tone=urgent]{color:#fff;background:var(--hred);border-color:var(--hred)}
+html[data-staff=legion] .directory .item{background:#0f0d0c;border-color:var(--ln);border-radius:0}
+html[data-staff=legion] :is(input,select,textarea){border-color:#3a3330;border-radius:0;background:#0d0b0a;color:var(--iv)}
+html[data-staff=legion] :is(input,select,textarea):focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(215,20,30,.18)}
+html[data-staff=legion] label{font:700 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--wg)}
+html[data-staff=legion] .result{background:#0d0b0a;border-color:var(--ln);border-radius:0}
+html[data-staff=legion] .subsection{border-top-color:var(--ln)}
+html[data-staff=legion] footer{font:400 11px/1.6 var(--mono);color:var(--mu);border-top-color:var(--ln)}
+html[data-staff=legion] .gate-wrap .panel{padding:42px 30px}
+html[data-staff=legion] .gate-wrap .brand-mark{width:74px;height:86px;margin:0 auto 18px;font-size:0}
+html[data-staff=legion] .gate-wrap h1{font:400 46px/1 var(--poster);text-transform:uppercase;letter-spacing:0;color:var(--iv)}
+html[data-staff=legion] .gate-wrap a{background:var(--hred);color:#fff;border-radius:0;font:600 16px/1.1 var(--osw);letter-spacing:.06em;text-transform:uppercase;padding:14px 24px}
+html[data-staff=legion] .gate-wrap a:hover{background:var(--hredh);text-decoration:none}
+@media(max-width:740px){
+  html[data-staff=legion] header{height:60px}
+  html[data-staff=legion] .brand-mark{width:34px;height:40px}
+  html[data-staff=legion] .brand-name{font-size:16px}
+  html[data-staff=legion] .tabs button{font-size:13px;min-height:40px}
+  html[data-staff=legion] .tabs button[aria-selected=true]{background:#1c1917;box-shadow:inset 0 -3px 0 var(--hred)}
+  html[data-staff=legion] .metric strong{font-size:34px}
+  html[data-staff=legion] .page-intro h1{font-size:clamp(34px,11vw,52px)}
+}
+
+/* ============================ classic HQ ============================ */
+html[data-staff=hq]{--bg:#141211;--panel:#141211;--panel2:#1c1917;--line:#34302c;--text:#F1E9DA;--muted:#CFC7B8;
+  --gold:#ff4852;--gold2:#ff4852;--danger:#ff6b70;--ok:#4cc38a;--warn:#f0b429;--blue:#e4d6b3;--shadow:none}
+html[data-staff=hq] body{background:#141211 var(--grain);background-blend-mode:overlay}
+html[data-staff=hq] .topbar{background:#0A0A0Af5;border-bottom:1px solid var(--headline)}
+html[data-staff=hq] .logo{width:40px;height:46px;flex:0 0 40px;border:0;border-radius:0;background:url(/assets/hlr-missing-years/logo.webp) center/contain no-repeat;color:transparent;font-size:0;overflow:hidden}
+html[data-staff=hq] .brand{font:700 19px/1.1 var(--osw);letter-spacing:.1em;text-transform:uppercase}
+html[data-staff=hq] .brand small{font:700 10px/1.5 var(--mono);letter-spacing:.14em;color:var(--mu)}
+html[data-staff=hq] .pill{border-radius:0;background:transparent;border-color:#3a3330;color:var(--wg);font:700 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+html[data-staff=hq] .iconbtn{border-radius:0;background:transparent;border:1px solid #F1E9DA59;color:var(--iv);font:600 13px/1.2 var(--osw);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+html[data-staff=hq] .iconbtn:hover{border-color:var(--bred);background:#1c1917}
+html[data-staff=hq] .sidebar{background:#0f0d0cf2;border-right-color:var(--ln)}
+html[data-staff=hq] .navlabel{font:700 11px/1.3 var(--mono);letter-spacing:.12em;color:var(--accent)}
+html[data-staff=hq] .navbtn{border-radius:0;color:var(--wg);font:500 15px/1.2 var(--osw);letter-spacing:.05em;text-transform:uppercase}
+html[data-staff=hq] .navbtn:hover{background:#1c1917;color:var(--iv)}
+html[data-staff=hq] .navbtn.active{background:linear-gradient(90deg,#2a1214,#141211 85%);color:var(--iv);box-shadow:inset 3px 0 0 var(--hred)}
+html[data-staff=hq] .hero h1{font:400 clamp(40px,5vw,72px)/1 var(--poster);text-transform:uppercase;letter-spacing:0;color:var(--iv)}
+html[data-staff=hq] .hero p{color:var(--wg)}
+html[data-staff=hq] .gold{color:var(--accent)}
+html[data-staff=hq] :is(.card,.task-group){background:linear-gradient(180deg,#151212,#0f0d0d);border:1px solid var(--ln2);border-top:2px solid var(--rule);border-radius:0;box-shadow:none}
+html[data-staff=hq] .kpi .label{font:700 11px/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+html[data-staff=hq] .kpi .value{font:400 46px/1.05 var(--poster);color:var(--iv)}
+html[data-staff=hq] .kpi .foot{color:var(--mu)}
+html[data-staff=hq] :is(.section h3,.task-group-head h3,.modalhead h3,.ceo-panel h4){font:600 20px/1.15 var(--osw);letter-spacing:.03em;text-transform:uppercase;color:var(--iv)}
+html[data-staff=hq] :is(.row,.task-card){background:#0f0d0c;border-color:var(--ln2);border-radius:0}
+html[data-staff=hq] .meta{color:var(--wg)}
+html[data-staff=hq] .badge{border-radius:0;border-color:#3a3330;color:var(--wg);font:700 10px/1.3 var(--mono);letter-spacing:.08em}
+html[data-staff=hq] .badge.urgent{background:var(--hred);border-color:var(--hred);color:#fff}
+html[data-staff=hq] .badge.high{border-color:var(--rule);color:#ff8a8f}
+html[data-staff=hq] :is(.badge.active,.badge.completed,.badge.accepted,.badge.approved){border-color:#2b674e;color:#7fe0b0}
+html[data-staff=hq] :is(.badge.waiting,.badge.todo,.badge.pending){border-color:#6b5a2c;color:#f0c35a}
+html[data-staff=hq] :is(.badge.in_progress,.badge.interested,.badge.pitched){border-color:#6b625a;color:var(--iv)}
+html[data-staff=hq] .btn{border-radius:0;background:transparent;border:1px solid #F1E9DA66;color:var(--iv);font:600 13px/1.2 var(--osw);letter-spacing:.06em;text-transform:uppercase}
+html[data-staff=hq] .btn:hover{background:#1c1917;border-color:var(--bred)}
+html[data-staff=hq] .btn.primary{background:var(--hred);border-color:var(--hred);color:#fff}
+html[data-staff=hq] .btn.primary:hover{background:var(--hredh);border-color:var(--hredh)}
+html[data-staff=hq] .btn.danger{background:#1a0c0d;border-color:var(--rule);color:#ff8a8f}
+html[data-staff=hq] :is(input,select,textarea){background:#0d0b0a;border-color:#3a3330;border-radius:0;color:var(--iv)}
+html[data-staff=hq] :is(input,select,textarea):focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(215,20,30,.18)}
+html[data-staff=hq] :is(button,a,input,select,textarea):focus-visible{outline:2px solid #fff;outline-offset:2px}
+html[data-staff=hq] .modalbox{background:#141211;border:1px solid var(--ln);border-top:2px solid var(--hred);border-radius:0}
+html[data-staff=hq] .login h1{font:400 46px/1 var(--poster);text-transform:uppercase;letter-spacing:0;color:var(--iv)}
+html[data-staff=hq] .notice{border:1px solid var(--ln);border-left:3px solid var(--hred);background:#121010;color:var(--wg);border-radius:0}
+html[data-staff=hq] .empty{border:1px dashed #3a3330;border-radius:0;color:var(--mu)}
+html[data-staff=hq] th{font:700 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+html[data-staff=hq] :is(th,td){border-bottom-color:var(--ln2)}
+html[data-staff=hq] .ceo-brief>.card{border-color:var(--ln2);border-top:2px solid var(--hred);background:linear-gradient(135deg,#1c1012,#141211 65%)}
+html[data-staff=hq] .ceo-eyebrow{font:700 11px/1.3 var(--mono);letter-spacing:.12em;color:var(--accent)}
+html[data-staff=hq] .ceo-head h3{font:400 34px/1 var(--poster);text-transform:uppercase;letter-spacing:0}
+html[data-staff=hq] .ceo-metric{background:#0f0d0c;border-color:var(--ln);border-radius:0}
+html[data-staff=hq] .ceo-metric strong{font:400 34px/1.05 var(--poster);color:var(--iv)}
+html[data-staff=hq] .ceo-finance{background:#1a0c0d;border-color:#5a2a2c;color:#e9cfc9;border-radius:0}
+html[data-staff=hq] .ceo-today{border-color:var(--rule);background:linear-gradient(135deg,#1c1012,#121010);border-radius:0}
+html[data-staff=hq] .ceo-today-head h4{font:600 22px/1.1 var(--osw);letter-spacing:.03em;text-transform:uppercase}
+html[data-staff=hq] .ceo-today-row{background:#0f0d0c;border-color:var(--ln);border-radius:0}
+html[data-staff=hq] .ceo-today-foot{border-top-color:var(--ln)}
+html[data-staff=hq] .mobilebar{background:#0A0A0Af5;border-top:1px solid var(--headline)}
+html[data-staff=hq] .mobilebar button{color:var(--wg);font:600 11px/1.2 var(--osw);letter-spacing:.05em;text-transform:uppercase}
+html[data-staff=hq] .mobilebar button.active{color:var(--accent)}
+@media(max-width:560px){html[data-staff=hq] .logo{width:34px;height:40px;flex-basis:34px}html[data-staff=hq] .brand{font-size:15px}}
+
+/* ======================= rights vault (both apps) ======================= */
+html.hlr-staff .rvmatch{border-color:var(--ln);border-radius:0;font:inherit;font-weight:400;text-transform:none;letter-spacing:0;color:var(--iv)}
+html.hlr-staff .rvmatch[aria-pressed=true]{border-color:var(--hred);background:#1a1011}
+html.hlr-staff .rvdetail{border-color:var(--ln2);border-top:2px solid var(--rule);border-radius:0;background:#100e0d}
+html.hlr-staff .rvtime{font:400 34px/1 var(--poster);color:var(--iv)}
+html.hlr-staff .rvgroup h3{font:700 11px/1.3 var(--mono);letter-spacing:.1em;color:var(--accent)}
+html.hlr-staff .rvfield{border-color:var(--ln);border-radius:0}
+html.hlr-staff .rvfield small,html.hlr-staff .rvmuted{color:var(--mu)}
+
+/* ============================ AI Operations ============================ */
+html[data-staff=aiops]{--bg:#141211;--panel:#141211;--line:#34302c;--gold:#ff4852;--text:#F1E9DA;--muted:#CFC7B8;--green:#4cc38a}
+html[data-staff=aiops] h1{font-family:var(--poster);font-weight:400;text-transform:uppercase;letter-spacing:0}
+html[data-staff=aiops] h2,html[data-staff=aiops] h3{font-family:var(--osw);font-weight:600;letter-spacing:.03em;text-transform:uppercase}

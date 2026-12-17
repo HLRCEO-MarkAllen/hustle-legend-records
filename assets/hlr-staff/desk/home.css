@@ -1,0 +1,148 @@
+@font-face{font-family:Desk;src:url(fonts/oswald.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:DeskText;src:url(/assets/hlr-missing-years/danie-inter-regular.woff) format('woff');font-display:swap}
+@font-face{font-family:DeskText;src:url(/assets/hlr-missing-years/danie-inter-bold.woff) format('woff');font-weight:600 900;font-display:swap}
+html[data-staff=legion]{--poster:Anton,Desk,Impact,sans-serif;--osw:Oswald,Desk,sans-serif;--ui:DeskText,Inter,system-ui,sans-serif;--edge:min(1160px,92vw);background:var(--bk);color-scheme:dark}
+html[data-staff=legion] body{background-color:#0a0a0a;font:15px/1.5 var(--ui)}
+html[data-staff=legion] [hidden],.desk .hidden{display:none!important}
+html[data-staff=legion] header{position:relative;inset:auto;height:74px;padding:0 max(4vw,calc((100vw - 1160px)/2));background:var(--bk);border-bottom:1px solid var(--ln);gap:10px}
+html[data-staff=legion] .brand{gap:12px}
+html[data-staff=legion] .brand-name{font-size:23px}
+html[data-staff=legion] .brand-sub{font-size:10px}
+html[data-staff=legion] .top-actions{gap:10px}
+html[data-staff=legion] .top-actions button{border-color:var(--ln);font:600 13px var(--ui);text-transform:none;letter-spacing:0;padding:9px 14px;min-height:42px;border-radius:6px}
+html[data-staff=legion] #app{width:100%;max-width:none;margin:0;display:block;padding:0}
+html[data-staff=legion] main{max-width:var(--edge);width:100%;padding:32px 0 76px;margin:auto;overflow-wrap:anywhere}
+html[data-staff=legion] #tabs{position:relative;inset:auto;background:var(--bk);border-bottom:1px solid var(--ln);display:flex;flex-flow:row nowrap;justify-content:flex-start;align-items:stretch;gap:clamp(5px,2vw,36px);padding:0 max(4vw,calc((100vw - 1160px)/2));max-height:none;margin:0;width:100%;overflow:visible}
+html[data-staff=legion] #tabs button{display:flex;align-items:center;justify-content:center;gap:9px;font:600 15px var(--osw);letter-spacing:.04em;min-width:0;width:auto;min-height:55px;padding:0 12px;background:none;border:0;border-bottom:3px solid transparent;box-shadow:none;color:var(--wg);white-space:nowrap}
+html[data-staff=legion] #tabs button:is(:hover,[aria-selected=true]){border-color:var(--hred);color:var(--iv)}
+#tabs svg,.desk svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;width:20px;height:20px;flex:none}
+html[data-staff=legion] #tabs button[aria-selected=true] svg{color:var(--bred)}
+#library .page-intro{margin-top:16px}
+#library .panel{max-width:100%;min-width:0}
+#library .workspace{padding-bottom:35px}
+#library .page-intro h1{font-size:clamp(32px,4vw,50px)}
+#library #newSong{float:right;margin:0 0 8px 12px}
+html[data-staff=legion] .back{display:inline-block;padding:8px 0 14px;color:var(--wg);font-weight:600}
+.desk{color:var(--iv);font:15px/1.5 var(--ui);overflow-wrap:anywhere;--muted:var(--wg);--gold:var(--bred);--gold2:var(--iv);--text:var(--iv)}
+.desk *{min-width:0}
+.desk :is(h1,h2,h3,p){margin:0}
+.desk h1,.desk h2{font:700 26px/1.16 var(--osw);text-transform:uppercase;letter-spacing:.005em}
+.desk h1{font:400 clamp(36px,4vw,54px)/1.12 var(--poster);margin:2px 0}
+.desk h3{font-size:17px}
+.desk p{margin:8px 0;color:var(--wg)}
+.desk .kicker{font:700 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bred);margin-bottom:6px}
+.desk .spread,.desk .hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+html[data-staff=legion] .desk :is(button,.solid){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin:4px 5px 4px 0;padding:10px 16px;background:var(--p2);border:1px solid var(--ln);color:var(--iv);border-radius:6px;font:600 14px/1.4 var(--ui);letter-spacing:0;text-transform:none;white-space:normal;text-decoration:none;max-width:100%;cursor:pointer}
+html[data-staff=legion] .desk :is(button,.solid):hover{background:#292421;border-color:var(--mu)}
+html[data-staff=legion] .desk :is(.primary,.solid,[aria-pressed=true]){background:var(--hred);border-color:var(--hred);color:white}
+html[data-staff=legion] .desk :is(.primary,.solid,[aria-pressed=true]):hover{background:var(--hredh)}
+html[data-staff=legion] .desk .spread>.btn{margin-right:0}
+.desk .nextUp{position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;margin:22px 0 18px;background:linear-gradient(102deg,#181310 34%,#281311 65%,#920f16 100%);border:1px solid var(--hred);border-radius:10px;min-height:232px}
+.nextUp .copy{padding:30px 34px;max-width:68%;z-index:1}
+.nextUp .copy h2{font:400 clamp(28px,3vw,42px)/1.15 var(--poster);text-wrap:balance;margin:10px 0;max-width:740px}
+.nextUp .copy p{margin:10px 0 18px;font-size:15px}
+.vinyl{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;background:var(--grain);background-blend-mode:overlay}
+.disc{position:absolute;top:54%;right:-5%;width:39%;aspect-ratio:1;transform:translateY(-50%) rotate(-18deg);border-radius:50%;background:repeating-radial-gradient(circle,#0c0b0b 0 2px,#272221 2.6px,#0d0b0b 3.5px),conic-gradient(#100f0e,#a09287 12%,#161514 26%,#131110 45%,#75645e 61%,#100f0f 78%,#100f0e);background-blend-mode:screen;box-shadow:0 0 0 6px #080808,-18px 8px 38px #0009}
+.disc:before,.disc:after{content:"";position:absolute;border-radius:50%}
+.disc:before{inset:31%;background:#b40f16 url(/assets/hlr-missing-years/logo.webp) 50% 14% / 34% auto no-repeat;border:3px solid #140504;box-shadow:0 0 0 10px #101010,0 0 0 11px #3a3333}
+.disc:after{inset:49%;background:#160b0b;box-shadow:0 0 0 1px #ef6b6655}
+.desk .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+html[data-staff=legion] .desk .quick a{display:flex;align-items:center;gap:12px;color:var(--iv);background:var(--p1);border:1px solid var(--ln);border-radius:8px;padding:18px;font-weight:600;text-decoration:none}
+.quick svg{color:var(--bred)}
+html[data-staff=legion] .desk .quick a:hover{border-color:var(--bred)}
+.desk .columns,.desk .toolGroups{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin-top:24px;align-items:start}
+.desk .toolGroups{grid-template-columns:1fr 1fr}
+.desk :is(.block,.listBox,.card){padding:20px;border-radius:9px;background:var(--p1);border:1px solid var(--ln);box-shadow:none}
+.desk .block h2{font-size:20px;margin-bottom:4px}
+.desk .block>.spread{margin-bottom:10px}
+.desk .spread a{font-size:13px;font-weight:600}
+.desk .block>.minor{margin-top:16px}
+html[data-staff=legion] .desk .taskRow,.desk .toolLink{display:flex;width:100%;align-items:center;gap:12px;padding:16px 0;background:none;color:var(--iv);text-align:left;border-width:1px 0 0;border-color:var(--ln);border-style:solid;border-radius:0;margin:0;font:500 14px/1.4 var(--ui);text-decoration:none}
+.desk .toolLink{justify-content:space-between;margin-top:4px}
+html[data-staff=legion] .desk .taskRow:hover,.desk .toolLink:hover{color:#fff;background:var(--p2)}
+.taskRow span:first-of-type{flex:1}
+.taskRow span:last-of-type{max-width:32%;color:var(--wg);font-size:12px;text-align:right}
+.taskRow svg:last-child,.toolLink svg{width:17px;color:var(--bred)}
+.desk small{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.desk .alertRow{border-top:1px solid var(--ln);padding:13px 0}
+.desk summary{cursor:pointer;padding:10px 0;font-weight:600}
+.desk summary::marker{color:var(--bred)}
+.desk .alertRow summary{padding:0}
+.desk .alertRow small{margin-left:16px}
+.desk .minor,.desk .meta,.desk .foot{font-size:14px;color:var(--wg);white-space:pre-wrap}
+.desk .tagline,.desk .urgent,.desk .feedback{color:#ff8589;font-weight:600}
+.desk .success{color:#4cc38a}
+.desk .find{display:flex;align-items:center;border:1px solid var(--ln);background:var(--p1);padding:0 16px;border-radius:8px;gap:12px;margin:18px 0}
+.desk .find:focus-within{border-color:var(--bred)}
+.desk .find input{background:transparent;border:none;margin:0;padding:14px 0;outline:0!important}
+.desk .filters{margin:14px 0}
+.desk :is(input,select,textarea){width:100%;padding:12px;border:1px solid #655e55;background:var(--p2);border-radius:6px;color:var(--iv);font:16px var(--ui);margin:6px 0 12px;accent-color:var(--hred)}
+.desk input[type=checkbox]{width:20px;height:20px;margin:8px;vertical-align:middle}
+.desk textarea{min-height:85px;resize:vertical}
+.desk label{display:block;font:600 14px/1.5 var(--ui);text-transform:none;color:var(--iv)}
+.desk .memo,.desk .notice,.desk .row{background:var(--p2);padding:14px;white-space:pre-wrap;border:1px solid var(--ln);border-radius:6px;margin:12px 0;overflow-wrap:anywhere}
+.desk :is(.grid,.formgrid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.desk .full{grid-column:1/-1}
+.desk .tablewrap{max-width:100%;overflow:auto}
+.desk :is(td,th){padding:12px;border-bottom:1px solid var(--ln);text-align:left}
+.desk .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.desk .value{font:700 24px var(--osw)}
+.desk .thread{margin-top:18px}
+.desk :is(.thread,.controls){border-top:1px solid var(--ln);padding:10px 0}
+.desk audio{max-width:100%}
+dialog.desk{background:var(--p1);width:min(650px,94vw);max-width:94vw;max-height:90dvh;border:1px solid var(--ln);border-top:3px solid var(--hred);border-radius:10px;overflow:auto;padding:0;overscroll-behavior:contain}
+dialog.desk::backdrop{background:#000c}
+body:has(dialog[open]){overflow:hidden}
+.boxTitle{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:var(--p1);padding:12px 20px;border-bottom:1px solid var(--ln)}
+.boxTitle h2{font-size:21px;flex:1}
+.boxBody,#modalBody{padding:20px}
+@media(max-width:900px){
+ html[data-staff=legion] #tabs{gap:0;justify-content:space-between}
+ html[data-staff=legion] #tabs button{padding:0 6px;font-size:13px}
+ .desk .columns{grid-template-columns:1fr}
+ .disc{width:48%;right:-11%}
+}
+@media(max-width:700px){
+ html[data-staff=legion] header{height:62px}
+ html[data-staff=legion] .brand{gap:6px}
+ html[data-staff=legion] .brand-name{font-size:19px}
+ html[data-staff=legion] .brand-sub{display:none}
+ html[data-staff=legion] .brand br{display:none}
+ html[data-staff=legion] .top-actions button{padding:8px 10px;font-size:12px}
+ html[data-staff=legion] main{padding:24px 0 104px}
+ html[data-staff=legion] #tabs{position:fixed;inset:auto 0 0;z-index:20;padding:0 0 env(safe-area-inset-bottom);border-top:1px solid var(--ln)}
+ html[data-staff=legion] #tabs button{flex:1 1 0;min-height:68px;flex-direction:column;gap:4px;font:600 11px/1.16 var(--ui);letter-spacing:0;text-transform:none;white-space:normal;text-align:center;padding:5px 2px;border:0;border-top:3px solid transparent}
+ html[data-staff=legion] #tabs button span{min-height:25px;max-width:100%}
+ .desk h1{font-size:34px}
+ .desk h2{font-size:21px}
+ .nextUp .copy{padding:20px 14px 20px 18px;max-width:79%}
+ .nextUp .copy h2{font-size:26px}
+ .nextUp .copy p{font-size:13px}
+ .disc{width:71%;right:-39%;top:47%}
+ .vinyl{mask-image:linear-gradient(90deg,transparent 60%,#000 88%)}
+ .desk .nextUp{min-height:205px;margin:18px 0 12px}
+ .desk .quick{grid-template-columns:repeat(2,1fr);gap:8px}
+ html[data-staff=legion] .desk .quick a{font-size:13px;padding:14px 10px;gap:8px}
+ .desk :is(.toolGroups,.grid,.formgrid){grid-template-columns:1fr}
+ .desk :is(.block,.card,.listBox){padding:15px}
+ .desk .columns{gap:12px;margin-top:16px}
+ .desk .filters button{font-size:13px;padding:8px 10px}
+ .desk .taskRow{gap:7px}
+ .desk .taskRow svg:first-child{display:none}
+ .boxTitle{padding:10px 14px}
+ .boxBody,#modalBody{padding:15px}
+}
+@media(max-width:700px){
+ html[data-staff=legion] .brand>span:last-child{display:inline}
+ .disc{width:63%;right:-25%}
+ .vinyl{mask-image:linear-gradient(90deg,transparent 57%,#000 84%)}
+ .nextUp .copy{max-width:74%}
+ .taskRow span:last-of-type{max-width:36%}
+ html[data-staff=legion] #tabs button span{white-space:normal}
+}
+@media(max-width:365px){
+ html[data-staff=legion] header{padding:0 8px}
+ html[data-staff=legion] .top-actions{gap:5px}
+ html[data-staff=legion] .top-actions button{padding:8px 6px}
+ html[data-staff=legion] #tabs button{font-size:10px}
+}

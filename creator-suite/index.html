@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#09090c">
+<meta name="theme-color" content="#0A0A0A">
 <title>HLR Creator Suite — Team Beta</title>
 <link rel="stylesheet" href="../site-shell.css">
 <style>
-:root{--suite:#d7af45;--suite2:#f0d278;--panel:#111118;--panel2:#171722;--line:#2c2c3c;--muted:#9b9bad;--ok:#54d39a;--warn:#f3b95f}
-body{background:linear-gradient(180deg,#09090c,#0d0d13);color:#f5f5f7}
-.top{background:#09090cf2;border-bottom:1px solid var(--line)}
+:root{--suite:#D7141E;--suite2:#F1E9DA;--panel:#141211;--panel2:#1c1917;--line:#34302c;--muted:#CFC7B8;--ok:#54d39a;--warn:#f3b95f}
+body{background:linear-gradient(180deg,#0A0A0A,#141211);color:#F1E9DA}
+.top{background:#0A0A0Af2;border-bottom:1px solid var(--line)}
 .brand{color:var(--suite2)}
-.hero{padding:64px 0 38px;background:radial-gradient(circle at 80% 10%,rgba(215,175,69,.18),transparent 28rem),linear-gradient(135deg,#09090c,#141119 65%,#09090c)}
+.hero{padding:28px 0 16px;background:radial-gradient(circle at 80% 10%,rgba(215,20,30,.18),transparent 28rem),linear-gradient(135deg,#0A0A0A,#141119 65%,#0A0A0A)}
 .hero h1{font-family:Inter,system-ui,sans-serif;font-size:clamp(3rem,8vw,6rem);letter-spacing:-.055em}
 .hero .lead{max-width:900px}
-.badge{display:inline-flex;align-items:center;border:1px solid #4a4230;border-radius:999px;padding:6px 10px;font-size:.74rem;color:#e3d29f;background:#17140d}
+.badge{display:inline-flex;align-items:center;border:1px solid #34302C;border-radius:999px;padding:6px 10px;font-size:.74rem;color:#CFC7B8;background:#1c1917}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.panel{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--panel),#0d0d13);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.panel{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--panel),#141211);box-shadow:0 16px 40px rgba(0,0,0,.28)}
 .toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tool{position:relative;overflow:hidden}
 .tool h2{margin:5px 0 6px}
 .tool .state{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#e0c476}
-.tool.ready{border-color:#5e532f}
+.tool.ready{border-color:#34302C}
 .tool.planned{opacity:.78}
 .tool.planned:after{content:"PLANNED";position:absolute;right:12px;top:12px;font-size:.66rem;letter-spacing:.12em;color:#8f8f9f}
 .workspace{display:none;margin-top:14px}
@@ -38,15 +38,15 @@ textarea{min-height:120px;resize:vertical}
 .metric strong{display:block;font-size:1.5rem;color:var(--suite2)}
 .metric span{font-size:.76rem;color:var(--muted)}
 .checks{display:grid;gap:8px;margin-top:10px}
-.checks label{display:flex;align-items:center;gap:9px;margin:0;padding:10px;border:1px solid #2b2b3c;border-radius:10px;background:#0d0d13;color:#ddd}
+.checks label{display:flex;align-items:center;gap:9px;margin:0;padding:10px;border:1px solid #2b2b3c;border-radius:10px;background:#141211;color:#ddd}
 .checks input{width:auto}
-.local-note{margin-top:12px;padding:12px;border-left:3px solid var(--suite);background:#18150e;color:#d9c998;font-size:.82rem}
+.local-note{margin-top:12px;padding:12px;border-left:3px solid var(--suite);background:#1c1917;color:#CFC7B8;font-size:.82rem}
 .small{font-size:.79rem;color:var(--muted)}
 .hidden{display:none!important}
 .collab-wrap{display:grid;gap:14px}
 .collab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .project-list{display:grid;gap:12px;margin-top:14px}
-.project-card{padding:15px;border:1px solid #303043;border-radius:14px;background:#0d0d13}
+.project-card{padding:15px;border:1px solid #303043;border-radius:14px;background:#141211}
 .project-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .project-head h3{margin:0 0 4px}
 .project-meta{font-size:.76rem;color:var(--muted)}
@@ -58,28 +58,34 @@ textarea{min-height:120px;resize:vertical}
 .online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 10px rgba(84,211,154,.6)}
 .active-project{padding:12px;border:1px solid #635429;background:#1b170e;border-radius:12px;color:#e5cf8c;margin:12px 0}
 @media(max-width:800px){.toolgrid,.two,.three,.collab-stats{grid-template-columns:1fr}.project-head{flex-direction:column}}
+.btn.primary{background:#D7141E;border-color:#D7141E;color:white}
+.btn.primary:hover{background:#B00F18;border-color:#B00F18}
+.panel,.result,.metric,.badge,input,select,textarea,.btn{border-radius:7px}
+.panel,.project-card{min-width:0;overflow-wrap:anywhere}
+input,textarea,select{min-width:0;max-width:100%;background:#1c1917;border-color:#34302c;color:#F1E9DA}
+@media(max-width:620px){.hero h1{font-size:2.3rem}.panel{padding:14px}.wrap{min-width:0}.project-card{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap nav"><a class="brand" href="../hq-v2.html">HUSTLE LEGEND RECORDS</a><div class="links"><a href="#tools">Creator Suite</a><a href="../team/workspace/">Team Workspace</a><a href="../hq-v2.html">HQ</a></div></div></div>
+<div class="top"><div class="wrap nav"><a class="brand" href="../legion.html">HUSTLE LEGEND RECORDS</a><div class="links"><a href="#tools">Creator Suite</a><a href="../team/workspace/">Team Workspace</a><a href="../legion.html">Back to LEGION</a></div></div></div>
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">PRIVATE TEAM PROTOTYPE · LOCAL-FIRST</div>
-    <h1>HLR CREATOR<br>SUITE.</h1>
-    <p class="lead">One private toolkit for HLR artists, producers, A&amp;R, radio and management. The first version focuses on jobs we can do locally in the browser with no recurring AI or media-processing bill.</p>
-    <div class="toolbar"><span class="badge">V1 TEAM BETA</span><span class="badge">NO UPLOAD REQUIRED</span><span class="badge">NO PRODUCTION DEPLOYMENT</span></div>
+    <div class="eyebrow">LEGION · STAFF TOOLS</div>
+    <h1>Creator Suite</h1>
+    <p class="lead">One private toolkit for HLR artists, producers, A&amp;R, radio and management. Check audio, plan a release, write a song or draft a post.</p>
+    <div class="toolbar"><span class="badge">V1 TEAM BETA</span><span class="badge">NO UPLOAD REQUIRED</span><span class="badge">NO AUTO-POSTING</span></div>
   </div>
 </header>
 
 <main>
 <section class="section" id="collaboration"><div class="wrap">
   <div class="eyebrow">SHARED HLR WORKSPACE</div>
-  <h2 class="big">See it together. Work it together.</h2>
+  <h2 class="big">Shared projects</h2>
   <div id="collabLoggedOut" class="panel">
-    <h2>Use your HLR HQ account.</h2>
+    <h2>Use your staff account.</h2>
     <p>Approved HLR staff use the same secure account here—no second login system.</p>
-    <a class="btn primary" href="../hq-v2.html">SIGN IN TO HLR HQ</a>
+    <a class="btn primary" href="../hq-v2.html">STAFF LOGIN</a>
   </div>
   <div id="collabWorkspace" class="collab-wrap hidden">
     <div class="collab-stats">
@@ -141,6 +147,7 @@ textarea{min-height:120px;resize:vertical}
       <div><label>Release date</label><input id="relDate" type="date"></div>
     </div>
     <label>Tracks / ISRC notes</label><textarea id="relTracks" placeholder="1. Song Title — ISRC&#10;2. Song Title — ISRC"></textarea>
+    <label for="relEvidence">Shared evidence and next steps for A&amp;R</label><textarea id="relEvidence" placeholder="Staff-safe references, confirmed dates and unresolved actions. No passwords or private links."></textarea>
     <label>Contributors / credits</label><textarea id="relCredits" placeholder="Writers, producers, features, engineers, artwork..."></textarea>
     <div class="checks">
       <label><input type="checkbox" data-relcheck="masters"> Master ownership / authorization verified</label>
@@ -150,6 +157,22 @@ textarea{min-height:120px;resize:vertical}
       <label><input type="checkbox" data-relcheck="assets"> Final WAV / clean / instrumental / artwork assets ready</label>
     </div>
     <div class="toolbar"><button class="btn primary" id="saveRelease">SAVE LOCALLY</button><button class="btn hidden" id="saveReleaseShared" type="button">SAVE TO SHARED PROJECT</button><button class="btn" id="exportRelease">EXPORT JSON</button><button class="btn" id="clearRelease">CLEAR</button></div>
+    <div id="briefDesk" class="panel hidden" style="margin-top:1rem;overflow-wrap:anywhere">
+      <div class="eyebrow">LEGION · INTERNAL REVIEW</div><h3>Send a release for review</h3>
+      <p>Save to the shared project and reopen it first. Only the saved version below goes to Nick. No release or publishing permission is granted.</p>
+      <div id="briefSource" class="result"></div>
+      <label for="briefMission">Mission ID for this release (pending, same UPC)</label><input id="briefMission">
+      <label for="briefDue">Review deadline in local time</label><input type="datetime-local" id="briefDue">
+      <div class="two">
+        <div><label for="briefBaseline">Measured manual minutes, if known</label><input id="briefBaseline" type="number" min="1"></div>
+        <div><label for="briefRef">Baseline record reference</label><input id="briefRef" maxlength="200"></div>
+      </div>
+      <label for="briefInventory">Optional inventory report from inventory.py (JSON only, no masters or archive)</label>
+      <input type="file" id="briefInventory" accept=".json">
+      <div class="toolbar"><button class="btn primary" id="briefQueue" type="button">Send to Nick for review</button>
+      <button type="button" class="btn" id="briefRefresh">Refresh status</button></div>
+      <div id="briefState" role="status" class="result"></div>
+    </div>
     <div id="releaseStatus" class="result">No local release record saved yet.</div>
   </section>
 
@@ -190,14 +213,14 @@ textarea{min-height:120px;resize:vertical}
     <article class="card"><h3>HLR Mix &amp; Master</h3><p>Guided processing chains, metering and export. Built as assistive processing—not a fake “one-click Grammy mix.”</p></article>
     <article class="card"><h3>HLR Beat Lab</h3><p>Chord, bass, drums and MIDI workflows with producer-friendly export.</p></article>
     <article class="card"><h3>HLR Music Video Studio</h3><p>Local beat-synced cuts, aspect-ratio exports and clip preparation using browser media tooling.</p></article>
-    <article class="card"><h3>HLR Royalty Tracker</h3><p>Read from verified HQ rights/revenue data; never invent splits or cash.</p></article>
+    <article class="card"><h3>HLR Royalty Tracker</h3><p>Read from verified HLR rights/revenue data; never invent splits or cash.</p></article>
     <article class="card"><h3>HLR Radio Automation</h3><p>Rotation planning, show prep, podcast/radio scheduling and station handoff workflows.</p></article>
   </div>
-  <div class="notice" style="margin-top:20px">Suite principle: unreleased music stays local by default; rights and money remain tied to verified HQ records; no publishing, payout, or release action happens without the required human approval.</div>
+  <div class="notice" style="margin-top:20px">Suite principle: unreleased music stays local by default; rights and money remain tied to verified HLR records; no publishing, payout, or release action happens without the required human approval.</div>
 </div></section>
 </main>
 
 <footer class="footer"><div class="wrap">HLR Creator Suite · Hustle Legend Records LLC · Team Beta</div></footer>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=legion-1"></script>
 </body>
 </html>

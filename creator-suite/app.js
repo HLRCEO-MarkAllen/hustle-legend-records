@@ -155,7 +155,7 @@ async function updateProject(id,patch,message){
 
 $('#projectForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!staff){setCollabStatus('Sign in to HLR HQ first.');return}
+  if(!staff){setCollabStatus('Use Staff Login first.');return}
   const payload={
     title:$('#projectTitle').value.trim(),
     module:$('#projectModule').value,
@@ -217,6 +217,7 @@ function openProject(id){
   const p=projects.find(x=>x.id===id); if(!p)return;
   activeProjectId=id;
   setActiveBars(p);
+  showBrief(p);
   const module=p.module;
   if(['audio','release','writing','promo'].includes(module)){
     $$('.workspace').forEach(x=>x.classList.toggle('active',x.id==='ws-'+module));
@@ -320,7 +321,57 @@ $('#audioFile')?.addEventListener('change',async e=>{
 });
 $('#saveAudioShared')?.addEventListener('click',()=>{if(audioSnapshot)saveState('audio',audioSnapshot,'Audio metrics saved to the shared project. The audio file itself stayed on this device.');else setCollabStatus('Analyze an audio file first.')});
 
-const relIds=['relArtist','relTitle','relUpc','relDate','relTracks','relCredits'];
+let openedBrief;
+async function showBrief(project){
+  openedBrief=null;
+  $('#briefDesk').classList.add('hidden');
+  if(project.module!=='release'||staff?.role!=='owner'||!project.shared_state?.release)return;
+  openedBrief=project;
+  $('#briefDesk').classList.remove('hidden');
+  for(const key of ['Mission','Due','Baseline','Ref','Inventory'])$('#brief'+key).value='';
+  $('#briefSource').textContent=JSON.stringify(project.shared_state.release,null,2);
+  await refreshBrief();
+}
+async function refreshBrief(){
+  const p=openedBrief;
+  if(!p)return;
+  const status=$('#briefState');
+  $('#briefQueue').disabled=true;
+  status.textContent='Loading assignment…';
+  const {data,error}=await db.rpc('legion_brief_status',{p_project:p.id});
+  if(p!==openedBrief)return;
+  if(error){status.textContent=error.message;return}
+  status.textContent=data?[data.status,data.failure,data.prepared?'Last prepared '+new Date(data.prepared).toLocaleString():''].filter(Boolean).join(' · '):'No authorization yet.';
+  $('#briefQueue').disabled=!!data&&!['failed','blocked','changes'].includes(data.status);
+  for(const [k,v] of Object.entries({Mission:data?.mission,Baseline:data?.baseline,Ref:data?.reference})){
+    $('#brief'+k).readOnly=!!data;
+    if(data)$('#brief'+k).value=v??'';
+  }
+}
+$('#briefRefresh').onclick=refreshBrief;
+$('#briefQueue').onclick=async()=>{
+  const p=openedBrief;
+  if(!p||p.id!==activeProjectId)return;
+  const state=$('#briefState'),b=$('#briefQueue');
+  b.disabled=true;
+  try{
+    const file=$('#briefInventory').files[0];
+    if(file?.size>300000)throw Error('Inventory report is too large.');
+    const inv=file?JSON.parse(await file.text()):null;
+    if(p!==openedBrief)return;
+    const due=new Date($('#briefDue').value);
+    if(!(due>Date.now()))throw Error('Set a future review deadline.');
+    const {error}=await db.rpc('legion_authorize_brief',{
+      p_project:p.id,p_mission:$('#briefMission').value.trim(),p_snapshot:p.shared_state.release,
+      p_inventory:inv,p_due:due.toISOString(),p_baseline:$('#briefBaseline').valueAsNumber||null,
+      p_reference:$('#briefRef').value.trim()||null
+    });
+    if(error)throw error;
+    if(p===openedBrief)await refreshBrief();
+  }catch(e){if(p===openedBrief){state.textContent=e.message;b.disabled=false}}
+};
+
+const relIds=['relArtist','relTitle','relUpc','relDate','relTracks','relCredits','relEvidence'];
 function releaseData(){
   const data={}; relIds.forEach(id=>data[id]=$('#'+id)?.value||'');
   data.checks={}; $$('[data-relcheck]').forEach(x=>data.checks[x.dataset.relcheck]=x.checked);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#0b0b10">
-<title>HLR AI Operations — Team HQ</title>
+<title>HLR AI Operations — LEGION</title>
 <style>
 :root{--bg:#0b0b10;--panel:#171720;--line:#35323c;--gold:#f0d278;--text:#f4f4f6;--muted:#a2a2b0;--green:#8dd9ac}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 0 0,#251f12,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif}
@@ -32,12 +32,12 @@ label{display:block;font-size:12px;color:#c9c7d0;margin-bottom:5px}select,input,
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Courier+Prime:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/hlr-staff/staff-theme.css?v=2"></head>
 <body>
 <header class="header">
-  <div class="brand">♛ HLR HQ <small>AI OPERATIONS MANAGER</small></div>
-  <a class="btn back" href="/hq-v2.html?view=hq">← Return to HQ</a>
+  <div class="brand">LEGION <small>AI OPERATIONS MANAGER</small></div>
+  <a class="btn back" href="/legion.html#tools">← Back to LEGION</a>
 </header>
 <main>
   <div class="hero">
-    <div><div class="eyebrow">Six departments · One CEO · Controlled execution</div><h1>AI Operations Manager</h1><p class="sub" id="identity">Checking existing HLR HQ sign-in…</p></div>
+    <div><div class="eyebrow">Six departments · One CEO · Controlled execution</div><h1>AI Operations Manager</h1><p class="sub" id="identity">Checking your staff login…</p></div>
     <button class="btn" id="refresh" type="button">↻ Refresh</button>
   </div>
   <div class="warning">This workspace is an approval-backed proposal queue, <strong>not an autonomous model runner</strong>. Assistants can prepare draft content for authorized team members to submit. Only an approved internal task plan can create a real HQ task, and only after a separate CEO confirmation. No external messages, public posts, payouts, contracts, security changes, or rights transfers occur here.</div>
@@ -66,10 +66,10 @@ label{display:block;font-size:12px;color:#c9c7d0;margin-bottom:5px}select,input,
     </section>
   </div>
   <section class="panel">
-    <div class="hero"><div><h2>HQ review queue</h2><p class="mini" id="queueCount">Loading…</p></div></div>
+    <div class="hero"><div><h2>Review queue</h2><p class="mini" id="queueCount">Loading…</p></div></div>
     <div class="queue" id="queue" aria-live="polite"></div>
   </section>
-  <div class="mini">Source: existing HLR Supabase project · Decisions logged in HQ Activity · Other HQ modules unchanged</div>
+  <div class="mini">You can see decisions in Recent changes.</div>
 </main>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
@@ -109,11 +109,11 @@ function date(v){return v?new Date(v).toLocaleString():'—'}
 function lock(locked){$('submit').disabled=locked;$('submit').textContent=locked?'Working…':'Submit for review'}
 async function start(){
   const {data:{user:current},error}=await supabase.auth.getUser();
-  if(error||!current){$('identity').textContent='Not signed in. Sign in through your existing HQ page.';$('proposalForm').classList.add('hidden');$('queueCount').textContent='Sign-in required';return}
+  if(error||!current){$('identity').textContent='Use Staff Login to continue.';$('proposalForm').classList.add('hidden');$('queueCount').textContent='Sign-in required';return}
   const {data:profile,error:profileError}=await supabase.from('staff_profiles').select('role,active,display_name').eq('user_id',current.id).maybeSingle();
-  if(profileError||!profile?.active){$('identity').textContent='Your HQ staff access is not active. Return to HQ for approval.';$('proposalForm').classList.add('hidden');return}
+  if(profileError||!profile?.active){$('identity').textContent='Your staff access is not active. Check your request on the Staff Login page.';$('proposalForm').classList.add('hidden');return}
   user=current;role=profile.role;
-  $('identity').textContent='Signed in: '+profile.display_name+' · '+role.replaceAll('_',' ')+' · existing HQ identity';
+  $('identity').textContent='Signed in: '+profile.display_name+' · '+role.replaceAll('_',' ');
   await refresh();
 }
 async function refresh(){
@@ -170,7 +170,7 @@ function showQueue(){
       buttons.append(action('Reject proposal',()=>reject(p),'btn red'));
     }
     if(role==='owner'&&p.status==='approved'&&p.action_type==='task_plan')buttons.append(action('Create internal task',()=>execute(p),'btn gold'));
-    if(p.status==='executed')buttons.append(el('a',{href:'/hq-v2.html?view=hq',className:'btn'},'Open HQ tasks'));
+    if(p.status==='executed')buttons.append(el('a',{href:'/legion.html#tasks',className:'btn'},'Open LEGION tasks'));
     if(buttons.children.length)card.append(buttons);
     root.append(card);
   }
@@ -204,7 +204,7 @@ async function runRpc(name,args,label){
   try{
     const {error}=await supabase.rpc(name,args);
     if(error)throw error;
-    status(label+' succeeded. HQ data refreshed.');
+    status(label+' succeeded. Records updated.');
     await refresh();
   }catch(err){status(label+' failed: '+(err.message||'Check permissions.'))}
   finally{busy=false}
@@ -223,7 +223,7 @@ $('proposalForm').addEventListener('submit',async e=>{
     $('title').value='';$('draft').value='';
     status('Draft proposal submitted. Nothing was executed or sent.');
     await refresh();
-  }catch(err){status('Submission failed: '+(err.message||'Check HQ permissions.'))}
+  }catch(err){status('Submission failed: '+(err.message||'Check your staff access.'))}
   finally{busy=false;lock(false)}
 });
 $('refresh').addEventListener('click',refresh);

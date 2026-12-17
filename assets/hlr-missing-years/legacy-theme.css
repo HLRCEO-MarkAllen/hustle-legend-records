@@ -1,0 +1,68 @@
+/* Older content pages (site-shell.css family) in the current HLR look.
+   Every value comes from the live design: archive.css (:root colours, buttons) and the
+   assets/hlr-pages stylesheets (page background, mast, type). Scoped to body.hlr-legacy,
+   so checkout and the beat store, which also use site-shell.css, are not touched. */
+body.hlr-legacy{
+  --bk:#0A0A0A;--iv:#F1E9DA;--red:#D7141E;--redh:#B00F18;--bred:#FF333D;--wg:#CFC7B8;--accent:#ff4852;
+  --osw:Oswald,'Arial Narrow','Roboto Condensed',sans-serif;--mono:'Courier Prime','Courier New',monospace;
+  --poster:Anton,Impact,Oswald,sans-serif;--grain:url(/assets/hlr-missing-years/grain.webp);
+  /* old theme variables, remapped the same way archive.css does */
+  --bg:#0A0A0A;--text:#F1E9DA;--muted:#CFC7B8;--gold:#FF333D;--gold2:#FF8A8F;--line:#3A3A3A;--panel:#121010;
+  background:#141211 var(--grain);background-blend-mode:overlay;color:var(--iv);
+  font-family:Inter,system-ui,sans-serif;
+}
+body.hlr-legacy:after{-webkit-text-stroke:1px rgba(241,233,218,.035)}
+
+/* hero = the site's mast: red glow, dark gradient, film grain */
+body.hlr-legacy .hero,body.hlr-legacy .start-hero{
+  background:radial-gradient(ellipse at 80% 66%,#781017aa,transparent 57%),linear-gradient(105deg,#0b0908 30%,#1b1110 83%),var(--grain);
+  background-blend-mode:normal,overlay,normal;border-bottom:1px solid #f1e9da26}
+body.hlr-legacy .hero:before{-webkit-text-stroke:1px rgba(241,233,218,.05)}
+body.hlr-legacy .hero h1,body.hlr-legacy .start-hero h1{
+  font:400 clamp(2.9rem,13vw,7.5rem)/.98 var(--poster)!important;text-transform:uppercase;letter-spacing:-.018em;color:var(--iv);text-shadow:1px 3px #0005}
+body.hlr-legacy .eyebrow{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent);
+  font:700 14px/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+body.hlr-legacy .lead{color:var(--wg)}
+body.hlr-legacy .updated{margin-top:14px;font:700 13px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--wg)}
+
+/* sections and type */
+body.hlr-legacy .section{border-top:1px solid #f1e9da26}
+body.hlr-legacy .section:nth-of-type(2n){background:none}
+body.hlr-legacy .section>.wrap:before{width:32px;height:3px;background:var(--red)}
+body.hlr-legacy .big{font:400 clamp(2.25rem,4.7vw,4.1rem)/1.1 var(--poster);text-transform:uppercase;letter-spacing:0;color:var(--iv)}
+body.hlr-legacy h2,body.hlr-legacy h3{color:var(--iv)}
+body.hlr-legacy .card h2,body.hlr-legacy .card h3,body.hlr-legacy .choice h2,body.hlr-legacy .choice h3{
+  font:600 clamp(1.4rem,2.2vw,1.9rem)/1.12 var(--osw);letter-spacing:0;text-transform:none}
+body.hlr-legacy .card h2.big,body.hlr-legacy .card .big{font:400 clamp(2.1rem,4vw,3.4rem)/1.05 var(--poster);text-transform:uppercase}
+
+/* cards: the site's red top rule on a dark panel, no gold frame, no lift */
+body.hlr-legacy .card{border:1px solid #2a2626;border-top:2px solid #8f272c;border-radius:0;background:linear-gradient(180deg,#151212,#0e0d0d);box-shadow:none}
+body.hlr-legacy .card:before{display:none}
+body.hlr-legacy .card:after{border-color:transparent}
+body.hlr-legacy .card:hover{transform:none;border-color:#2a2626;border-top-color:var(--red);box-shadow:none}
+body.hlr-legacy .card p,body.hlr-legacy .card li{color:var(--wg)}
+body.hlr-legacy .card.wide{box-shadow:none}
+
+/* buttons: the site's style from archive.css (ivory outline, red for the main action) */
+body.hlr-legacy .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;
+  border:2px solid var(--iv);border-radius:0;background:transparent;color:var(--iv);font:600 17px/1.1 var(--osw);
+  letter-spacing:.5px;text-transform:uppercase;box-shadow:none;transform:none;max-width:100%;text-align:center}
+body.hlr-legacy .btn:before{display:none}
+body.hlr-legacy .btn:hover{border-color:var(--bred);color:var(--iv);transform:none;box-shadow:none}
+body.hlr-legacy .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+body.hlr-legacy .btn.primary:hover{background:var(--redh);border-color:var(--redh)}
+
+/* links in running text, as on the current pages: accent, bold, underlined */
+body.hlr-legacy .section p a:not(.btn),body.hlr-legacy .hero p a:not(.btn),body.hlr-legacy .notice a:not(.btn){
+  color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+body.hlr-legacy .section p a:not(.btn):hover,body.hlr-legacy .hero p a:not(.btn):hover,body.hlr-legacy .notice a:not(.btn):hover{text-decoration-thickness:2px}
+
+/* page pieces that carried gold of their own */
+body.hlr-legacy .notice{border-left:3px solid var(--red);background:#121010;color:var(--wg);border-radius:0}
+body.hlr-legacy .timeline{border-left-color:#5a2a2c}
+body.hlr-legacy .event:before{background:var(--red);box-shadow:0 0 0 4px #141211}
+body.hlr-legacy .date{color:var(--accent);font-family:var(--mono);font-weight:700;letter-spacing:.06em}
+body.hlr-legacy .flow{border-color:#3A3A3A;border-radius:0;background:radial-gradient(circle at 85% 20%,rgba(215,20,30,.14),transparent 30%),#121010}
+
+body.hlr-legacy a:focus-visible,body.hlr-legacy button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.hlr-legacy ::selection{background:var(--redh);color:#fff}

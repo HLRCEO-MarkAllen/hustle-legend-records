@@ -1,0 +1,12 @@
+/* Site-wide pieces that the current pages carry in their own stylesheets (identical in every
+   assets/hlr-pages/*.css), shared here for the older and music pages that use the same header. */
+.hlr-shell-more > div{max-height:75svh;overflow:auto}
+/* Dock the existing Passport beside the logo so it cannot cover reading or playback. */
+#hlr-passport{position:absolute!important;inset:11px auto auto max(82px,50% - 534px)!important;align-items:center;min-height:44px;
+  border-color:#a63b41!important;color:#f1e9da!important;border-radius:2px!important;font:600 16px Oswald,'Arial Narrow','Roboto Condensed',sans-serif!important}
+@media (max-width:700px){
+  #hlr-passport span{display:none}
+  #hlr-passport{inset:8px auto auto 66px!important;padding:6px!important;min-width:44px;justify-content:center}
+}
+@media (max-width:349px){.hlr-shell-nav{font-size:15px;column-gap:9px}}
+@media (max-width:318px){#hlr-passport{position:static!important;margin:14px auto}}

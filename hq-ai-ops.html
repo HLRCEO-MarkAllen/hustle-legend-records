@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="hlr-staff" data-staff="aiops">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -29,11 +29,11 @@ label{display:block;font-size:12px;color:#c9c7d0;margin-bottom:5px}select,input,
 .hidden{display:none!important}.back{white-space:nowrap}.options{color:var(--muted);font-size:12px;line-height:1.7}
 @media(max-width:740px){.grid{grid-template-columns:1fr}.header{padding:13px}.hero{align-items:flex-start;flex-direction:column}.back{align-self:stretch;text-align:center}.itemhead{flex-direction:column}main{padding:14px 12px 45px}}
 </style>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Courier+Prime:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/hlr-staff/staff-theme.css?v=1"></head>
 <body>
 <header class="header">
   <div class="brand">♛ HLR HQ <small>AI OPERATIONS MANAGER</small></div>
-  <a class="btn back" href="/hq-v2.html">← Return to HQ</a>
+  <a class="btn back" href="/hq-v2.html?view=hq">← Return to HQ</a>
 </header>
 <main>
   <div class="hero">
@@ -170,7 +170,7 @@ function showQueue(){
       buttons.append(action('Reject proposal',()=>reject(p),'btn red'));
     }
     if(role==='owner'&&p.status==='approved'&&p.action_type==='task_plan')buttons.append(action('Create internal task',()=>execute(p),'btn gold'));
-    if(p.status==='executed')buttons.append(el('a',{href:'/hq-v2.html',className:'btn'},'Open HQ tasks'));
+    if(p.status==='executed')buttons.append(el('a',{href:'/hq-v2.html?view=hq',className:'btn'},'Open HQ tasks'));
     if(buttons.children.length)card.append(buttons);
     root.append(card);
   }

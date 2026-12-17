@@ -149,7 +149,7 @@ th{color:#8d8da0;font-weight:700}
  .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 </style>
-<style>.rvbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}.rvbar label{flex:1;min-width:200px}.rvbar input{display:block;width:100%;box-sizing:border-box;margin-top:6px}.rvmuted{font-size:13px;color:var(--muted,#a4a8b5)}.rvmatches{display:grid;gap:8px}.rvmatch{width:100%;text-align:left;padding:12px;border:1px solid #7775;border-radius:8px;color:inherit;background:transparent;cursor:pointer}.rvmatch[aria-pressed=true]{border-color:#c9a567}.rvdetail{padding:18px;margin-top:16px;border:1px solid #7775;border-radius:12px}.rvdetail[hidden]{display:none!important}.rvhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.rvhead h2{margin:0}.rvtime{font-size:28px;font-weight:700;color:#c9a567}.rvgroup{margin:18px 0}.rvgroup h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em}.rvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.rvfield{padding:10px;border:1px solid #7774;border-radius:7px;min-width:0;overflow-wrap:anywhere}.rvfield small{display:block;color:var(--muted,#a4a8b5);margin-bottom:5px}.rvfield div{white-space:pre-wrap}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Courier+Prime:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/hlr-staff/staff-theme.css?v=1"></head>
+<style>.rvbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}.rvbar label{flex:1;min-width:200px}.rvbar input{display:block;width:100%;box-sizing:border-box;margin-top:6px}.rvmuted{font-size:13px;color:var(--muted,#a4a8b5)}.rvmatches{display:grid;gap:8px}.rvmatch{width:100%;text-align:left;padding:12px;border:1px solid #7775;border-radius:8px;color:inherit;background:transparent;cursor:pointer}.rvmatch[aria-pressed=true]{border-color:#c9a567}.rvdetail{padding:18px;margin-top:16px;border:1px solid #7775;border-radius:12px}.rvdetail[hidden]{display:none!important}.rvhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.rvhead h2{margin:0}.rvtime{font-size:28px;font-weight:700;color:#c9a567}.rvgroup{margin:18px 0}.rvgroup h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em}.rvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.rvfield{padding:10px;border:1px solid #7774;border-radius:7px;min-width:0;overflow-wrap:anywhere}.rvfield small{display:block;color:var(--muted,#a4a8b5);margin-bottom:5px}.rvfield div{white-space:pre-wrap}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Courier+Prime:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/hlr-staff/staff-theme.css?v=2"></head>
 <body>
 <div id="authView" class="loginwrap">
   <div class="card login">
@@ -217,31 +217,28 @@ th{color:#8d8da0;font-weight:700}
   </div>
   <div class="layout">
     <aside class="sidebar">
+      <a href="/legion.html" class="navbtn navhome" style="display:block;text-decoration:none">← Back to LEGION</a>
       <div class="navgroup">
-        <div class="navlabel">Command</div>
+        <div class="navlabel">Everyday</div>
         <button class="navbtn active" data-page="dashboard">⌂ Dashboard</button>
         <button class="navbtn" data-page="tasks">✓ Tasks</button>
-        <a href="/hq-ai-ops.html" class="navbtn" style="display:block;text-decoration:none">✦ AI Operations</a>
-        <a href="/legion.html" class="navbtn" style="display:block;text-decoration:none">◇ LEGION Intelligence</a>
-        <a href="/creator-suite/?v=20261211-team-beta" class="navbtn" style="display:block;text-decoration:none">◈ Creator Suite</a>
         <button class="navbtn" data-page="projects">◫ Projects</button>
         <button class="navbtn" data-page="opportunities">◎ Opportunities</button>
-      </div>
-      <div class="navgroup">
-        <div class="navlabel">Operations</div>
-        <button class="navbtn" data-page="rights">♬ Rights Vault</button>
         <button class="navbtn" data-page="meetings">◷ Meetings</button>
-        <button class="navbtn" data-page="analytics">⌁ Analytics</button>
-        <button class="navbtn" data-page="radio">◉ Radio</button>
-        <button class="navbtn" data-page="communications">✉ Communications</button>
-      </div>
-      <div class="navgroup">
-        <div class="navlabel">Company</div>
-        <button class="navbtn" data-page="artists">★ Artists</button>
+        <button class="navbtn" data-page="communications">✉ Messages</button>
         <button class="navbtn" data-page="team">♟ Team</button>
+      </div>
+      <details class="navgroup navmore">
+        <summary class="navlabel">More tools</summary>
+        <button class="navbtn" data-page="rights">♬ Rights Vault</button>
+        <button class="navbtn" data-page="artists">★ Artists</button>
+        <button class="navbtn" data-page="radio">◉ Radio</button>
+        <button class="navbtn" data-page="analytics">⌁ Analytics</button>
         <button class="navbtn" data-page="compensation">＄ Compensation</button>
         <button class="navbtn" data-page="activity">↯ Activity</button>
-      </div>
+        <a href="/hq-ai-ops.html" class="navbtn" style="display:block;text-decoration:none">✦ AI Operations</a>
+        <a href="/creator-suite/?v=20261211-team-beta" class="navbtn" style="display:block;text-decoration:none">◈ Creator Suite</a>
+      </details>
     </aside>
 
     <main class="main">
@@ -541,6 +538,9 @@ async function handleSession(s){
   $('#rolePill').textContent=(sp.role||'staff').replaceAll('_',' ').toUpperCase();
   $('#welcome').textContent='Welcome back, '+(sp.display_name||'HLR Staff')+'.';
   await loadAll();
+  // A link can open one section directly, e.g. LEGION's "My tasks" -> /hq-v2.html?view=hq#tasks
+  const startPage=location.hash.slice(1);
+  if(startPage&&$$('[data-page]').some(b=>b.dataset.page===startPage))nav(startPage);
 }
 $('#requestBtn').onclick=async()=>{
   const payload={user_id:session.user.id,email:session.user.email,full_name:$('#reqName').value.trim(),requested_role:$('#reqRole').value};
@@ -565,6 +565,7 @@ supabase.auth.onAuthStateChange(async(event,s)=>{
 function nav(page){
   $$('.page').forEach(x=>x.classList.add('hidden')); $('#page-'+page)?.classList.remove('hidden');
   $$('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+  const more=$('.navmore'); if(more&&more.querySelector('[data-page].active'))more.open=true;
 }
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
 window.openHqSection=page=>{if(['tasks','team','communications','rights','analytics'].includes(page))nav(page)};

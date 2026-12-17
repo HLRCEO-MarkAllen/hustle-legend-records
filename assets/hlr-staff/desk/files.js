@@ -22,7 +22,7 @@ export function fileControls(root,t,actor,db,save,makeURL){
           a.download=data.name;a.href=makeURL(blob);
           report.textContent='SHA-256 '+file.sha256;
           review.replaceChildren(a);
-          if(t.requester!==actor||t.phase!=='submitted')return;
+          if(t.requester!==actor||t.phase!=='submitted'||(t.pilot&&t.pilot.verdict!=='clear'))return;
           const note=field(review,'Review findings or rejection reason','textarea');note.required=true;
           for(const [label,p_accept] of [['Accept this version',true],['Reject and keep blocked',false]]){
             review.append(button(label,e=>{
@@ -36,7 +36,7 @@ export function fileControls(root,t,actor,db,save,makeURL){
   if(t.owner!==actor)return;
   const f=field(root,file.version?'Replacement file':'Supply review file','file');
   let token=crypto.randomUUID();f.onchange=()=>{token=crypto.randomUUID()};
-  root.append(node('p','Up to 16 MiB. New bytes require fresh review.','minor'),button('Send file to reviewer',async e=>{
+  root.append(node('p','Up to 16 MiB. New bytes require fresh review.','minor'),button(t.pilot?'Save file for clearance':'Send file to reviewer',async e=>{
     const selected=f.files[0],b=e.currentTarget,id=token;
     if(!selected?.size||selected.size>16777216){report.textContent='Select a file up to 16 MiB.';return}
     const reader=new FileReader();

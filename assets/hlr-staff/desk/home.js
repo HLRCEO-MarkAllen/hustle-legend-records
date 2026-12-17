@@ -1,8 +1,9 @@
+import {nextStep,pilotHome,pilotControls} from './autopilot.js?v=pilot1';
 import {node as n,button,field,briefControls} from './work.js';
-import {fileControls} from './files.js';
+import {fileControls} from './files.js?v=pilot1';
 import {thread} from './chat.js';
 import {syncDesk,syncCard} from './sync.js';
-import {studio,mediaControls,readyQueue} from './media.js';
+import {studio,mediaControls,readyQueue} from './media.js?v=pilot1';
 import {teamTools} from './team.js';
 
 const $=id=>document.getElementById(id);
@@ -65,6 +66,7 @@ function filterBox(placeholder,run){
 export function createDesk(db,staff,actor,refreshLibrary){
   const root=$('desk'),records=$('records'),box=$('taskBox'),owner=staff.role==='owner';
   const team=teamTools(records,db,staff,refreshLibrary);
+  let pilot=null;
   let page,serial=0,live=true,urls=[],people=[],jobs=[],notice='',group='open',busy=false;
   const name=id=>people.find(p=>p.id===id)?.name||'Team member';
   const url=blob=>{const u=URL.createObjectURL(blob);urls.push(u);return u};
@@ -90,11 +92,13 @@ export function createDesk(db,staff,actor,refreshLibrary){
     root.replaceChildren();root.hidden=records.hidden=true;
   }
   function needs(t){
+    if(t.pilot)return !!nextStep(t.pilot,actor);
     if(t.kind==='legacy')return t.approval_required?owner:t.owner===actor&&!['waiting','needs_review'].includes(t.phase);
     if(t.phase==='submitted'||(t.kind==='brief'&&t.phase!=='open')||(['radio','podcast'].includes(t.kind)&&t.phase==='changes'))return t.requester===actor;
     return t.owner===actor||t.delegate;
   }
   function action(t){
+    if(t.pilot)return nextStep(t.pilot,actor)||'View';
     if(t.delegate)return 'Check in';
     if(closed(t))return 'See details';
     if(t.approval_required)return owner?'Review task':'Waiting for approval';
@@ -163,8 +167,28 @@ export function createDesk(db,staff,actor,refreshLibrary){
       return r;
     }),true));
   }
+  async function showRequest(r,chat=false){
+    const body=panel(r.department==='visual'?'Missing visualizer':'Request');
+    body.textContent='Checking access…';
+    const args={p_id:r.id};
+    const [desk,note,task]=await Promise.all([db.rpc('legion_pilot_desk',args),db.rpc('legion_pilot_context',args),
+      r.department==='visual'&&r.recipient?db.rpc('legion_item',args):null]);
+    if(!live||!body.isConnected)return;
+    const item=desk.data?.items?.[0];
+    if(!item||task&&!task.data){body.textContent='This request is no longer available.';return}
+    body.replaceChildren();
+    item.context=note.data;
+    pilotControls(body,item,actor,name,save);
+    if(!task)return;
+    const t=task.data;
+    for(const h of t.history||[])body.append(n('p',name(h.actor)+' · '+plain(h.decision)+' · '+stamp(h.at_time)+'\n'+h.note,'memo'));
+    if(item.acknowledged)fileControls(body,{...t,pilot:item},actor,db,save,url);
+    thread(body,t,people,actor,db,save);
+    if(chat)body.querySelector('.thread').open=true;
+  }
   function view(t,chat=false){
     if(!live)return;
+    if(t.details?.pilot){showRequest({id:t.id,department:'visual',recipient:t.owner},chat);return}
     const body=panel(t.title);
     body.append(n('p',when(t)+' · '+(t.owner===actor?'For you':t.assignee_name||name(t.owner)),'minor'),n('p',t.output));
     if(t.kind==='legacy'){legacy(body,t);return}
@@ -228,6 +252,7 @@ export function createDesk(db,staff,actor,refreshLibrary){
     const focus=jobs.filter(t=>!closed(t)&&needs(t)),first=focus[0];
     const day=format(Date.now(),{weekday:'long',month:'long',day:'numeric'});
     root.append(n('div',day,'kicker'),heading('Hi, '+staff.display_name.trim().split(' ')[0]+'.',true));
+    if(pilot)pilotHome(root,pilot,db,actor,name,showRequest,save);
     const hero=n('section',null,'nextUp'),copy=n('div',null,'copy');
     const art=n('div',null,'vinyl');art.setAttribute('aria-hidden','true');
     art.append(n('div',null,'disc'));
@@ -242,6 +267,7 @@ export function createDesk(db,staff,actor,refreshLibrary){
     hero.append(copy,art);root.append(hero);
     const quick=n('div',null,'quick');
     for(const [target,label,key] of [['chat','Crew chat','chat'],['projects','Projects','project'],['alerts','My alerts','bell'],['tools','Find anything','search']]){
+      if(pilot&&target==='chat')continue;
       const a=link(target,label);a.prepend(icon(key));quick.append(a);
     }
     const cols=n('div',null,'columns'),todo=section('Up next','tasks'),news=section('Latest alerts','alerts');
@@ -322,16 +348,23 @@ export function createDesk(db,staff,actor,refreshLibrary){
     const pending=n('p','Loading your desk…','minor');root.append(pending);
     try{
       const needJobs=['tasks','command'].includes(key);
-      const [work,legacy,alerts]=await Promise.all([
+      const [work,legacy,alerts,automation]=await Promise.all([
         db.rpc('legion_my_work'),needJobs?readBoard():[],
         ['command','alerts'].includes(key)?db.from('hq_alerts').select('title,body,created_at').eq('recipient_user_id',actor)
-          .order('created_at',{ascending:false}).limit(30):null
+          .order('created_at',{ascending:false}).limit(30):null,
+        needJobs?db.rpc('legion_pilot_desk'):null
       ]);
       if(!live||version!==serial)return;
       pending.remove();
       if(work.error||work.data?.actor!==actor)throw Error('work');
       people=work.data.people;
       if(needJobs){
+        pilot=automation?.data?.items?automation.data:null;
+        for(const t of work.data.items){
+          if(!t.details?.pilot)continue;
+          t.pilot=pilot?.items.find(r=>r.id===t.id);
+          t.due=t.pilot?.deadline||t.details.deadline;
+        }
         const existing=legacy.map(t=>({...t,owner:t.assignee_user_id,phase:t.status,kind:'legacy',output:t.description||'',due:t.due_at}));
         jobs=[...work.data.items,...existing].sort((a,b)=>deadline(a)-deadline(b)||a.title.localeCompare(b.title));
         if(key==='tasks')showTasks();else showHome(alerts?.error?null:alerts?.data);
@@ -357,5 +390,5 @@ export function createDesk(db,staff,actor,refreshLibrary){
       if(key==='tools')showTools();
     }
   }
-  return {open,allowed,leave,dispose(){live=false;leave();team.dispose();jobs=[];people=[];box.oncancel=null}};
+  return {open,allowed,leave,dispose(){live=false;leave();team.dispose();pilot=null;jobs=[];people=[];box.oncancel=null}};
 }

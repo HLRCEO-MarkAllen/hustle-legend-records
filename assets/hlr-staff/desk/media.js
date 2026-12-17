@@ -32,6 +32,19 @@ function player(root,blob,label,makeURL){
   }
   root.append(link);
 }
+async function pairBytes(master,copy){
+  function encode(f){
+    if(!f?.size||f.size>16*1024*1024)throw Error('Each review WAV must be 16 MiB or smaller.');
+    return new Promise((resolve,reject)=>{
+      const read=new FileReader();
+      read.onerror=()=>reject(Error('Could not read the WAV.'));
+      read.onload=()=>resolve(read.result.split(',')[1]);
+      read.readAsDataURL(f);
+    });
+  }
+  return {p_master_bytes:await encode(master),p_copy_bytes:await encode(copy)};
+}
+
 export function studio(root,editions,save,makeURL){
   const panel=node('details',null,'card');
   panel.append(node('summary','Private podcast and radio edits'));
@@ -55,7 +68,7 @@ export function studio(root,editions,save,makeURL){
     d.append(node('p',episode.credit+' · insert at '+stamp(episode.insert_ms)+'\n'+song.credit+
       ' · '+stamp(song.in_ms)+' – '+stamp(song.out_ms)+'\nRadio window '+stamp(station.in_ms)+
       ' – '+stamp(station.out_ms)+' · '+station.peak_db+' dBFS','memo'),
-      node('p','Use a desktop for long recordings. Files stay on this device. Save both cuts and cues before registering. Hand them off privately through an authorized channel.','minor'));
+      node('p','Use a desktop for long recordings. Save both cuts and cues. Registering sends both WAVs for a private server check (16 MiB each). Only their fingerprints are kept.','minor'));
     if(edition.outputs){
       const revise=node('details');
       revise.append(node('summary','Replace files for this edit'),
@@ -65,9 +78,11 @@ export function studio(root,editions,save,makeURL){
       control(revise,'Register updated pair',async btn=>{
         if(!ok.checked)throw Error('Confirm the source clearances and cues.');
         const duration=song.out_ms-song.in_ms;
-        const master=await checkedWav(a.files[0],edition.outputs.episode_ms+duration);
-        const copy=await checkedWav(b.files[0],station.out_ms-station.in_ms+duration);
-        await save(btn,'legion_replace_pair',{p_id:edition.id,p_generation:edition.generation,p_master:master,p_copy:copy});
+        const master=a.files[0],copy=b.files[0];
+        await checkedWav(master,edition.outputs.episode_ms+duration);
+        await checkedWav(copy,station.out_ms-station.in_ms+duration);
+        await save(btn,'legion_put_cuts',{p_id:edition.id,p_generation:edition.generation,
+          p_episode_ms:edition.outputs.episode_ms,...await pairBytes(master,copy)});
       });
       d.append(revise);
     }
@@ -81,9 +96,10 @@ export function studio(root,editions,save,makeURL){
       for(const [name,blob] of Object.entries(files))player(results,blob,name,makeURL);
       if(!edition.outputs){
         const confirm=field(results,'I saved both WAVs and the cue sheet privately','checkbox');
-        control(results,'Register cuts for Ty and Danie',b=>{
+        control(results,'Register cuts for Ty and Danie',async b=>{
           if(!confirm.checked)throw Error('Save your files before leaving this screen.');
-          return save(b,'legion_register_edit',receipt);
+          return save(b,'legion_put_cuts',{p_id:edition.id,p_generation:0,p_episode_ms:receipt.p_episode_ms,
+            ...await pairBytes(files['podcast.wav'],files['radio.wav'])});
         },true);
       }
     },true);

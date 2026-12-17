@@ -146,3 +146,26 @@ body:has(dialog[open]){overflow:hidden}
  html[data-staff=legion] .top-actions button{padding:8px 6px}
  html[data-staff=legion] #tabs button{font-size:10px}
 }
+
+/* Reuse the staff desk type, colors, controls and existing narrow-screen navigation. */
+.desk .pilot{margin:16px 0;border:1px solid var(--ln);border-left:3px solid var(--hred);background:var(--p1);border-radius:9px;padding:18px}
+.desk .pilotAsk{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0 4px}
+.desk .pilotAsk input{margin:0}
+.desk .pilotGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+.desk .pilotEvent{font-size:13px;border-top:1px solid var(--ln);padding:9px 0;overflow:auto}
+.desk .pilot h3{margin:0 0 9px}
+html[data-staff=legion] .desk .pilotEvent button{float:right;font-size:12px;min-height:36px;padding:6px 10px;margin-left:6px}
+.desk .pilot .taskRow b{color:var(--bred);font-size:13px}
+.desk .receipts,.desk .pilotActions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.desk .receipts span{color:var(--mu);padding:7px;border:1px solid var(--ln);flex:1 1 96px;border-radius:6px}
+.desk .receipts .recorded{color:var(--iv);border-color:var(--mu)}
+.desk .pilotNote{margin:12px 0}
+@media(max-width:680px){.desk .pilot{padding:12px}.desk .pilot h2{font-size:21px}.desk .pilotGrid{grid-template-columns:1fr;gap:14px}}
+.desk .pilot .taskRow span:first-child{max-width:none;text-align:left;color:var(--iv);font-size:15px}
+.desk .pilot .taskRow b{max-width:38%;text-align:right}
+.desk .pilotGrid>div:first-child>div{max-height:330px;overflow:auto}
+.desk:has(.pilot) .quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.desk .pilotCrew::after{content:'→'}
+.desk .pilotGrid>div:last-child>div{max-height:240px;overflow:auto}
+@media(max-width:680px){.desk .pilotGrid>div:last-child>div{max-height:160px}}

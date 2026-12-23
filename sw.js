@@ -1,4 +1,4 @@
-const CACHE = 'hlr-app-v3';
+const CACHE = 'hlr-app-v4';
 const APP_SHELL = [
   '/app/',
   '/radio/',
@@ -15,7 +15,7 @@ const APP_SHELL = [
   '/radio/config.json',
   '/app/app.js',
   '/HLR%20Logo.png',
-  '/hlr-app.webmanifest'
+  '/manifest.webmanifest'
 ];
 
 self.addEventListener('install', (event) => {

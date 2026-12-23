@@ -173,3 +173,7 @@ body .btn.primary:hover{background:var(--redh)!important;border-color:var(--redh
 .case-track .case-panel{padding-bottom:clamp(60px,7vw,80px)!important}
 @media (max-width:640px){.pnote{right:auto;left:22px;bottom:14px}}
 .mnav{gap:2px 12px;font-size:15px;padding-inline:8px}
+
+/* Cleanup PR: intro Evidence Index cover must not dominate first screen on mobile / reduced motion */
+@media (max-width:760px){.pcover{display:none!important}}
+@media (prefers-reduced-motion:reduce){.pcover{display:none!important}}

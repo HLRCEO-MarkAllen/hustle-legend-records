@@ -8,8 +8,8 @@
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#080808">
     <link rel="canonical" href="https://hustlelegendrecords.com/radio/">
-    <link rel="icon" href="../HLR%20Logo.png" type="image/png">
-    <link rel="manifest" href="../hlr-app.webmanifest">
+    <link rel="icon" href="/HLR%20Logo.png" type="image/png">
+    <link rel="manifest" href="/manifest.webmanifest">
     <meta property="og:title" content="HLR Radio | Hustle Legend Records">
     <meta property="og:description" content="Independent music. Label-controlled programming. The radio layer of the Hustle Legend Records ecosystem.">
     <meta property="og:type" content="website">
@@ -40,7 +40,6 @@
             <summary>More</summary>
             <div>
               <a href="/radio/" aria-current="page">HLR Radio</a>
-              <a href="/podcast/">INVERTED TIME</a>
               <a href="/artists/">Artists</a>
               <a href="/team/">Meet the Team</a>
               <a href="/merch/">Shop</a>
@@ -56,18 +55,18 @@
       <header class="mast">
         <div class="spread">
           <div class="intro">
-            <div class="slug"><!-- COPY REVIEW RADIO 01 · label -->Hustle Legend Records · Station log</div>
+            <div class="slug">Hustle Legend Records · On-demand catalog playlist</div>
             <h1>HLR <em>Radio<svg class="scrawl" viewBox="0 0 298 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13Q63 1 183 4L166 5Q231 2 289 9L294 11Q241 8 202 11L224 12Q145 10 67 17L94 13Q49 13 5 17Z"/><path d="M5 9Q138 -6 279 6Q145 -2 5 11Z"/></svg></em></h1>
             <p class="small">Station Manager: <a href="../team/danielle-hein/">Danielle “Barb!3” Hein</a></p>
             <div class="actions">
               <a class="btn primary" href="#listen">OPEN PLAYER</a>
-              <a class="btn" href="../app/">OPEN HLR APP</a><button class="btn" id="copyLink" type="button">COPY STATION LINK</button>
+              <a class="btn" href="../app/">OPEN HLR APP</a><button class="btn" id="copyLink" type="button">COPY RADIO LINK</button>
             </div>
           </div>
           <div class="arrange" aria-hidden="true">
             <div class="unit">
               <div class="faceplate">
-                <div class="rack"><i></i><b>HLR <span>Radio</span></b><span class="lamp">On air</span><i></i>
+                <div class="rack"><i></i><b>HLR <span>Radio</span></b><span class="lamp">Catalog rotation</span><i></i>
                 </div>
                 <div class="tuner">
                   <div class="band">
@@ -93,25 +92,26 @@
       <div id="listen">
         <section class="section">
           <div class="wrap">
-            <div class="eyebrow">ON AIR</div>
-            <h2>The station runs the catalog.</h2>
+            <div class="eyebrow">HLR CATALOG ROTATION · ON DEMAND</div>
+            <h2>Press play. The catalog runs in rotation.</h2>
+            <p class="small">HLR Radio is an on-demand catalog playlist, not a synchronized broadcast — playback starts when you press play, and every listener hears their own rotation.</p>
             <div class="station">
               <article class="panel">
                 <div class="status">
-                  <span class="dot"></span> NOW PROGRAMMED</div>
-                <div class="nowTitle" id="nowTitle">Loading station…</div>
+                  <span class="dot"></span> NOW PLAYING</div>
+                <div class="nowTitle" id="nowTitle">Loading catalog…</div>
                 <div class="nowArtist" id="nowArtist">Mark Allen · Born 2 Be A Legend</div>
                 <div class="metaRow">
                   <span class="pill" id="rotationLabel">HLR CORE ROTATION</span><span class="pill" id="sourceBadge">SOURCE CHECK</span><span class="pill">INDEPENDENT HIP-HOP</span>
                 </div>
-                <p class="small" id="nowNote">Loading the HLR station manifest.</p>
+                <p class="small" id="nowNote">Loading the HLR catalog playlist.</p>
                 <div class="controls">
-                  <button class="btn primary" id="playDirect" type="button" hidden>PLAY HLR FEED</button><button class="btn" id="nextTrack" type="button">NEXT PROGRAMMED TRACK</button>
+                  <button class="btn primary" id="playDirect" type="button" hidden>PLAY HLR FEED</button><button class="btn" id="nextTrack" type="button">NEXT TRACK</button>
                   <a class="btn" id="storyLink" href="../tracks/">TRACK STORY</a>
                 </div>
                 <div class="direct" id="directWrap" hidden>
                   <audio id="directPlayer" controls preload="metadata"></audio>
-                  <p class="small">First-party HLR radio copy. The sales ZIP and production masters remain private.</p>
+                  <p class="small">First-party HLR radio copy. Sales-quality files and masters remain private.</p>
                 </div>
                 <div class="embed" id="spotifyFallback"><iframe title="Born 2 Be A Legend on Spotify" style="border-radius:12px" src="https://open.spotify.com/embed/album/117U2xbXj8zQxjXgxv13WI?utm_source=generator&amp;theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
@@ -119,12 +119,12 @@
               </article>
               <aside>
                 <div class="panel">
-                  <div class="eyebrow">STATION CLOCK</div>
+                  <div class="eyebrow">CENTRAL TIME</div>
                   <div class="clock" id="clock">--:--:--</div>
-                  <p class="small">Central Time · <span id="blockName">HLR programming</span></p>
+                  <p class="small"><span id="blockName">HLR catalog rotation</span> · rotation mood by time of day</p>
                 </div>
                 <div class="panel">
-                  <div class="eyebrow">PROGRAM BLOCKS</div>
+                  <div class="eyebrow">ROTATION MOODS</div>
                   <div class="schedule">
                     <div class="slot">
                       <div class="slotTime">12 AM</div>
@@ -159,31 +159,31 @@
         <section class="section">
           <div class="wrap">
             <div class="eyebrow">FULL ALBUM ROTATION</div>
-            <h2>All 20 chapters are in the station engine.</h2>
+            <h2>All 20 chapters are in the rotation.</h2>
             <div class="queue" id="queue">
             </div>
           </div>
         </section>
         <section class="section">
           <div class="wrap">
-            <div class="eyebrow">INFRASTRUCTURE</div>
+            <div class="eyebrow">HOW IT WORKS</div>
             <h2>HLR owns the experience.</h2>
-            <p class="lead">The HLR-controlled radio layer: programming, catalog routing, station clock and direct first-party playback from dedicated HLR radio copies of Born 2 Be A Legend.</p>
+            <p class="lead">The HLR-controlled radio layer: on-demand catalog rotation and direct first-party playback from dedicated HLR radio copies of Born 2 Be A Legend.</p>
             <div class="roadmap">
               <div class="road">
-                <strong>20-track manifest</strong><span>Every B2BAL track has a station identity and direct media slot.</span>
+                <strong>20-track catalog</strong><span>Every B2BAL track is in the rotation with its own story page.</span>
               </div>
               <div class="road">
-                <strong>Source adapter</strong><span>One switch moves playback from Spotify fallback to HLR-hosted radio copies.</span>
+                <strong>Direct playback</strong><span>Tracks play from HLR-hosted radio copies, with Spotify as a fallback.</span>
               </div>
               <div class="road">
-                <strong>Private-source rule</strong><span>The customer ZIP and masters stay out of the public repository.</span>
+                <strong>Catalog, not masters</strong><span>You hear dedicated radio copies; sales-quality files and masters stay private.</span>
               </div>
               <div class="road">
-                <strong>App integration</strong><span>The installed HLR app routes directly into this same station engine.</span>
+                <strong>App integration</strong><span>The installed HLR app routes directly into this same catalog rotation.</span>
               </div>
             </div>
-            <p class="small">Full 20-track B2BAL station manifest loaded. Direct HLR playback is live from dedicated 96 kbps radio derivatives while sales-quality files and masters remain private.</p>
+            <p class="small">All 20 B2BAL tracks are in the rotation. Playback uses dedicated 96 kbps radio copies while sales-quality files and masters remain private.</p>
             <div class="notice">
               <strong>Rights rule:</strong> direct transmission should use only recordings HLR has the right to stream. Third-party recordings can create separate licensing obligations.</div>
           </div>
@@ -192,7 +192,6 @@
       <div class="wrap actions utilities">
         <a class="btn" href="/podcast/">HLR PODCAST</a>
         <a class="btn" href="../tracks/">20-TRACK CATALOG</a>
-        <a class="btn" href="./admin/">STAFF CONTROL ROOM</a>
       </div>
     </main>
     <footer class="hlr-shell-foot" id="footer" data-hlr-shell>
@@ -220,7 +219,7 @@
             <h2>Connect</h2>
             <a href="https://www.instagram.com/hustlelegendrecords">Instagram</a>
             <a href="https://www.youtube.com/@hustlelegendrecords">YouTube</a>
-            <a href="https://www.tiktok.com/@marka4586">TikTok</a>
+            <a href="https://www.tiktok.com/@marka4586">TikTok</a><a href="https://open.spotify.com/artist/5sIqloiBKCND1N1PkjHpzp">Spotify</a><a href="https://music.apple.com/us/artist/mark-allen/1896340636">Apple Music</a>
           </section>
           <section>
             <h2>More from this page</h2>
@@ -236,7 +235,6 @@
           <p class="hlr-foot-note">℗ &amp; © 2026 Hustle Legend Records</p>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
-          <a href="https://hustlelegendrecords.com/hq-v2.html">Staff Login</a>
         </div>
       </div>
     </footer>

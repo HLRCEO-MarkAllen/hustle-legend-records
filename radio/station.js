@@ -145,7 +145,7 @@
 
     if (nowTitle) nowTitle.textContent = track.title;
     if (nowArtist) nowArtist.textContent = `${state.catalog.artist} · ${state.catalog.album}`;
-    if (nowNote) nowNote.textContent = notes[track.slug] || 'Part of the Born 2 Be A Legend station rotation.';
+    if (nowNote) nowNote.textContent = notes[track.slug] || 'Part of the Born 2 Be A Legend catalog rotation.';
     if (storyLink) storyLink.href = track.story;
     renderQueue();
 
@@ -197,7 +197,7 @@
       updateClock();
     } catch (error) {
       if (nowTitle) nowTitle.textContent = 'HLR Radio';
-      if (nowNote) nowNote.textContent = 'The station manifest could not load. Refresh the page to retry.';
+      if (nowNote) nowNote.textContent = 'The catalog playlist could not load. Refresh the page to retry.';
       if (sourceBadge) sourceBadge.textContent = 'SOURCE ERROR';
       if (sourceNote) sourceNote.textContent = 'Playback source unavailable. Refresh the page to retry.';
       console.error(error);

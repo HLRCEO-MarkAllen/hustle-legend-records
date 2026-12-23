@@ -1,6 +1,19 @@
 User-agent: *
 Allow: /
-Disallow: /hq/
+Disallow: /legion.html
+Disallow: /hq-ai-ops.html
+Disallow: /hq.html
 Disallow: /hq-v2.html
+Disallow: /hq/
+Disallow: /radio/admin/
+Disallow: /podcast/manage/
+Disallow: /podcast/studio/
+Disallow: /team/schema.sql
+Disallow: /team/workspace/
+Disallow: /creator-suite/
+Disallow: /client-balance/
+Disallow: /tools/
+Disallow: /docs/
+Disallow: /sql/
 
 Sitemap: https://hustlelegendrecords.com/sitemap.xml

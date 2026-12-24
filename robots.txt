@@ -6,14 +6,18 @@ Disallow: /hq.html
 Disallow: /hq-v2.html
 Disallow: /hq/
 Disallow: /radio/admin/
+Disallow: /radio/INGEST.md
 Disallow: /podcast/manage/
 Disallow: /podcast/studio/
 Disallow: /team/schema.sql
 Disallow: /team/workspace/
+Disallow: /team/client.js
+Disallow: /team/team.js
 Disallow: /creator-suite/
 Disallow: /client-balance/
 Disallow: /tools/
 Disallow: /docs/
 Disallow: /sql/
+Disallow: /assets/hlr-staff/
 
 Sitemap: https://hustlelegendrecords.com/sitemap.xml

@@ -166,6 +166,21 @@ body.hlr-nav6-lock{overflow:hidden}
 .hlr-shell-foot.hlr-foot6-in .hlr-foot-groups>section,
 .hlr-shell-foot.hlr-foot6-in .hlr-foot-signature,
 .hlr-shell-foot.hlr-foot6-in .hlr-foot-bottom{opacity:1;transform:none}
+/* Slide-over end state must outrank odd/even start transforms (specificity fix:
+   without this, sections stayed translated +-44px and cropped on mobile). */
+.hlr-shell-foot.hlr-foot6-init.hlr-foot6-in .hlr-foot-groups>section:nth-child(odd),
+.hlr-shell-foot.hlr-foot6-init.hlr-foot6-in .hlr-foot-groups>section:nth-child(even){transform:none}
+/* Footer overflow guard: columns can always shrink, long email wraps. */
+.hlr-shell-foot,.hlr-shell-foot *{box-sizing:border-box}
+.hlr-shell-foot .hlr-foot-inner{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3vw,24px)}
+.hlr-shell-foot .hlr-foot-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:clamp(20px,3vw,36px)}
+.hlr-shell-foot .hlr-foot-groups>section{min-width:0}
+.hlr-shell-foot h2,.hlr-shell-foot section>a{overflow-wrap:anywhere;word-break:break-word}
+.hlr-shell-foot section>a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-all}
+@media(max-width:600px){
+  .hlr-shell-foot .hlr-foot-inner{padding-inline:16px}
+  .hlr-shell-foot .hlr-foot-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+}
 .hlr-shell-foot.hlr-foot6-in .hlr-foot-groups>section:nth-child(2){transition-delay:.08s}
 .hlr-shell-foot.hlr-foot6-in .hlr-foot-groups>section:nth-child(3){transition-delay:.16s}
 .hlr-shell-foot.hlr-foot6-in .hlr-foot-groups>section:nth-child(4){transition-delay:.24s}

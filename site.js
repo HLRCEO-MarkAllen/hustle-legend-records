@@ -2,5 +2,5 @@
 
 /* HLR Nav Six loader — pill morph / circle reveal / side drawer / chamfered panel / curtain / search drop */
 (()=>{if(document.querySelector('link[href*="/assets/hlr-nav/nav-six.css"]'))return;
-const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/hlr-nav/nav-six.css?v=1';document.head.appendChild(l);
-const s=document.createElement('script');s.src='/assets/hlr-nav/nav-six.js?v=1';s.defer=true;document.body.appendChild(s);})();
+const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/hlr-nav/nav-six.css?v=2';document.head.appendChild(l);
+const s=document.createElement('script');s.src='/assets/hlr-nav/nav-six.js?v=2';s.defer=true;document.body.appendChild(s);})();

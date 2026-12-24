@@ -16,3 +16,13 @@
 .map-pin:active,.primary:active,.secondary:active,.theme:active{transform:scale(.98)}
 @media(hover:hover) and (pointer:fine){.photo{transition:translate .25s cubic-bezier(.16,.8,.36,1),box-shadow .25s}.photo:hover{translate:0 -5px;box-shadow:0 18px 38px #000a}}
 @media(prefers-reduced-motion:reduce){.file-link:hover span,.file-link:focus-visible span,.theme[aria-pressed="true"],.map-pin:active,.primary:active,.secondary:active,.theme:active{transform:none}.photo:hover{translate:none}}
+
+/* Mobile audit 2026-12-24: at phone widths the 680px board hid Acts II/IV
+   behind a nested pan. Stack the four acts in one column instead. */
+@media(max-width:640px){
+.map-viewport{max-height:none;overflow:visible}
+.map-plane{min-width:0;padding:14px}
+.map-grid{grid-template-columns:1fr;gap:20px}
+.map-plane:before,.map-plane:after{display:none}
+.map-center{display:none}
+}

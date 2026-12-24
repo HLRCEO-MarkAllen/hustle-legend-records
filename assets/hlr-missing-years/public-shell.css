@@ -60,3 +60,14 @@
 .chapter .paperlink{background-image:linear-gradient(90deg,#a3161d,#a3161d);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .28s ease-out}
 .chapter .paperlink:hover,.chapter .paperlink:focus-visible{background-size:100% 2px}
 @media(prefers-reduced-motion:reduce){.hlr-shell-nav>a,.hlr-shell-more>summary,.hlr-shell-more>summary:after,.hlr-shell-more>div a,.hlr-shell-foot section>a,.chapter .ph,.chapter .paperlink{transition:none!important}.hlr-shell-foot section>a:hover,.chapter .ph:hover{translate:none}}
+
+/* Mobile audit 2026-12-24: keep shell header on one row at phone widths
+   (brand + Music/Artist/More + search/menu wrapped into a two-row stack). */
+@media(max-width:640px){
+.hlr-shell-inner{padding:8px 10px;gap:6px;flex-wrap:nowrap}
+.hlr-shell-brand{min-width:0;flex:none}
+.hlr-shell-brand img{height:34px}
+.hlr-shell-nav{flex-wrap:nowrap;gap:6px 9px;font-size:14px}
+.hlr-shell-nav .hlr-nav6-btn{min-width:40px;padding:8px}
+.hlr-shell-nav>a,.hlr-shell-more>summary{white-space:nowrap}
+}

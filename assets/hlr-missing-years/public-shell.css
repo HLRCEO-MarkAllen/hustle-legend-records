@@ -72,3 +72,8 @@
 .hlr-shell-nav .hlr-nav6-btn{min-width:44px;min-height:44px;padding:8px}
 .hlr-shell-nav>a,.hlr-shell-more>summary{white-space:nowrap}
 }
+
+/* MP-19 draft: 44px tap targets for inline links on home/press/artist/merch only.
+   Shop (Fourthwall) footer TikTok @marka4ll is native Fourthwall field, not in this repo;
+   verified intended handle is @marka4586 (site links already correct). */
+body.home-page p a,body.home-page figcaption a,body.press-page p a,body.press-page li a,body.case-artists-mark-allen p a,body.case-artists-mark-allen .ma-business-email a,body.merch-page p a,body.merch-page li a{display:inline-flex;align-items:center;min-height:44px}

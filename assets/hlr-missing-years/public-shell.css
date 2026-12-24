@@ -44,3 +44,19 @@
 .hlr-shell-foot .hlr-foot-bottom a{color:#bdb3a3}
 .hlr-shell-foot .hlr-foot-note{flex:0 1 auto}
 @media(max-width:600px){.hlr-shell-foot .hlr-foot-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.hlr-shell-foot .hlr-foot-inner{padding-bottom:calc(30px + var(--bar,0px))}.hlr-shell-foot .hlr-foot-note{flex-basis:100%}}
+
+/* HLR public micro-interactions: restrained, CSS-only and keyboard/touch friendly.
+   No hidden content, fake send states, pointer tracking or layout changes. */
+.hlr-shell-nav>a:not(.hlr-shell-brand),.hlr-shell-more>summary{background-image:linear-gradient(90deg,#f58082,#f58082);background-position:0 calc(100% - 5px);background-repeat:no-repeat;background-size:0 2px;transition:background-size .25s ease-out,color .18s}
+.hlr-shell-nav>a:hover,.hlr-shell-nav>a:focus-visible,.hlr-shell-more>summary:hover,.hlr-shell-more>summary:focus-visible,.hlr-shell-nav>a[aria-current=page]{background-size:100% 2px;text-decoration:none}
+.hlr-shell-more>summary:after{width:12px;height:12px;border:0;background:linear-gradient(currentColor,currentColor) center/10px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 10px no-repeat;transform:rotate(0);transition:transform .25s cubic-bezier(.16,.8,.36,1)}
+.hlr-shell-more[open]>summary:after{transform:rotate(45deg)}
+.hlr-shell-more>div a{transition:background-color .2s,color .2s}
+.hlr-shell-more>div a:hover,.hlr-shell-more>div a:focus-visible{background-color:#35201e}
+.hlr-shell-foot section>a{transition:color .18s,translate .22s cubic-bezier(.16,.8,.36,1)}
+.hlr-shell-head a:active,.hlr-shell-foot a:active,.hlr-shell-more>summary:active{color:#f58082}
+@media(hover:hover) and (pointer:fine){.hlr-shell-foot section>a:hover{translate:3px 0}.chapter .ph{transition:translate .3s cubic-bezier(.16,.8,.36,1)}.chapter .ph:hover{translate:0 -4px}}
+/* A drawn pen line for existing editorial links; leave their original borders and hit areas intact. */
+.chapter .paperlink{background-image:linear-gradient(90deg,#a3161d,#a3161d);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .28s ease-out}
+.chapter .paperlink:hover,.chapter .paperlink:focus-visible{background-size:100% 2px}
+@media(prefers-reduced-motion:reduce){.hlr-shell-nav>a,.hlr-shell-more>summary,.hlr-shell-more>summary:after,.hlr-shell-more>div a,.hlr-shell-foot section>a,.chapter .ph,.chapter .paperlink{transition:none!important}.hlr-shell-foot section>a:hover,.chapter .ph:hover{translate:none}}

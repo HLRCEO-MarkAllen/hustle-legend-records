@@ -23,6 +23,17 @@
     <link rel="stylesheet" href="/assets/hlr-missing-years/archive.css?v=handwriting-1">
     <link rel="stylesheet" href="/assets/hlr-missing-years/public-shell.css?v=footer-2" data-hlr-shell>
     <link rel="stylesheet" href="/assets/hlr-pages/podcast.css">
+    <link rel="stylesheet" href="/assets/hlr-nav/nav-six.css?v=2">
+    <style>
+      /* INVERTED TIME identity: deep purple + chrome, distinct from Mark gold / Nick neon */
+      .podcast-page{--ty-purple:#7c3aed;--ty-violet:#a78bfa;--ty-chrome:#e5e7eb}
+      .podcast-page .mast{background:radial-gradient(ellipse at 80% 66%,rgba(124,58,237,.55),transparent 57%),linear-gradient(105deg,#0b0616 30%,#1c1033 83%)}
+      .podcast-page .host-profile{border-top:3px solid var(--ty-purple)}
+      .podcast-page .host-role{color:var(--ty-violet);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+      .podcast-page .station-feature .btn{margin:6px 8px 6px 0}
+      .podcast-page .actions{display:flex;flex-wrap:wrap;gap:10px}
+      @media(max-width:560px){.podcast-page .station-feature .btn{width:100%;margin-inline:0}}
+    </style>
     <script src="/assets/hlr-missing-years/public-shell.js" defer data-hlr-shell></script>
   <link rel="manifest" href="/manifest.webmanifest"></head>
   <body class="podcast-page">
@@ -92,7 +103,6 @@
           <p>Follow <a href="https://www.instagram.com/hustlelegendrecords" target="_blank" rel="noopener noreferrer">@hustlelegendrecords</a> and the HLR YouTube channel for the Episode 1 announcement, or shop HLR merch in the Fourthwall store, where email signup currently lives at checkout/newsletter opt-in.</p>
           <a class="btn primary" href="https://www.youtube.com/@hustlelegendrecords" target="_blank" rel="noopener noreferrer">HLR YouTube</a>
           <a class="btn" href="/merch/">Shop HLR merch</a>
-          <a class="btn" href="https://hustlelegendrecords-shop.fourthwall.com" target="_blank" rel="noopener noreferrer">Fourthwall store</a>
           <a class="btn" href="/radio/">Listen to HLR Radio</a>
         </div>
       </section>
@@ -163,6 +173,7 @@
       </div>
     </footer>
     <script src="/podcast/public.js?v=inverted-time-2" defer></script>
+    <script src="/assets/hlr-nav/nav-six.js?v=2" defer></script>
     <script src="/site.js" defer></script>
   </body>
 </html>

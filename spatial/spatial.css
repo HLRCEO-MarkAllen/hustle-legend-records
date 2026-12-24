@@ -26,3 +26,5 @@
 .map-plane:before,.map-plane:after{display:none}
 .map-center{display:none}
 }
+/* Tap targets 2026-12-24 */
+.brand{min-height:44px}.footer a{display:inline-flex;align-items:center;min-height:44px}

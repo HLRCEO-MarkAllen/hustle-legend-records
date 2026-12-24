@@ -371,3 +371,6 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--bred)}:focus-visible{ou
   .nick-weather,.nick-bio>.nick-weather,.nick-records>.nick-weather{mask-image:linear-gradient(180deg,#0001 3%,#0007 37%,#000 74%)}
   .nick-lightning{width:72%}
 }
+/* Tap targets 2026-12-24 */
+.nick-skip{padding:14px 16px}.nick-skip:focus{padding:14px 16px}.nick-top a,.nick-contact a{display:inline-flex;align-items:center;min-height:44px}.nick-contact a{overflow-wrap:anywhere}.nick-weather-control{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.nick-weather-control input{width:20px;height:20px;flex:none}
+.nv a{display:inline-flex;align-items:center;min-height:44px}

@@ -64,10 +64,11 @@
 /* Mobile audit 2026-12-24: keep shell header on one row at phone widths
    (brand + Music/Artist/More + search/menu wrapped into a two-row stack). */
 @media(max-width:640px){
-.hlr-shell-inner{padding:8px 10px;gap:6px;flex-wrap:nowrap}
-.hlr-shell-brand{min-width:0;flex:none}
+.hlr-shell-inner{padding:8px;gap:4px;flex-wrap:nowrap}
+.hlr-shell-brand{min-width:44px;min-height:44px;flex:none}
 .hlr-shell-brand img{height:34px}
-.hlr-shell-nav{flex-wrap:nowrap;gap:6px 9px;font-size:14px}
-.hlr-shell-nav .hlr-nav6-btn{min-width:40px;padding:8px}
+.hlr-shell-nav{flex-wrap:nowrap;gap:6px;column-gap:6px;font-size:14px}
+.hlr-shell-nav .hlr-nav6-actions{gap:6px;margin-left:0}
+.hlr-shell-nav .hlr-nav6-btn{min-width:44px;min-height:44px;padding:8px}
 .hlr-shell-nav>a,.hlr-shell-more>summary{white-space:nowrap}
 }

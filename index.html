@@ -45,7 +45,7 @@ a{color:#F2EBDD;text-decoration:none;transition:color 200ms ease}a:hover{color:#
 .torn{height:40px;background:url(/assets/hlr-lyric-home/notebook-854c8046b2d3.png) center/2400px 40px repeat-x;position:relative;z-index:3;margin:-20px 0}
 /* ruled notebook paper: blue rules + red margin + real paper scan */
 .ruled{background-color:#EFE6D4;background-image:linear-gradient(90deg,transparent 0,transparent 63px,rgba(163,22,29,.35) 63px,rgba(163,22,29,.35) 65px,transparent 65px),repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(31,58,147,.13) 35px,rgba(31,58,147,.13) 36px),url(/assets/hlr-lyric-home/notebook-d78a08ee1d57.png)}
-.nav a{padding:6px 0;border-bottom:3px solid transparent}.nav a:hover{border-color:#A3161D;color:#F2EBDD}
+.nav a{padding:8px 0;border-bottom:3px solid transparent}.nav a:hover{border-color:#A3161D;color:#F2EBDD}
 .buy{transition:background-color 200ms ease}.buy:hover{background:#8A0F15 !important;color:#FFFFFF !important}
 .paperlink:hover{color:#A3161D !important}
 a:focus-visible,button:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px}.ruled a:focus-visible,.ruled button:focus-visible{outline-color:#121110}
@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #F2EBDD;outline-offset:3p
 /* export additions */
 .more-hidden .more{display:none !important}
 [hidden]{display:none !important}
-.skip{position:absolute;left:-9999px;top:0;background:#F2EBDD;color:#121110;padding:10px 16px;z-index:50}.skip:focus{left:16px}
+.skip{position:absolute;left:-9999px;top:0;background:#F2EBDD;color:#121110;padding:13px 16px;z-index:50}.skip:focus{left:16px}
 
 /* The listening exhibit: polished pocket player, not a decorative mockup. */
 .hlr-deck-section{position:relative;isolation:isolate;background-color:#141212}
@@ -126,8 +126,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #F2EBDD;outline-offset:3p
 .pod-center:after{content:"";width:6px;height:6px;border-radius:50%;background:#908b87;box-shadow:0 1px 0 #fff9}
 .pod-wheel .ic-pause,.hlr-deck.is-playing .ic-play{display:none}.hlr-deck.is-playing .ic-pause{display:block}
 .pod-select{display:grid;gap:6px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.pod-select select{display:block;width:100%;min-height:39px;padding:5px 7px;color:#352e2c;background:#fdfbf6;border:1px solid #a9a29d;border-radius:6px;font:600 13px Inter,sans-serif}
-.pod-stream{display:block;margin:10px 0 0;text-align:center;font:600 12px Inter,sans-serif;color:#702421;text-decoration:underline;text-underline-offset:3px}
+.pod-select select{display:block;width:100%;min-height:44px;padding:5px 7px;color:#352e2c;background:#fdfbf6;border:1px solid #a9a29d;border-radius:6px;font:600 13px Inter,sans-serif}
+.pod-stream{display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px 0 0;text-align:center;font:600 12px Inter,sans-serif;color:#702421;text-decoration:underline;text-underline-offset:3px}
 .hlr-deck-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:650px){.hlr-deck-wrap{grid-template-columns:1fr;gap:20px}.hlr-deck-label{text-align:center}.hlr-deck-label h2{margin-bottom:9px}.pod-notice{margin:5px 0 0}.hlr-deck{width:min(100%,285px)}}
 
@@ -225,8 +225,8 @@ html{scroll-padding-block:88px}
 <p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.6; color: #CFC3AC">Mark Allen's comeback album. Personal storytelling and independent hip-hop, out now on Hustle Legend Records.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 6px">
 <a class="buy hbuy" href="/buy/?utm_source=hlr_lyric_book&amp;utm_medium=referral&amp;utm_campaign=direct_album" style="background: #B3121B; color: #FFFFFF; padding: 16px 34px; font-family: Anton, Impact, sans-serif; font-size: 28px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap">Buy the album · $9.99 ↗</a>
-<a href="/start/" style="font-family: Anton, Impact, sans-serif; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 3px solid #A3161D; padding-bottom: 4px">Listen to the album</a>
-<a href="https://hustlelegendrecords-shop.fourthwall.com/" target="_blank" rel="noopener" style="font-family: Anton, Impact, sans-serif; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; color: #E4D6AF; border-bottom: 3px solid #C6932D; padding-bottom: 4px">Shop merch &#8599;</a>
+<a href="/start/" style="font-family: Anton, Impact, sans-serif; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 3px solid #A3161D; padding-top: 4px; padding-bottom: 6px">Listen to the album</a>
+<a href="https://hustlelegendrecords-shop.fourthwall.com/" target="_blank" rel="noopener" style="font-family: Anton, Impact, sans-serif; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; color: #E4D6AF; border-bottom: 3px solid #C6932D; padding-top: 4px; padding-bottom: 6px">Shop merch &#8599;</a>
 </div>
 <div aria-label="Stream Born 2 Be A Legend" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; max-width: 560px">
 <a href="https://open.spotify.com/album/117U2xbXj8zQxjXgxv13WI" style="flex: 1 1 140px; text-align: center; border: 1px solid #C6932D; color: #E4D6AF; padding: 10px 18px; font-family: Anton, Impact, sans-serif; font-size: 18px; letter-spacing: 1px; text-transform: uppercase">Spotify</a>
@@ -296,7 +296,7 @@ html{scroll-padding-block:88px}
 <p class="write" style="margin: 0; font-family: 'Nothing You Could Do', cursive; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.3; color: #1F3A93">Taken when I escaped.</p>
 <svg class="uline draw" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true" style="max-width: 340px; margin-top: -10px"><path pathLength="1" d="M2 8 C 90 2, 180 12, 270 6 S 370 5, 398 9" fill="none" stroke="#A3161D" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
 <p style="margin: 0; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.65; color: #2A2520; max-width: 32em">This photograph inspired the track <strong>“5 Years Later…”</strong>, track one on <em>Born 2 Be A Legend</em>.</p>
-<a class="paperlink" href="/songs/5-years-later/" style="align-self: flex-start; color: #121110; font-family: Anton, Impact, sans-serif; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 3px solid #A3161D; padding-bottom: 4px; margin-top: 6px">Hear “5 Years Later…” ↗</a>
+<a class="paperlink" href="/songs/5-years-later/" style="align-self: flex-start; color: #121110; font-family: Anton, Impact, sans-serif; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 3px solid #A3161D; padding-top: 4px; padding-bottom: 6px; margin-top: 6px">Hear “5 Years Later…” ↗</a>
 </div>
 <figure class="ph lift" style="margin: 0; position: relative; order: 1; justify-self: end; width: 100%; max-width: 460px">
 <div style="position: relative; background: #FFFFFF; padding: 14px 14px 18px; box-shadow: 0 22px 44px rgba(40,30,20,0.35); transform: rotate(2deg)">
@@ -323,7 +323,7 @@ html{scroll-padding-block:88px}
 <h3 id="come-up-heading" style="margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,5.8vw,86px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere">The Come-Up.</h3>
 <p style="margin:0;font-family:'Nothing You Could Do',cursive;font-size:clamp(24px,2.5vw,34px);line-height:1.3;color:#1F3A93">Look where I am now.</p>
 <p style="margin:0;font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:#2A2520;max-width:32em">After I escaped, I had the chance to rebuild. Today I'm surrounded by friends, building Hustle Legend Records together. This is what the comeback became.</p>
-<a class="paperlink" href="/team/" style="align-self:flex-start;color:#121110;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:3px solid #A3161D;padding-bottom:4px;margin-top:6px">Meet the team ↗</a>
+<a class="paperlink" href="/team/" style="align-self:flex-start;color:#121110;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:3px solid #A3161D;padding-top:4px;padding-bottom:6px;margin-top:6px">Meet the team ↗</a>
 </div>
 </article>
 </div>
@@ -382,7 +382,7 @@ html{scroll-padding-block:88px}
 </ul>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #CFC3AC">Download the album for personal listening and support Mark Allen directly. Delivered by email once payment is verified.</p>
 <a class="buy abuy" href="/buy/?utm_source=hlr_lyric_book&amp;utm_medium=referral&amp;utm_campaign=direct_album" style="align-self: flex-start; background: #B3121B; color: #FFFFFF; padding: 16px 32px; font-family: Anton, Impact, sans-serif; font-size: 28px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap">Buy the album · $9.99 ↗</a>
-<div style="font-size: 16px; color: #CFC3AC">Rather stream it first? <a href="https://open.spotify.com/album/117U2xbXj8zQxjXgxv13WI" style="text-decoration: underline">Spotify</a> · <a href="https://audiomack.com/hustlelegendrecords" style="text-decoration: underline">Audiomack</a></div>
+<div style="font-size: 16px; color: #CFC3AC">Rather stream it first? <a href="https://open.spotify.com/album/117U2xbXj8zQxjXgxv13WI" style="text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px">Spotify</a> · <a href="https://audiomack.com/hustlelegendrecords" style="text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px">Audiomack</a></div>
 </div>
 </div>
 </section>

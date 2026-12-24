@@ -2,7 +2,7 @@
    Same tokens, type, paper, torn strip, stamp, Polaroid and tape as the live homepage (PR #55).
    Loaded after track.css / track-story.css and each page's own <style>, so it restyles them without touching content. */
 :root{color-scheme:dark;--bk:#0A0A0A;--iv:#F1E9DA;--red:#D7141E;--redh:#B00F18;--bred:#FF333D;--alb:#A80F17;--wg:#CFC7B8;--ink:#4A453C;--r1:#2E2E2E;--r2:#3A3A3A;--r3:#5A5A5A;
---osw:Oswald,'Arial Narrow','Roboto Condensed',sans-serif;--mono:'Courier Prime','Courier New',monospace;--typed:'Special Elite','Courier Prime',monospace;--bl:UnifrakturMaguntia,'Old English Text MT',serif;--hand:Caveat,cursive;
+--osw:Oswald,'Arial Narrow','Roboto Condensed',sans-serif;--mono:'Courier Prime','Courier New',monospace;--typed:'Special Elite','Courier Prime',monospace;--hand:Caveat,'Segoe Print','Bradley Hand',cursive;--bl:var(--hand);
 /* old theme variables, remapped so any rule still using them turns red/ivory */
 --bg:#0A0A0A;--text:#F1E9DA;--muted:#CFC7B8;--gold:#FF333D;--gold2:#FF8A8F;--line:#3A3A3A;--panel:#121010;--panel2:#1a0c0d}
 html{color-scheme:dark;scroll-padding-top:120px}
@@ -45,7 +45,7 @@ body.case-track>main,body.case-track>.wrap{width:min(960px,calc(100% - 40px));ma
 .case-stamp{display:inline-block;margin:0 0 14px!important;font:400 clamp(15px,2.2vw,20px)/1.2 var(--typed)!important;letter-spacing:2px!important;color:var(--bred)!important;border:3px solid var(--bred)!important;padding:8px 14px 6px!important;transform:rotate(-4deg);text-transform:uppercase;background:none!important}
 .case-panel .tag,.case-track .tag,.case-panel .trackno{display:block;margin:4px 0 0!important;font:400 13px/1.5 var(--typed)!important;letter-spacing:2px!important;color:var(--wg)!important;text-transform:uppercase}
 .case-panel .trackno{color:var(--bred)!important}
-.case-panel h1,body.case-track h1,body.case-archive h1{font:400 clamp(58px,10vw,124px)/.92 var(--bl)!important;letter-spacing:0!important;color:var(--iv)!important;margin:10px 0 16px!important;text-shadow:0 4px 18px rgba(0,0,0,.8)!important;overflow-wrap:anywhere}
+.case-panel h1,body.case-track h1,body.case-archive h1{font:700 clamp(48px,9.5vw,110px)/1.02 var(--hand)!important;letter-spacing:0!important;color:var(--iv)!important;margin:10px 0 16px!important;text-shadow:0 4px 18px rgba(0,0,0,.8)!important;overflow-wrap:anywhere}
 .case-panel .lead,.lead{font-size:clamp(17px,2.2vw,21px)!important;line-height:1.55!important;color:var(--wg)!important;max-width:58ch;margin:0 0 6px!important}
 .case-panel .statement{margin-top:22px!important;padding:6px 0 6px 18px!important;border:0!important;border-left:4px solid var(--red)!important;background:none!important;border-radius:0!important;font:700 clamp(24px,3vw,32px)/1.15 var(--hand)!important;color:var(--bred)!important;transform:rotate(-1deg);max-width:34ch}
 
@@ -85,7 +85,7 @@ body.case-track>main,body.case-track>.wrap{width:min(960px,calc(100% - 40px));ma
 .pola{position:absolute;left:50%;top:4%;height:80%;aspect-ratio:760/980;transform:translateX(-50%)}
 .half{position:absolute;inset:0;background:#f4efe4;padding:4.5% 4.5% 18%;box-shadow:0 20px 40px rgba(0,0,0,.6);clip-path:polygon(2% 0,100% 0,100% 88%,94% 92%,97% 96%,88% 100%,70% 97%,52% 100%,34% 96%,18% 100%,6% 97%,0 92%,3% 80%,0 66%,4% 52%,1% 38%,4% 24%,0 12%);transform:rotate(-3deg)}
 .half img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
-.cap{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:clamp(18px,2.6vw,26px) var(--bl);color:#1a1a1a}
+.cap{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:700 clamp(18px,2.6vw,26px)/1.1 var(--hand);color:#1a1a1a}
 .tape{position:absolute;width:30%;height:9%;background:rgba(235,225,200,.55);box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:3}
 .bnote{position:absolute;z-index:4;font:700 clamp(21px,3vw,28px)/1.05 var(--hand);color:var(--bred);transform:rotate(-6deg);text-shadow:0 1px 0 rgba(0,0,0,.6)}
 @media (min-width:900px){.case-archive .hero.case-panel{flex-direction:row;align-items:center;justify-content:space-between;min-height:520px}.case-archive .ht{flex:1 1 54%}.board{order:0;flex:1 1 40%;height:460px;margin:0}}
@@ -148,7 +148,7 @@ body .btn.primary:hover{background:var(--redh)!important;border-color:var(--redh
 .case-track .answer,.case-track .readout{padding:16px 18px!important;border:0!important;border-left:4px solid var(--red)!important;border-radius:0!important;background:rgba(10,10,10,.6)!important;color:var(--wg)!important}
 /* chips become red-ink case notes */
 .case-track .chips span,.case-track .chip,.case-track .fp{border:2px solid var(--bred)!important;border-radius:30px!important;background:none!important;padding:0 12px!important;font:700 21px/1.4 var(--hand)!important;color:var(--bred)!important}
-.case-track .loop::after{color:rgba(241,233,218,.05)!important;font-family:var(--bl)!important;font-weight:400!important}
+.case-track .loop::after{color:rgba(241,233,218,.05)!important;font-family:var(--hand)!important;font-weight:400!important}
 .case-track .route a{color:var(--iv)!important}
 /* pager and next links */
 .case-track .pager,.case-track .next{border-top:2px solid var(--r3)!important;margin-top:34px!important;padding-top:20px!important}
